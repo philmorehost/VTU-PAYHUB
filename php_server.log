@@ -1,0 +1,25 @@
+[Sat May 23 01:26:41 2026] PHP 8.3.6 Development Server (http://localhost:8000) started
+[Sat May 23 01:27:08 2026] [::1]:32822 Accepted
+[Sat May 23 01:27:08 2026] [::1]:32822 [302]: GET /
+[Sat May 23 01:27:08 2026] [::1]:32822 Closing
+[Sat May 23 01:27:08 2026] [::1]:32826 Accepted
+[Sat May 23 01:27:08 2026] [::1]:32826 [200]: GET /install/index.php
+[Sat May 23 01:27:08 2026] [::1]:32826 Closing
+[Sat May 23 01:30:47 2026] [::1]:51292 Accepted
+[Sat May 23 01:30:47 2026] [::1]:51292 [302]: GET /
+[Sat May 23 01:30:47 2026] [::1]:51292 Closing
+[Sat May 23 01:30:47 2026] [::1]:51300 Accepted
+[Sat May 23 01:30:47 2026] [::1]:51300 [200]: GET /install/index.php
+[Sat May 23 01:30:47 2026] [::1]:51300 Closing
+[Sat May 23 01:30:49 2026] [::1]:51314 Accepted
+[Sat May 23 01:30:49 2026] [::1]:51314 [302]: GET /login
+[Sat May 23 01:30:49 2026] [::1]:51314 Closing
+[Sat May 23 01:30:49 2026] [::1]:51322 Accepted
+[Sat May 23 01:30:49 2026] [::1]:51322 [200]: GET /install/index.php
+[Sat May 23 01:30:49 2026] [::1]:51322 Closing
+[Sat May 23 01:30:50 2026] [::1]:51330 Accepted
+[Sat May 23 01:30:50 2026] [::1]:51330 [302]: GET /register
+[Sat May 23 01:30:50 2026] [::1]:51330 Closing
+[Sat May 23 01:30:50 2026] [::1]:51332 Accepted
+[Sat May 23 01:30:50 2026] [::1]:51332 [200]: GET /install/index.php
+[Sat May 23 01:30:50 2026] [::1]:51332 Closing

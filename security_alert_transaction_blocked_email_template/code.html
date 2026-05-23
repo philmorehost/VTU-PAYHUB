@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Transaction Alert - PayHub</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&amp;family=JetBrains+Mono:wght@500;700&amp;family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "secondary": "#b80049",
+                        "on-tertiary-fixed-variant": "#802a00",
+                        "surface": "#fcf9f8",
+                        "surface-container-low": "#f6f3f2",
+                        "surface-variant": "#e5e2e1",
+                        "tertiary-container": "#963200",
+                        "on-background": "#1c1b1b",
+                        "background": "#fcf9f8",
+                        "secondary-fixed": "#ffd9de",
+                        "surface-container-high": "#ebe7e7",
+                        "surface-bright": "#fcf9f8",
+                        "outline-variant": "#cbc3d9",
+                        "secondary-fixed-dim": "#ffb2be",
+                        "on-primary": "#ffffff",
+                        "primary-fixed": "#e8ddff",
+                        "primary-container": "#6200ee",
+                        "on-primary-container": "#d0beff",
+                        "tertiary-fixed-dim": "#ffb59a",
+                        "on-tertiary-fixed": "#380d00",
+                        "on-error": "#ffffff",
+                        "on-secondary-container": "#fffbff",
+                        "inverse-primary": "#cfbdff",
+                        "surface-dim": "#dcd9d9",
+                        "inverse-on-surface": "#f3f0ef",
+                        "error-container": "#ffdad6",
+                        "on-error-container": "#93000a",
+                        "tertiary": "#6f2300",
+                        "primary-fixed-dim": "#cfbdff",
+                        "on-surface": "#1c1b1b",
+                        "surface-container-lowest": "#ffffff",
+                        "on-secondary-fixed-variant": "#900038",
+                        "on-tertiary-container": "#ffb79d",
+                        "outline": "#7a7488",
+                        "on-tertiary": "#ffffff",
+                        "on-surface-variant": "#494456",
+                        "tertiary-fixed": "#ffdbcf",
+                        "inverse-surface": "#313030",
+                        "surface-container": "#f0edec",
+                        "error": "#ba1a1a",
+                        "surface-tint": "#6d23f9",
+                        "on-primary-fixed-variant": "#5300cd",
+                        "primary": "#4800b2",
+                        "surface-container-highest": "#e5e2e1",
+                        "on-secondary-fixed": "#400014",
+                        "on-secondary": "#ffffff",
+                        "on-primary-fixed": "#22005d",
+                        "secondary-container": "#e2165f"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "card-gap": "20px",
+                        "base": "8px",
+                        "gutter": "16px",
+                        "container-padding": "24px"
+                    },
+                    "fontFamily": {
+                        "headline-lg-mobile": ["Inter"],
+                        "body-sm": ["Inter"],
+                        "display-currency": ["JetBrains Mono"],
+                        "headline-lg": ["Inter"],
+                        "body-lg": ["Inter"],
+                        "tabular-label": ["JetBrains Mono"],
+                        "headline-md": ["Inter"]
+                    },
+                    "fontSize": {
+                        "headline-lg-mobile": ["24px", {"lineHeight": "32px", "fontWeight": "700"}],
+                        "body-sm": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                        "display-currency": ["40px", {"lineHeight": "48px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                        "headline-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "700"}],
+                        "body-lg": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                        "tabular-label": ["12px", {"lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "500"}],
+                        "headline-md": ["20px", {"lineHeight": "28px", "fontWeight": "600"}]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .glass-effect {
+            backdrop-filter: blur(12px);
+            background: rgba(255, 255, 255, 0.8);
+        }
+    </style>
+</head>
+<body class="bg-surface font-body-lg text-on-surface antialiased flex flex-col items-center justify-start min-h-screen">
+<!-- Top Navigation Anchor (Shared Component Mapping) -->
+<header class="fixed top-0 left-0 w-full z-50 flex justify-between items-center px-container-padding h-16 bg-surface/80 backdrop-blur-lg shadow-sm">
+<div class="flex items-center gap-2">
+<span class="text-headline-md font-black text-primary">PayHub</span>
+</div>
+<div class="hidden md:flex items-center gap-6">
+<span class="font-tabular-label text-on-surface-variant">Balance: ₦254,000.00</span>
+<div class="flex gap-4">
+<span class="material-symbols-outlined text-primary cursor-pointer">notifications</span>
+<span class="material-symbols-outlined text-primary cursor-pointer">account_circle</span>
+</div>
+</div>
+</header>
+<!-- Main Content Canvas -->
+<main class="w-full max-w-[800px] mt-24 mb-32 px-gutter">
+<!-- Hero Alert Card -->
+<div class="relative overflow-hidden rounded-xl bg-surface-container-lowest border border-outline-variant shadow-lg p-8 md:p-12 mb-card-gap">
+<!-- Decorative Accent -->
+<div class="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-primary via-secondary to-primary"></div>
+<div class="flex flex-col items-center text-center space-y-6">
+<div class="w-16 h-16 rounded-full bg-error-container flex items-center justify-center">
+<span class="material-symbols-outlined text-error text-4xl" style="font-variation-settings: 'FILL' 1;">warning</span>
+</div>
+<h1 class="font-headline-lg text-headline-lg text-on-surface">Transaction Blocked</h1>
+<p class="font-body-lg text-body-lg text-on-surface-variant max-w-lg">
+                    For your security, we've temporarily blocked a recent payment attempt on your account.
+                </p>
+</div>
+</div>
+<!-- Reason & Breakdown Bento -->
+<div class="grid grid-cols-1 md:grid-cols-2 gap-card-gap mb-card-gap">
+<!-- Block Reason Card -->
+<div class="bg-surface-container-low p-6 rounded-xl border border-outline-variant">
+<span class="text-tabular-label font-tabular-label uppercase text-outline mb-4 block">Security Flags</span>
+<div class="flex items-start gap-4 mb-4">
+<div class="p-2 rounded-lg bg-surface-container-highest">
+<span class="material-symbols-outlined text-primary">shield</span>
+</div>
+<div>
+<h3 class="font-headline-md text-body-lg font-bold">Velocity Limit Reached</h3>
+<p class="text-body-sm text-on-surface-variant">Your account has reached the maximum number of transactions allowed within a 60-minute window.</p>
+</div>
+</div>
+<div class="flex items-center gap-2 text-primary font-bold text-body-sm">
+<span class="material-symbols-outlined text-sm">info</span>
+<span>Review Limit Settings</span>
+</div>
+</div>
+<!-- Transaction Details Card -->
+<div class="bg-white p-6 rounded-xl border border-outline-variant shadow-sm">
+<span class="text-tabular-label font-tabular-label uppercase text-outline mb-4 block">Transaction Details</span>
+<div class="space-y-3">
+<div class="flex justify-between items-center pb-2 border-b border-surface-variant">
+<span class="text-body-sm text-on-surface-variant">Recipient</span>
+<span class="text-body-sm font-bold">TechFlow Solutions LTD</span>
+</div>
+<div class="flex justify-between items-center pb-2 border-b border-surface-variant">
+<span class="text-body-sm text-on-surface-variant">Amount</span>
+<span class="font-display-currency text-headline-md text-primary">₦45,000.00</span>
+</div>
+<div class="flex justify-between items-center pb-2 border-b border-surface-variant">
+<span class="text-body-sm text-on-surface-variant">Time</span>
+<span class="text-body-sm font-tabular-label">2023-11-24 | 14:32:05</span>
+</div>
+<div class="flex justify-between items-center">
+<span class="text-body-sm text-on-surface-variant">Status</span>
+<span class="px-2 py-0.5 rounded-full bg-error-container text-on-error-container text-xs font-bold uppercase">Blocked</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Security Policy Section -->
+<div class="bg-surface-container-lowest p-8 rounded-xl border border-outline-variant mb-card-gap">
+<h2 class="font-headline-md text-headline-md mb-6">Our Security Policy</h2>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+<div class="space-y-2">
+<span class="material-symbols-outlined text-secondary">update</span>
+<h4 class="font-bold text-body-lg">Limit Logic</h4>
+<p class="text-body-sm text-on-surface-variant">We monitor the frequency of outgoing funds to prevent automated wallet-draining attacks.</p>
+</div>
+<div class="space-y-2">
+<span class="material-symbols-outlined text-secondary">history</span>
+<h4 class="font-bold text-body-lg">Duplicate Check</h4>
+<p class="text-body-sm text-on-surface-variant">Payments with identical amounts and recipients within 5 minutes are flagged for review.</p>
+</div>
+<div class="space-y-2">
+<span class="material-symbols-outlined text-secondary">verified_user</span>
+<h4 class="font-bold text-body-lg">NDIC Protected</h4>
+<p class="text-body-sm text-on-surface-variant">Your funds are safe and protected under regional fintech insurance mandates.</p>
+</div>
+</div>
+</div>
+<!-- Call to Action -->
+<div class="flex flex-col md:flex-row gap-4 items-center justify-center p-8 bg-primary-container rounded-2xl">
+<button class="w-full md:w-auto px-8 py-4 bg-on-primary-container text-primary font-bold rounded-xl active:scale-95 transition-all shadow-lg">
+                Approve This Transaction
+            </button>
+<button class="w-full md:w-auto px-8 py-4 bg-transparent border-2 border-on-primary-container text-on-primary-container font-bold rounded-xl active:scale-95 transition-all">
+                Contact Security Support
+            </button>
+</div>
+<!-- Visual Anchor: Trust Graphic -->
+<div class="mt-12 w-full rounded-2xl overflow-hidden h-48 relative">
+<img alt="Secure Digital Interface" class="w-full h-full object-cover grayscale brightness-50" data-alt="A futuristic and sophisticated digital security dashboard display with intricate data visualizations, glowing purple network nodes, and abstract encryption patterns. The lighting is low-key and dramatic, emphasizing a sense of high-level cyber protection and financial institutional-grade security. The overall aesthetic is clean, professional, and modern, utilizing a deep purple and metallic silver color palette to convey trust and technological advancement." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAONl13ZIAre_Zb4hVPbf0Cz9YrM7u_WePppWxOs1lQSxFSYNPbrWriu5mFQBS4t7Ll4TuuIFRUOyH3dEROV_TbqVFsIrP4sjWyS5u1NgfLHbsS7lctQPTR2LvxxBbrvbDkhYU-XLCTXQ-fpfCZKC1zJ-yN7Yx1Yccvq--iemqARDhAOJR41IeEnSbltcJ6neMvJkd0HaSKrFwCLRfCGZP-dHVABIfr9ufE0ldeSa0pKRY3IgxxGj8iA5IIbrKCqywRevCe6XI9hFU"/>
+<div class="absolute inset-0 bg-gradient-to-t from-surface to-transparent flex items-end p-8">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-primary">verified</span>
+<span class="font-bold text-on-surface">PayHub Institutional Grade Security</span>
+</div>
+</div>
+</div>
+</main>
+<!-- Footer Trust Markers -->
+<footer class="w-full bg-surface-container-high py-12 px-container-padding">
+<div class="max-w-[800px] mx-auto flex flex-col md:flex-row justify-between items-center gap-8">
+<div class="flex flex-col items-center md:items-start">
+<span class="text-headline-md font-black text-primary mb-2">PayHub</span>
+<p class="text-body-sm text-on-surface-variant text-center md:text-left">
+                    © 2023 PayHub Technologies. Licensed by the Central Bank. <br/> 
+                    All deposits are NDIC insured.
+                </p>
+</div>
+<div class="flex gap-4">
+<div class="p-2 border border-outline rounded-lg flex items-center gap-2 grayscale opacity-60">
+<span class="material-symbols-outlined">security</span>
+<span class="text-tabular-label">PCI DSS COMPLIANT</span>
+</div>
+<div class="p-2 border border-outline rounded-lg flex items-center gap-2 grayscale opacity-60">
+<span class="material-symbols-outlined">verified</span>
+<span class="text-tabular-label">CBN LICENSED</span>
+</div>
+</div>
+</div>
+</footer>
+<!-- Bottom Nav for Mobile Context -->
+<nav class="fixed bottom-0 left-0 w-full z-50 flex justify-around items-center px-4 py-3 md:hidden bg-surface/90 backdrop-blur-xl shadow-lg rounded-t-xl">
+<div class="flex flex-col items-center justify-center text-on-surface-variant px-4 py-1">
+<span class="material-symbols-outlined">home</span>
+<span class="font-body-sm text-body-sm">Home</span>
+</div>
+<div class="flex flex-col items-center justify-center text-on-surface-variant px-4 py-1">
+<span class="material-symbols-outlined">account_balance_wallet</span>
+<span class="font-body-sm text-body-sm">Wallet</span>
+</div>
+<div class="flex flex-col items-center justify-center bg-primary-container text-on-primary-container rounded-2xl px-4 py-1">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">notifications</span>
+<span class="font-body-sm text-body-sm">Alerts</span>
+</div>
+<div class="flex flex-col items-center justify-center text-on-surface-variant px-4 py-1">
+<span class="material-symbols-outlined">bar_chart</span>
+<span class="font-body-sm text-body-sm">Stats</span>
+</div>
+<div class="flex flex-col items-center justify-center text-on-surface-variant px-4 py-1">
+<span class="material-symbols-outlined">menu</span>
+<span class="font-body-sm text-body-sm">Menu</span>
+</div>
+</nav>
+<script>
+        // Micro-interaction for buttons
+        document.querySelectorAll('button').forEach(button => {
+            button.addEventListener('mousedown', () => {
+                button.style.transform = 'scale(0.95)';
+            });
+            button.addEventListener('mouseup', () => {
+                button.style.transform = 'scale(1)';
+            });
+            button.addEventListener('mouseleave', () => {
+                button.style.transform = 'scale(1)';
+            });
+        });
+    </script>
+</body></html>

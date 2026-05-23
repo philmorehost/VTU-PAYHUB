@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0, viewport-fit=cover" name="viewport"/>
+<title>PayHub Admin - Wallet Management</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@500;700&amp;family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+            vertical-align: middle;
+        }
+        .glass-card {
+            background: rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+        }
+        body {
+            -webkit-tap-highlight-color: transparent;
+            font-family: 'Inter', sans-serif;
+        }
+        .custom-scrollbar::-webkit-scrollbar {
+            width: 4px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb {
+            background: #cbc3d9;
+            border-radius: 10px;
+        }
+    </style>
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                      "primary-fixed-dim": "#cfbdff",
+                      "outline-variant": "#cbc3d9",
+                      "surface-container-lowest": "#ffffff",
+                      "inverse-on-surface": "#f3f0ef",
+                      "tertiary-fixed": "#ffdbcf",
+                      "on-tertiary-fixed": "#380d00",
+                      "on-primary-fixed-variant": "#5300cd",
+                      "on-error": "#ffffff",
+                      "tertiary-container": "#963200",
+                      "error": "#ba1a1a",
+                      "outline": "#7a7488",
+                      "surface-container-low": "#f6f3f2",
+                      "inverse-surface": "#313030",
+                      "error-container": "#ffdad6",
+                      "background": "#fcf9f8",
+                      "surface-dim": "#dcd9d9",
+                      "on-secondary-container": "#fffbff",
+                      "on-error-container": "#93000a",
+                      "secondary-fixed": "#ffd9de",
+                      "tertiary-fixed-dim": "#ffb59a",
+                      "primary-container": "#6200ee",
+                      "surface-variant": "#e5e2e1",
+                      "tertiary": "#6f2300",
+                      "inverse-primary": "#cfbdff",
+                      "surface-bright": "#fcf9f8",
+                      "on-secondary-fixed": "#400014",
+                      "surface-container": "#f0edec",
+                      "surface": "#fcf9f8",
+                      "secondary": "#b80049",
+                      "on-tertiary-fixed-variant": "#802a00",
+                      "secondary-fixed-dim": "#ffb2be",
+                      "secondary-container": "#e2165f",
+                      "on-tertiary-container": "#ffb79d",
+                      "primary": "#4800b2",
+                      "on-primary-fixed": "#22005d",
+                      "on-secondary-fixed-variant": "#900038",
+                      "on-primary-container": "#d0beff",
+                      "on-primary": "#ffffff",
+                      "on-background": "#1c1b1b",
+                      "surface-tint": "#6d23f9",
+                      "surface-container-highest": "#e5e2e1",
+                      "on-surface-variant": "#494456",
+                      "on-tertiary": "#ffffff",
+                      "primary-fixed": "#e8ddff",
+                      "surface-container-high": "#ebe7e7",
+                      "on-surface": "#1c1b1b",
+                      "on-secondary": "#ffffff"
+              },
+              "borderRadius": {
+                      "DEFAULT": "0.25rem",
+                      "lg": "0.5rem",
+                      "xl": "0.75rem",
+                      "full": "9999px"
+              },
+              "spacing": {
+                      "base": "8px",
+                      "gutter": "16px",
+                      "container-padding": "24px",
+                      "card-gap": "20px"
+              },
+              "fontFamily": {
+                      "headline-lg": ["Inter"],
+                      "body-sm": ["Inter"],
+                      "headline-lg-mobile": ["Inter"],
+                      "headline-md": ["Inter"],
+                      "body-lg": ["Inter"],
+                      "tabular-label": ["JetBrains Mono"],
+                      "display-currency": ["JetBrains Mono"]
+              },
+              "fontSize": {
+                      "headline-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "700"}],
+                      "body-sm": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                      "headline-lg-mobile": ["24px", {"lineHeight": "32px", "fontWeight": "700"}],
+                      "headline-md": ["20px", {"lineHeight": "28px", "fontWeight": "600"}],
+                      "body-lg": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                      "tabular-label": ["12px", {"lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "500"}],
+                      "display-currency": ["40px", {"lineHeight": "48px", "letterSpacing": "-0.02em", "fontWeight": "700"}]
+              }
+            },
+          },
+        }
+    </script>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background text-on-surface min-h-screen pb-32">
+<!-- TopAppBar -->
+<header class="fixed top-0 w-full z-50 bg-surface/80 backdrop-blur-xl shadow-sm h-16 flex justify-between items-center px-container-padding">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-full bg-primary-container flex items-center justify-center text-on-primary-container font-bold overflow-hidden">
+<img alt="Admin" class="w-full h-full object-cover" data-alt="A professional high-resolution close-up portrait of a corporate executive for a fintech application. The individual has a confident expression, wearing modern business-casual attire. The background is a soft-focus office environment with warm, ambient lighting that complements the sleek purple and magenta brand colors of the UI. The lighting is crisp and clear, conveying authority and trust." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAtMSZVxoi3VVu8v7zTg9iGQd9D_nybAB5S1D6ACuM1yA6b6RZjIG3KUTTngDSvuLfbG4lJIcn8ridGI2cFA6hpQLo45RELgRlerCTQPUlhrDI7W0artH3LY8ueViiSKfTaG8Avv6laVMjhdnaU3SCUWu2xIq_CiAbnZv24J6yC8Vy6ZFS6XJ_m_YbvuowE56hG-j3KPkBGTOQwBPfmbPaOLPxEaGW154rENuP7eiKUr8exoTCH-hU_7_sTqhFhzAC94ypTgKvb0oM"/>
+</div>
+<h1 class="font-headline-lg-mobile text-headline-lg-mobile font-bold text-primary">PayHub</h1>
+</div>
+<button class="w-10 h-10 rounded-full flex items-center justify-center hover:bg-primary/10 transition-colors active:scale-95 transition-transform">
+<span class="material-symbols-outlined text-primary">notifications</span>
+</button>
+</header>
+<main class="pt-20 px-4 max-w-screen-xl mx-auto space-y-6">
+<!-- System Wallet Overview -->
+<section class="space-y-4">
+<div class="relative overflow-hidden rounded-3xl bg-primary px-6 py-8 text-on-primary shadow-xl">
+<!-- Abstract background shapes -->
+<div class="absolute -right-10 -top-10 w-40 h-40 bg-secondary-container rounded-full opacity-20 blur-3xl"></div>
+<div class="absolute -left-10 -bottom-10 w-40 h-40 bg-surface-tint rounded-full opacity-30 blur-3xl"></div>
+<div class="relative z-10">
+<div class="flex justify-between items-center mb-2">
+<span class="font-tabular-label text-tabular-label uppercase tracking-widest opacity-80">Total System Balance</span>
+<span class="material-symbols-outlined opacity-80">account_balance_wallet</span>
+</div>
+<div class="flex items-baseline gap-1">
+<span class="font-display-currency text-display-currency">₦</span>
+<span class="font-display-currency text-display-currency" id="balance">42,850,000.00</span>
+</div>
+<div class="mt-8 grid grid-cols-2 gap-4">
+<div class="bg-white/10 backdrop-blur-md rounded-2xl p-4 border border-white/10">
+<span class="font-tabular-label text-tabular-label block opacity-80 mb-1">Total Volume (Today)</span>
+<span class="font-headline-md text-headline-md">₦ 1,240,500</span>
+</div>
+<div class="bg-white/10 backdrop-blur-md rounded-2xl p-4 border border-white/10">
+<span class="font-tabular-label text-tabular-label block opacity-80 mb-1">Active Users</span>
+<span class="font-headline-md text-headline-md">12,408</span>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Quick Trust Markers -->
+<div class="flex items-center justify-center gap-4 py-2">
+<div class="flex items-center gap-1.5 px-3 py-1.5 rounded-full border border-outline-variant bg-surface-container-low">
+<span class="material-symbols-outlined text-[16px] text-primary" style="font-variation-settings: 'FILL' 1;">verified_user</span>
+<span class="font-tabular-label text-tabular-label text-on-surface-variant">NDIC Insured</span>
+</div>
+<div class="flex items-center gap-1.5 px-3 py-1.5 rounded-full border border-outline-variant bg-surface-container-low">
+<span class="material-symbols-outlined text-[16px] text-secondary" style="font-variation-settings: 'FILL' 1;">security</span>
+<span class="font-tabular-label text-tabular-label text-on-surface-variant">PCI DSS Compliant</span>
+</div>
+</div>
+<!-- Pending Funding Requests (Bento Style) -->
+<section class="space-y-4">
+<div class="flex justify-between items-center">
+<h2 class="font-headline-md text-headline-md text-on-surface">Pending Requests</h2>
+<span class="bg-secondary-container text-on-secondary-container text-[10px] font-bold px-2 py-0.5 rounded-full">3 NEW</span>
+</div>
+<div class="flex overflow-x-auto pb-4 gap-4 snap-x custom-scrollbar">
+<!-- Request Card 1 -->
+<div class="min-w-[280px] snap-center glass-card border border-outline-variant/30 rounded-3xl p-5 shadow-sm">
+<div class="flex items-center gap-3 mb-4">
+<img alt="User" class="w-10 h-10 rounded-full bg-surface-container-high object-cover" data-alt="A detailed portrait of a young entrepreneur in a brightly lit, modern coworking space with clean lines and minimalist furniture. The lighting is soft and natural, coming from a large window. The color palette is professional, with subtle purple and white accents that match the high-end fintech brand's aesthetic. The overall mood is optimistic and professional." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBk0zeKQZFq3bKP5GmptpZkIY9o2tNcT7femcoTVU96NZchHv27iGpiDTZvAXWMv6y8J-MTLQX3JHNALHdnII9ZiYX4_Dlg-z-4SS18gce5NRYwFW42UpiPqziOThRR10sU6LMbnEgTtVIin-y79yXoX7n9B80AhZTiFxIoZzZ3GsZBwaxRzc-qGFffsKyv-fCUSjlbiQ0pVtUrS_IybMOZ4-ikjitxSKZRd8-jGZSAPLkJcwleeDoRUOWY5DJnDU8kaluMibRHrjY"/>
+<div>
+<p class="font-body-lg text-body-lg font-semibold">Tunde Bakare</p>
+<p class="font-tabular-label text-tabular-label text-on-surface-variant">@tun_bakare</p>
+</div>
+</div>
+<div class="mb-6">
+<span class="font-tabular-label text-tabular-label text-on-surface-variant">REQUESTED AMOUNT</span>
+<p class="font-headline-md text-headline-md text-primary font-bold">₦ 250,000.00</p>
+</div>
+<div class="flex gap-3">
+<button class="flex-1 py-3 bg-primary text-on-primary rounded-xl font-semibold text-body-sm active:scale-95 transition-all">Approve</button>
+<button class="flex-1 py-3 border border-secondary text-secondary rounded-xl font-semibold text-body-sm active:scale-95 transition-all">Reject</button>
+</div>
+</div>
+<!-- Request Card 2 -->
+<div class="min-w-[280px] snap-center glass-card border border-outline-variant/30 rounded-3xl p-5 shadow-sm">
+<div class="flex items-center gap-3 mb-4">
+<img alt="User" class="w-10 h-10 rounded-full bg-surface-container-high object-cover" data-alt="A portrait of a creative professional woman in a sleek, modern office setting. She has a warm, approachable smile. The background is slightly blurred, showing a contemporary workspace with magenta-tinted decor elements. The lighting is even and bright, creating a clean, professional appearance that fits perfectly within a premium fintech dashboard." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAotBLFT-KBtxxXyDkruXuAe4aEeQKZmfPWgQMFl9WTi0IF5o4A05lAiezyStNJQJvlPb5aecd85h0pALRPVGC9hECyeSfk0utQcyQqumC04paeBlut5ELqgazP8BdnZ4eJkCIknwU7eLEISXG7cTHWdKZoaglrcTm8xwz07N6UPFbZqook0-D40py6CVqhYBaHtX2ScyOVteVfXKQHAcd8Mda0sSVHhYWRt_3axn7cggVywr8sENmUqnBqiJflHAG_IBJQmbE0hPo"/>
+<div>
+<p class="font-body-lg text-body-lg font-semibold">Sarah Jenkins</p>
+<p class="font-tabular-label text-tabular-label text-on-surface-variant">@sara_j</p>
+</div>
+</div>
+<div class="mb-6">
+<span class="font-tabular-label text-tabular-label text-on-surface-variant">REQUESTED AMOUNT</span>
+<p class="font-headline-md text-headline-md text-primary font-bold">₦ 15,500.00</p>
+</div>
+<div class="flex gap-3">
+<button class="flex-1 py-3 bg-primary text-on-primary rounded-xl font-semibold text-body-sm active:scale-95 transition-all">Approve</button>
+<button class="flex-1 py-3 border border-secondary text-secondary rounded-xl font-semibold text-body-sm active:scale-95 transition-all">Reject</button>
+</div>
+</div>
+</div>
+</section>
+<!-- Wallet Logs -->
+<section class="space-y-4">
+<div class="flex justify-between items-center">
+<h2 class="font-headline-md text-headline-md text-on-surface">Recent Logs</h2>
+<button class="text-primary font-semibold text-body-sm">View All</button>
+</div>
+<div class="bg-surface rounded-3xl border border-outline-variant/30 divide-y divide-outline-variant/20">
+<!-- Log Item 1 -->
+<div class="p-4 flex items-center justify-between hover:bg-surface-container-low transition-colors">
+<div class="flex items-center gap-4">
+<div class="w-12 h-12 rounded-2xl bg-primary-container/10 flex items-center justify-center">
+<span class="material-symbols-outlined text-primary">add_circle</span>
+</div>
+<div>
+<p class="font-body-lg text-body-lg font-semibold">Main Node Funding</p>
+<p class="font-tabular-label text-tabular-label text-on-surface-variant">Today, 10:45 AM</p>
+</div>
+</div>
+<div class="text-right">
+<p class="font-tabular-label text-tabular-label text-primary font-bold">+₦ 5M</p>
+<p class="text-[10px] text-on-surface-variant uppercase">Success</p>
+</div>
+</div>
+<!-- Log Item 2 -->
+<div class="p-4 flex items-center justify-between hover:bg-surface-container-low transition-colors">
+<div class="flex items-center gap-4">
+<div class="w-12 h-12 rounded-2xl bg-secondary-container/10 flex items-center justify-center">
+<span class="material-symbols-outlined text-secondary">remove_circle</span>
+</div>
+<div>
+<p class="font-body-lg text-body-lg font-semibold">MTN VTU Resupply</p>
+<p class="font-tabular-label text-tabular-label text-on-surface-variant">Today, 09:12 AM</p>
+</div>
+</div>
+<div class="text-right">
+<p class="font-tabular-label text-tabular-label text-secondary font-bold">-₦ 850k</p>
+<p class="text-[10px] text-on-surface-variant uppercase">Success</p>
+</div>
+</div>
+<!-- Log Item 3 -->
+<div class="p-4 flex items-center justify-between hover:bg-surface-container-low transition-colors">
+<div class="flex items-center gap-4">
+<div class="w-12 h-12 rounded-2xl bg-primary-container/10 flex items-center justify-center">
+<span class="material-symbols-outlined text-primary">arrow_downward</span>
+</div>
+<div>
+<p class="font-body-lg text-body-lg font-semibold">Manual Credit: J. Doe</p>
+<p class="font-tabular-label text-tabular-label text-on-surface-variant">Yesterday, 11:30 PM</p>
+</div>
+</div>
+<div class="text-right">
+<p class="font-tabular-label text-tabular-label text-primary font-bold">+₦ 20k</p>
+<p class="text-[10px] text-on-surface-variant uppercase">Adjusted</p>
+</div>
+</div>
+</div>
+</section>
+</main>
+<!-- BottomNavBar -->
+<nav class="fixed bottom-0 left-0 w-full flex justify-around items-center px-4 py-3 pb-safe bg-surface/90 backdrop-blur-lg border-t border-outline-variant/30 z-50 rounded-t-xl shadow-[0_-4px_16px_rgba(98,0,238,0.08)]">
+<a class="flex flex-col items-center justify-center text-on-surface-variant px-4 py-1.5 hover:bg-surface-container-highest/50 active:scale-90 transition-all duration-200" href="#">
+<span class="material-symbols-outlined">home</span>
+<span class="font-tabular-label text-tabular-label">Home</span>
+</a>
+<a class="flex flex-col items-center justify-center bg-primary-container text-on-primary-container rounded-xl px-4 py-1.5 active:scale-90 transition-all duration-200" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">grid_view</span>
+<span class="font-tabular-label text-tabular-label">Services</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant px-4 py-1.5 hover:bg-surface-container-highest/50 active:scale-90 transition-all duration-200" href="#">
+<span class="material-symbols-outlined">smart_toy</span>
+<span class="font-tabular-label text-tabular-label">Assistant</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant px-4 py-1.5 hover:bg-surface-container-highest/50 active:scale-90 transition-all duration-200" href="#">
+<span class="material-symbols-outlined">person</span>
+<span class="font-tabular-label text-tabular-label">Profile</span>
+</a>
+</nav>
+<script>
+        // Micro-interaction for balance toggle (optional flare)
+        const balanceEl = document.getElementById('balance');
+        let isVisible = true;
+        const originalValue = balanceEl.innerText;
+
+        balanceEl.addEventListener('click', () => {
+            if(isVisible) {
+                balanceEl.innerText = '••••••••';
+            } else {
+                balanceEl.innerText = originalValue;
+            }
+            isVisible = !isVisible;
+            
+            // Interaction feedback
+            balanceEl.style.transform = 'scale(0.98)';
+            setTimeout(() => balanceEl.style.transform = 'scale(1)', 100);
+        });
+
+        // Simple observer to add entry animations
+        const observerOptions = {
+            threshold: 0.1
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('animate-in', 'fade-in', 'slide-in-from-bottom-4', 'duration-700');
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('section').forEach(section => observer.observe(section));
+    </script>
+</body></html>

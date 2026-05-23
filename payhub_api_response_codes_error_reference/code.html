@@ -1,0 +1,464 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Developer Docs | PayHub Admin</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&amp;family=JetBrains+Mono:wght@400;500;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<style>
+        .glass-card {
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(229, 226, 225, 0.5);
+            box-shadow: 0 4px 6px -1px rgba(98, 0, 238, 0.08);
+        }
+        .code-container {
+            background: #1c1b1b;
+            border-radius: 12px;
+            padding: 24px;
+            font-family: 'JetBrains Mono', monospace;
+            position: relative;
+            overflow: hidden;
+        }
+        .code-container::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 4px;
+            height: 100%;
+            background: #6200ee;
+        }
+        .gradient-text {
+            background: linear-gradient(135deg, #4800b2 0%, #b80049 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+            vertical-align: middle;
+        }
+        body {
+            background-color: #fcf9f8;
+            scroll-behavior: smooth;
+        }
+    </style>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "surface-tint": "#6d23f9",
+                        "on-error": "#ffffff",
+                        "tertiary-fixed": "#ffdbcf",
+                        "outline-variant": "#cbc3d9",
+                        "tertiary-fixed-dim": "#ffb59a",
+                        "inverse-on-surface": "#f3f0ef",
+                        "on-primary-fixed": "#22005d",
+                        "on-tertiary-container": "#ffb79d",
+                        "tertiary": "#6f2300",
+                        "surface-container-lowest": "#ffffff",
+                        "primary-fixed": "#e8ddff",
+                        "surface-bright": "#fcf9f8",
+                        "tertiary-container": "#963200",
+                        "surface-container": "#f0edec",
+                        "error": "#ba1a1a",
+                        "on-secondary": "#ffffff",
+                        "on-tertiary-fixed": "#380d00",
+                        "primary-fixed-dim": "#cfbdff",
+                        "on-tertiary": "#ffffff",
+                        "on-surface-variant": "#494456",
+                        "surface-dim": "#dcd9d9",
+                        "on-primary-fixed-variant": "#5300cd",
+                        "surface-container-high": "#ebe7e7",
+                        "on-background": "#1c1b1b",
+                        "secondary": "#b80049",
+                        "primary": "#4800b2",
+                        "outline": "#7a7488",
+                        "error-container": "#ffdad6",
+                        "on-secondary-container": "#fffbff",
+                        "on-secondary-fixed-variant": "#900038",
+                        "inverse-surface": "#313030",
+                        "secondary-fixed": "#ffd9de",
+                        "on-primary": "#ffffff",
+                        "secondary-container": "#e2165f",
+                        "on-secondary-fixed": "#400014",
+                        "on-error-container": "#93000a",
+                        "surface-container-highest": "#e5e2e1",
+                        "surface": "#fcf9f8",
+                        "secondary-fixed-dim": "#ffb2be",
+                        "primary-container": "#6200ee",
+                        "on-tertiary-fixed-variant": "#802a00",
+                        "background": "#fcf9f8",
+                        "surface-variant": "#e5e2e1",
+                        "surface-container-low": "#f6f3f2",
+                        "on-surface": "#1c1b1b",
+                        "on-primary-container": "#d0beff",
+                        "inverse-primary": "#cfbdff"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "card-gap": "20px",
+                        "base": "8px",
+                        "gutter": "16px",
+                        "container-padding": "24px"
+                    },
+                    "fontFamily": {
+                        "headline-md": ["Inter"],
+                        "body-lg": ["Inter"],
+                        "headline-lg": ["Inter"],
+                        "body-sm": ["Inter"],
+                        "tabular-label": ["JetBrains Mono"],
+                        "headline-lg-mobile": ["Inter"],
+                        "display-currency": ["JetBrains Mono"]
+                    },
+                    "fontSize": {
+                        "headline-md": ["20px", { "lineHeight": "28px", "fontWeight": "600" }],
+                        "body-lg": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+                        "headline-lg": ["32px", { "lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "700" }],
+                        "body-sm": ["14px", { "lineHeight": "20px", "fontWeight": "400" }],
+                        "tabular-label": ["12px", { "lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "500" }],
+                        "headline-lg-mobile": ["24px", { "lineHeight": "32px", "fontWeight": "700" }],
+                        "display-currency": ["40px", { "lineHeight": "48px", "letterSpacing": "-0.02em", "fontWeight": "700" }]
+                    }
+                },
+            },
+        }
+    </script>
+</head>
+<body class="font-body-lg text-on-surface">
+<!-- Side Navigation Anchor -->
+<aside class="fixed left-0 top-0 h-full w-[280px] bg-surface-container-low border-r border-outline-variant flex flex-col h-screen py-6 z-50 hidden md:flex">
+<div class="px-6 mb-8">
+<h1 class="font-headline-md text-headline-md text-primary font-black">PayHub Enterprise</h1>
+<p class="text-on-surface-variant text-sm">Admin Console v2.4</p>
+</div>
+<nav class="flex-1 space-y-1">
+<div class="text-on-surface-variant hover:text-on-surface px-4 py-3 cursor-pointer hover:bg-surface-container-highest transition-all duration-200 ease-in-out flex items-center gap-3">
+<span class="material-symbols-outlined" data-icon="dashboard">dashboard</span>
+<span>Dashboard</span>
+</div>
+<div class="text-on-surface-variant hover:text-on-surface px-4 py-3 cursor-pointer hover:bg-surface-container-highest transition-all duration-200 ease-in-out flex items-center gap-3">
+<span class="material-symbols-outlined" data-icon="payments">payments</span>
+<span>Payouts</span>
+</div>
+<div class="text-on-surface-variant hover:text-on-surface px-4 py-3 cursor-pointer hover:bg-surface-container-highest transition-all duration-200 ease-in-out flex items-center gap-3">
+<span class="material-symbols-outlined" data-icon="event_repeat">event_repeat</span>
+<span>Settlements</span>
+</div>
+<div class="bg-primary-container text-on-primary-container font-semibold rounded-lg mx-2 px-4 py-3 flex items-center gap-3">
+<span class="material-symbols-outlined" data-icon="verified_user">verified_user</span>
+<span>Verification</span>
+</div>
+<div class="text-on-surface-variant hover:text-on-surface px-4 py-3 cursor-pointer hover:bg-surface-container-highest transition-all duration-200 ease-in-out flex items-center gap-3">
+<span class="material-symbols-outlined" data-icon="storefront">storefront</span>
+<span>Merchants</span>
+</div>
+<div class="text-on-surface-variant hover:text-on-surface px-4 py-3 cursor-pointer hover:bg-surface-container-highest transition-all duration-200 ease-in-out flex items-center gap-3">
+<span class="material-symbols-outlined" data-icon="receipt_long">receipt_long</span>
+<span>Audit Logs</span>
+</div>
+</nav>
+<div class="px-4 mt-auto border-t border-outline-variant pt-4">
+<div class="text-on-surface-variant px-4 py-2 flex items-center gap-3">
+<span class="material-symbols-outlined" data-icon="cloud_done">cloud_done</span>
+<span class="text-sm">System Status</span>
+</div>
+<div class="text-on-surface-variant px-4 py-2 flex items-center gap-3">
+<span class="material-symbols-outlined" data-icon="logout">logout</span>
+<span class="text-sm">Logout</span>
+</div>
+</div>
+</aside>
+<!-- Top Navigation Anchor -->
+<header class="flex items-center justify-between px-gutter w-full sticky top-0 z-40 bg-surface border-b border-outline-variant h-16 md:pl-[296px] shadow-sm">
+<div class="flex items-center gap-4">
+<span class="md:hidden material-symbols-outlined cursor-pointer" onclick="toggleMobileNav()">menu</span>
+<span class="font-headline-md text-headline-md font-bold text-primary">Developer Portal</span>
+</div>
+<div class="flex items-center gap-6">
+<div class="hidden sm:flex items-center bg-surface-container-high px-4 py-1.5 rounded-full border border-outline-variant">
+<span class="material-symbols-outlined text-on-surface-variant text-sm mr-2" data-icon="search">search</span>
+<input class="bg-transparent border-none focus:ring-0 text-sm w-48" placeholder="Search documentation..." type="text"/>
+</div>
+<div class="flex items-center gap-4 text-on-surface-variant">
+<span class="material-symbols-outlined cursor-pointer hover:bg-surface-container-high p-2 rounded-full transition-colors" data-icon="notifications">notifications</span>
+<span class="material-symbols-outlined cursor-pointer hover:bg-surface-container-high p-2 rounded-full transition-colors" data-icon="help">help</span>
+<img alt="Administrator profile" class="w-8 h-8 rounded-full border border-primary-container" data-alt="A close-up professional headshot of a confident software engineer with modern glasses in a bright, minimalist studio setting. The lighting is soft and high-key, emphasizing a clean and authoritative corporate aesthetic. The background is a soft, out-of-focus white and grey, mirroring a high-end tech environment. The color palette is neutral with subtle blue and purple highlights on the subject's modern tech attire." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDPDbYuss21J_4VOapmWqTAN8F4llehSybm3J2wqhl9VEu-SYsl4dszZoaa3dpeQXuJkHbyAre_rvxcjBl8s3R-W4coFAwvq_kQttVb5xCHhcFHa7Rl6FdBywuCRflS9LRwzB9dJ1qkLPq2WxsUwrf3L2n2NG1-dQ79BkGq_riYbd4MYSRFcv1PTSsaCYLsBojSB-SwqBtitDcvZN2UFCKzp2TTAR56N-f3kTWvYrStbvJ03CY5yYkAxnoMKEF52fZYNhL3WorkK2I"/>
+</div>
+</div>
+</header>
+<!-- Main Content Canvas -->
+<main class="md:ml-[280px] min-h-screen p-container-padding">
+<!-- Header Section -->
+<section class="mb-12">
+<div class="flex flex-col md:flex-row md:items-center justify-between gap-6">
+<div>
+<nav class="flex items-center gap-2 text-on-surface-variant text-sm mb-2">
+<span>Docs</span>
+<span class="material-symbols-outlined text-sm">chevron_right</span>
+<span>API Reference</span>
+<span class="material-symbols-outlined text-sm">chevron_right</span>
+<span class="text-primary font-medium">Response Codes</span>
+</nav>
+<h2 class="font-headline-lg text-headline-lg text-on-surface mb-2">Standardized Response Codes</h2>
+<p class="text-on-surface-variant max-w-2xl font-body-lg">Learn about the consistent structure of PayHub API responses and how to handle different transaction states across our fintech ecosystem.</p>
+</div>
+<div class="bg-primary-container px-6 py-3 rounded-xl flex items-center gap-4 text-on-primary-container shadow-lg">
+<span class="material-symbols-outlined" data-icon="terminal">terminal</span>
+<div>
+<p class="text-xs font-bold uppercase tracking-wider opacity-80">Latest Version</p>
+<p class="font-semibold">v2.4.0-release</p>
+</div>
+</div>
+</div>
+</section>
+<!-- Overview Section (Bento Grid Style) -->
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-card-gap mb-12">
+<!-- Overview Description -->
+<div class="lg:col-span-4 glass-card p-8 rounded-2xl flex flex-col justify-center">
+<div class="w-12 h-12 bg-primary-container/10 rounded-full flex items-center justify-center mb-6">
+<span class="material-symbols-outlined text-primary" data-icon="account_tree">account_tree</span>
+</div>
+<h3 class="font-headline-md text-headline-md mb-4 text-on-surface">Consistency by Design</h3>
+<p class="text-on-surface-variant leading-relaxed">
+                    Every API endpoint in the PayHub Super App ecosystem adheres to a predictable JSON schema. This ensures that whether you are processing a mobile top-up, a merchant payout, or a peer-to-peer transfer, your integration logic remains unified and robust.
+                </p>
+</div>
+<!-- Code Example Section -->
+<div class="lg:col-span-8 code-container group">
+<div class="flex items-center justify-between mb-4">
+<div class="flex gap-2">
+<div class="w-3 h-3 rounded-full bg-error/40"></div>
+<div class="w-3 h-3 rounded-full bg-surface-tint/40"></div>
+<div class="w-3 h-3 rounded-full bg-primary/40"></div>
+</div>
+<span class="text-outline-variant text-xs font-tabular-label uppercase">Response Schema</span>
+</div>
+<pre class="text-on-primary-container text-sm overflow-x-auto"><span class="text-secondary-fixed-dim">{</span>
+  <span class="text-primary-fixed-dim">"status"</span>: <span class="text-tertiary-fixed-dim">"success"</span>,
+  <span class="text-primary-fixed-dim">"ref"</span>: <span class="text-tertiary-fixed-dim">"PHUB_TRX_882910X"</span>,
+  <span class="text-primary-fixed-dim">"desc"</span>: <span class="text-tertiary-fixed-dim">"Transaction completed successfully"</span>,
+  <span class="text-primary-fixed-dim">"data"</span>: {
+    <span class="text-primary-fixed-dim">"amount"</span>: <span class="text-tertiary-fixed-dim">5000.00</span>,
+    <span class="text-primary-fixed-dim">"currency"</span>: <span class="text-tertiary-fixed-dim">"NGN"</span>,
+    <span class="text-primary-fixed-dim">"balance_after"</span>: <span class="text-tertiary-fixed-dim">12450.50</span>
+  }
+<span class="text-secondary-fixed-dim">}</span></pre>
+<div class="absolute bottom-4 right-4 opacity-0 group-hover:opacity-100 transition-opacity">
+<button class="bg-surface-container-highest/20 hover:bg-surface-container-highest/40 text-on-primary-container px-3 py-1.5 rounded-lg text-xs flex items-center gap-2 border border-outline-variant/30">
+<span class="material-symbols-outlined text-sm" data-icon="content_copy">content_copy</span>
+                        Copy Code
+                    </button>
+</div>
+</div>
+</div>
+<!-- Status Code Table -->
+<section class="mb-12">
+<h3 class="font-headline-md text-headline-md mb-6 flex items-center gap-3">
+<span class="material-symbols-outlined text-primary" data-icon="list_alt">list_alt</span>
+                Primary Status Codes
+            </h3>
+<div class="glass-card rounded-2xl overflow-hidden">
+<table class="w-full text-left border-collapse">
+<thead class="bg-surface-container-high border-b border-outline-variant">
+<tr>
+<th class="px-6 py-4 font-headline-md text-sm text-on-surface">Status String</th>
+<th class="px-6 py-4 font-headline-md text-sm text-on-surface">Description</th>
+<th class="px-6 py-4 font-headline-md text-sm text-on-surface">Recommended Action</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-outline-variant">
+<tr class="hover:bg-primary-container/5 transition-colors">
+<td class="px-6 py-5">
+<span class="bg-green-100 text-green-700 px-3 py-1 rounded-full text-xs font-bold font-tabular-label border border-green-200 uppercase">success</span>
+</td>
+<td class="px-6 py-5 text-on-surface-variant font-body-lg">Operation completed successfully and funds have been moved.</td>
+<td class="px-6 py-5 text-on-surface-variant italic text-sm">Update local ledger; Notify end-user.</td>
+</tr>
+<tr class="hover:bg-primary-container/5 transition-colors">
+<td class="px-6 py-5">
+<span class="bg-amber-100 text-amber-700 px-3 py-1 rounded-full text-xs font-bold font-tabular-label border border-amber-200 uppercase">pending</span>
+</td>
+<td class="px-6 py-5 text-on-surface-variant font-body-lg">Transaction is being processed by downstream providers.</td>
+<td class="px-6 py-5 text-on-surface-variant italic text-sm">Requery using the <code class="bg-surface-container px-1 rounded text-primary">/verify</code> endpoint after 60s.</td>
+</tr>
+<tr class="hover:bg-primary-container/5 transition-colors">
+<td class="px-6 py-5">
+<span class="bg-red-100 text-red-700 px-3 py-1 rounded-full text-xs font-bold font-tabular-label border border-red-200 uppercase">failed</span>
+</td>
+<td class="px-6 py-5 text-on-surface-variant font-body-lg">Operation failed. Check the <code class="font-bold">desc</code> field for the specific error reason.</td>
+<td class="px-6 py-5 text-on-surface-variant italic text-sm">Do not retry automatically; Inspect payload.</td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+<!-- Error Category Breakdown -->
+<section class="mb-12">
+<h3 class="font-headline-md text-headline-md mb-8">Error Categories</h3>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-card-gap">
+<!-- Authentication Errors -->
+<div class="glass-card p-6 rounded-2xl border-l-4 border-primary">
+<div class="flex items-center gap-4 mb-4">
+<span class="material-symbols-outlined text-primary" data-icon="lock_open">lock_open</span>
+<h4 class="font-bold">Authentication</h4>
+</div>
+<ul class="space-y-3 text-sm text-on-surface-variant">
+<li class="flex items-start gap-2">
+<span class="material-symbols-outlined text-xs mt-1 text-primary">circle</span>
+<span>Invalid API Key: Your secret key is incorrect.</span>
+</li>
+<li class="flex items-start gap-2">
+<span class="material-symbols-outlined text-xs mt-1 text-primary">circle</span>
+<span>IP Not Whitelisted: Current server IP rejected.</span>
+</li>
+</ul>
+</div>
+<!-- Validation Errors -->
+<div class="glass-card p-6 rounded-2xl border-l-4 border-secondary">
+<div class="flex items-center gap-4 mb-4">
+<span class="material-symbols-outlined text-secondary" data-icon="fact_check">fact_check</span>
+<h4 class="font-bold">Validation</h4>
+</div>
+<ul class="space-y-3 text-sm text-on-surface-variant">
+<li class="flex items-start gap-2">
+<span class="material-symbols-outlined text-xs mt-1 text-secondary">circle</span>
+<span>Invalid Phone/Network: Mismatch in carrier data.</span>
+</li>
+<li class="flex items-start gap-2">
+<span class="material-symbols-outlined text-xs mt-1 text-secondary">circle</span>
+<span>Insufficient Funds: Wallet balance too low.</span>
+</li>
+</ul>
+</div>
+<!-- System Errors -->
+<div class="glass-card p-6 rounded-2xl border-l-4 border-error">
+<div class="flex items-center gap-4 mb-4">
+<span class="material-symbols-outlined text-error" data-icon="dns">dns</span>
+<h4 class="font-bold">System</h4>
+</div>
+<ul class="space-y-3 text-sm text-on-surface-variant">
+<li class="flex items-start gap-2">
+<span class="material-symbols-outlined text-xs mt-1 text-error">circle</span>
+<span>Provider Down: Upstream carrier offline.</span>
+</li>
+<li class="flex items-start gap-2">
+<span class="material-symbols-outlined text-xs mt-1 text-error">circle</span>
+<span>Failover Active: Secondary route engaged.</span>
+</li>
+</ul>
+</div>
+</div>
+</section>
+<!-- AI Logic Note -->
+<section class="mb-12 relative overflow-hidden bg-primary-container text-on-primary-container p-8 rounded-3xl">
+<div class="absolute -right-20 -top-20 w-64 h-64 bg-secondary/20 rounded-full blur-[80px]"></div>
+<div class="flex flex-col lg:flex-row gap-8 items-center relative z-10">
+<div class="lg:w-1/4 flex flex-col items-center">
+<span class="material-symbols-outlined text-[64px] mb-4" data-icon="smart_toy" data-weight="fill">smart_toy</span>
+<span class="font-headline-md text-center">AI Transaction Logic</span>
+</div>
+<div class="lg:w-3/4 border-l border-on-primary-container/20 pl-8">
+<p class="font-body-lg mb-4 opacity-90 leading-relaxed">
+                        To maintain instantaneous user experiences, AI-initiated transactions (automatic reloads or predictions) are treated as <span class="font-bold italic underline">Optimistic Debits</span>.
+                    </p>
+<div class="bg-black/20 p-4 rounded-xl backdrop-blur-sm">
+<p class="text-sm">
+<span class="font-bold">Note:</span> These result in an immediate 'pending' state. If the transaction eventually reaches a final 'failure' state after provider retries, an automated <span class="font-bold text-secondary-fixed">Refund Cron Job</span> is triggered within 300 seconds to restore the ledger balance.
+                        </p>
+</div>
+</div>
+</div>
+</section>
+<!-- Support CTA -->
+<section class="mb-12 flex flex-col md:flex-row gap-card-gap">
+<div class="flex-1 glass-card p-8 rounded-2xl text-center group hover:border-primary transition-all cursor-pointer">
+<span class="material-symbols-outlined text-primary text-4xl mb-4 group-hover:scale-110 transition-transform" data-icon="groups">groups</span>
+<h4 class="font-headline-md mb-2">Developer Community</h4>
+<p class="text-on-surface-variant text-sm mb-6">Join 5,000+ developers on Discord for real-time support and integration tips.</p>
+<button class="w-full py-3 rounded-xl border border-primary text-primary font-bold hover:bg-primary hover:text-white transition-all">Visit Forum</button>
+</div>
+<div class="flex-1 glass-card p-8 rounded-2xl text-center group hover:border-secondary transition-all cursor-pointer">
+<span class="material-symbols-outlined text-secondary text-4xl mb-4 group-hover:scale-110 transition-transform" data-icon="support_agent">support_agent</span>
+<h4 class="font-headline-md mb-2">Technical Support</h4>
+<p class="text-on-surface-variant text-sm mb-6">Open a ticket for high-priority production issues with our engineering team.</p>
+<button class="w-full py-3 rounded-xl bg-secondary text-white font-bold shadow-lg shadow-secondary/20 hover:opacity-90 transition-all">Submit Ticket</button>
+</div>
+</section>
+<!-- Footer / Trust Markers -->
+<footer class="mt-20 pt-8 border-t border-outline-variant text-center pb-12">
+<div class="flex justify-center items-center gap-8 mb-6 grayscale opacity-50">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined" data-icon="verified">verified</span>
+<span class="text-sm font-bold">NDIC INSURED</span>
+</div>
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined" data-icon="security">security</span>
+<span class="text-sm font-bold">PCI-DSS COMPLIANT</span>
+</div>
+</div>
+<p class="text-xs text-on-surface-variant">© 2024 PayHub Enterprise. All rights reserved. API Version 2.4.402-BETA</p>
+</footer>
+</main>
+<!-- Mobile Navigation Shell (Logic) -->
+<div class="fixed inset-0 bg-black/50 z-[100] hidden transition-opacity" id="mobile-nav">
+<div class="bg-surface w-[280px] h-full shadow-2xl p-6 flex flex-col">
+<div class="flex justify-between items-center mb-8">
+<span class="font-bold text-primary">PayHub Menu</span>
+<span class="material-symbols-outlined cursor-pointer" onclick="toggleMobileNav()">close</span>
+</div>
+<nav class="space-y-4">
+<a class="flex items-center gap-3 text-on-surface-variant" href="#"><span class="material-symbols-outlined">dashboard</span> Dashboard</a>
+<a class="flex items-center gap-3 text-primary font-bold" href="#"><span class="material-symbols-outlined">api</span> API Docs</a>
+<a class="flex items-center gap-3 text-on-surface-variant" href="#"><span class="material-symbols-outlined">settings</span> Settings</a>
+</nav>
+</div>
+</div>
+<script>
+        function toggleMobileNav() {
+            const nav = document.getElementById('mobile-nav');
+            nav.classList.toggle('hidden');
+        }
+
+        // Simple interactive code block copy effect
+        document.querySelector('button').addEventListener('click', function() {
+            const btn = this;
+            const originalText = btn.innerHTML;
+            btn.innerHTML = '<span class="material-symbols-outlined text-sm">done</span> Copied!';
+            btn.classList.add('bg-green-500/20');
+            setTimeout(() => {
+                btn.innerHTML = originalText;
+                btn.classList.remove('bg-green-500/20');
+            }, 2000);
+        });
+
+        // Add subtle animation to cards on scroll
+        const observerOptions = {
+            threshold: 0.1
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('translate-y-0', 'opacity-100');
+                    entry.target.classList.remove('translate-y-4', 'opacity-0');
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.glass-card').forEach(card => {
+            card.classList.add('transition-all', 'duration-700', 'translate-y-4', 'opacity-0');
+            observer.observe(card);
+        });
+    </script>
+</body></html>

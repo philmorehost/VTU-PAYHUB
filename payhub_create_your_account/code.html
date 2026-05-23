@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Register | PayHub - Future of Payments</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@500;700&amp;family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                      "on-primary-fixed": "#22005d",
+                      "on-primary": "#ffffff",
+                      "on-primary-container": "#d0beff",
+                      "error": "#ba1a1a",
+                      "tertiary-container": "#963200",
+                      "surface-container-highest": "#e5e2e1",
+                      "on-surface-variant": "#494456",
+                      "on-background": "#1c1b1b",
+                      "on-tertiary": "#ffffff",
+                      "surface-variant": "#e5e2e1",
+                      "surface-bright": "#fcf9f8",
+                      "error-container": "#ffdad6",
+                      "on-tertiary-container": "#ffb79d",
+                      "on-secondary-container": "#fffbff",
+                      "surface-container-low": "#f6f3f2",
+                      "tertiary-fixed-dim": "#ffb59a",
+                      "surface-tint": "#6d23f9",
+                      "surface-container": "#f0edec",
+                      "on-error": "#ffffff",
+                      "primary": "#4800b2",
+                      "inverse-on-surface": "#f3f0ef",
+                      "primary-fixed-dim": "#cfbdff",
+                      "on-error-container": "#93000a",
+                      "surface": "#fcf9f8",
+                      "outline": "#7a7488",
+                      "secondary-container": "#e2165f",
+                      "surface-container-high": "#ebe7e7",
+                      "inverse-surface": "#313030",
+                      "on-tertiary-fixed-variant": "#802a00",
+                      "secondary-fixed": "#ffd9de",
+                      "inverse-primary": "#cfbdff",
+                      "tertiary-fixed": "#ffdbcf",
+                      "on-secondary-fixed-variant": "#900038",
+                      "on-secondary-fixed": "#400014",
+                      "on-primary-fixed-variant": "#5300cd",
+                      "surface-container-lowest": "#ffffff",
+                      "tertiary": "#6f2300",
+                      "on-tertiary-fixed": "#380d00",
+                      "primary-fixed": "#e8ddff",
+                      "outline-variant": "#cbc3d9",
+                      "secondary": "#b80049",
+                      "on-secondary": "#ffffff",
+                      "on-surface": "#1c1b1b",
+                      "background": "#fcf9f8",
+                      "secondary-fixed-dim": "#ffb2be",
+                      "primary-container": "#6200ee",
+                      "surface-dim": "#dcd9d9"
+              },
+              "borderRadius": {
+                      "DEFAULT": "0.25rem",
+                      "lg": "0.5rem",
+                      "xl": "0.75rem",
+                      "full": "9999px"
+              },
+              "spacing": {
+                      "container-padding": "24px",
+                      "base": "8px",
+                      "gutter": "16px",
+                      "card-gap": "20px"
+              },
+              "fontFamily": {
+                      "body-sm": ["Inter"],
+                      "tabular-label": ["JetBrains Mono"],
+                      "headline-lg": ["Inter"],
+                      "headline-lg-mobile": ["Inter"],
+                      "display-currency": ["JetBrains Mono"],
+                      "body-lg": ["Inter"],
+                      "headline-md": ["Inter"]
+              },
+              "fontSize": {
+                      "body-sm": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                      "tabular-label": ["12px", {"lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "500"}],
+                      "headline-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "700"}],
+                      "headline-lg-mobile": ["24px", {"lineHeight": "32px", "fontWeight": "700"}],
+                      "display-currency": ["40px", {"lineHeight": "48px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                      "body-lg": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                      "headline-md": ["20px", {"lineHeight": "28px", "fontWeight": "600"}]
+              }
+            },
+          },
+        }
+    </script>
+<style>
+        .glass-panel {
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+        }
+        .gradient-button {
+            background: linear-gradient(135deg, #6200EE 0%, #E91E63 100%);
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .gradient-button:hover {
+            filter: brightness(1.1);
+            transform: translateY(-1px);
+            box-shadow: 0 10px 20px -10px rgba(98, 0, 238, 0.5);
+        }
+        .input-focus-effect:focus-within {
+            box-shadow: 0 0 0 2px #6200ee;
+        }
+        .floating-label-input:focus-within label,
+        .floating-label-input input:not(:placeholder-shown) + label {
+            transform: translateY(-20px) scale(0.85);
+            color: #6200ee;
+            background-color: white;
+            padding: 0 4px;
+        }
+        .ambient-glow {
+            position: fixed;
+            width: 600px;
+            height: 600px;
+            background: radial-gradient(circle, rgba(98, 0, 238, 0.08) 0%, rgba(233, 30, 99, 0.05) 50%, transparent 100%);
+            border-radius: 50%;
+            z-index: -1;
+            filter: blur(60px);
+        }
+    </style>
+</head>
+<body class="bg-surface font-body-lg text-on-surface min-h-screen flex flex-col">
+<!-- Ambient Background Decorations -->
+<div class="ambient-glow top-[-200px] left-[-200px]"></div>
+<div class="ambient-glow bottom-[-200px] right-[-200px]"></div>
+<!-- Header (Shared Component: TopAppBar) -->
+<header class="bg-surface dark:bg-background docked full-width top-0 z-50">
+<nav class="flex justify-between items-center w-full px-container-padding py-4 max-w-7xl mx-auto">
+<div class="text-headline-md font-headline-md text-primary dark:text-primary-fixed flex items-center gap-2">
+<span class="material-symbols-outlined text-primary-container" style="font-variation-settings: 'FILL' 1;">account_balance_wallet</span>
+<span>PayHub</span>
+</div>
+<div class="flex items-center gap-4">
+<button class="text-on-surface-variant hover:text-primary transition-colors material-symbols-outlined scale-95 active:scale-90 transition-transform">help_outline</button>
+</div>
+</nav>
+</header>
+<!-- Main Content -->
+<main class="flex-grow flex items-center justify-center px-container-padding py-12">
+<div class="w-full max-w-[1100px] grid md:grid-cols-2 gap-12 items-center">
+<!-- Left Side: Visual/Branding -->
+<div class="hidden md:flex flex-col space-y-8">
+<div class="space-y-4">
+<h1 class="font-headline-lg text-headline-lg text-on-background leading-tight">
+                        Join the future of <span class="text-primary-container">payments</span>
+</h1>
+<p class="text-body-lg text-on-surface-variant max-w-md">
+                        Experience institutional-grade security with the speed of light. Manage assets, pay bills, and transfer globally in seconds.
+                    </p>
+</div>
+<div class="relative rounded-xl overflow-hidden aspect-video shadow-2xl">
+<img class="w-full h-full object-cover" data-alt="A high-fidelity 3D digital render of glowing purple and magenta fluid dynamic waves flowing through a dark space, representing high-speed data and financial transactions. The lighting is sophisticated with soft ambient glares and glassmorphic reflections. The overall aesthetic is futuristic, clean, and professional, perfectly aligning with a modern fintech brand identity." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAftpSh67Uu4hP84qL9IxfNHF1LYHmqGNhObJh82bQb9q1WeTw190ESM8VR1crs0LyUvko1tlNGDD3DSUGsGAaNT-b4cT2QILmTQ1C3jRmq-ocXlTk3MYLs4Ug8KMPLpIZs7P8LLfCbjDg96nxeOS8aBXibLNZRQyOGhgdeP5o__xdb9Eia4KqH-WIjeFqk42Y29eqX_kHsClhIAdIoJPWYwicLnV5IYEwE2J2Z77EliGYzQoPYKrYkZO8yIVFoEyri1dd0RWAL7u4"/>
+<div class="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent flex flex-col justify-end p-8">
+<div class="flex gap-4">
+<div class="flex items-center gap-2 bg-white/10 backdrop-blur-md px-3 py-1 rounded-full border border-white/20">
+<span class="material-symbols-outlined text-white text-[16px]" style="font-variation-settings: 'FILL' 1;">verified</span>
+<span class="text-white text-tabular-label font-tabular-label uppercase">CBN Licensed</span>
+</div>
+<div class="flex items-center gap-2 bg-white/10 backdrop-blur-md px-3 py-1 rounded-full border border-white/20">
+<span class="material-symbols-outlined text-white text-[16px]" style="font-variation-settings: 'FILL' 1;">shield</span>
+<span class="text-white text-tabular-label font-tabular-label uppercase">NDIC Insured</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Right Side: Registration Form -->
+<div class="glass-panel p-8 md:p-10 rounded-xl shadow-xl space-y-6">
+<div class="space-y-2 md:hidden">
+<h1 class="font-headline-lg-mobile text-headline-lg-mobile text-on-background">Join the future</h1>
+</div>
+<!-- Google Auth -->
+<button class="w-full py-4 px-6 border border-outline-variant rounded-lg flex items-center justify-center gap-3 hover:bg-surface-container-low transition-all active:scale-[0.98]">
+<img alt="Google" class="w-5 h-5" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDve6MIdd8MUy9z6Kyasl7hJeGTrrBhz_GGvc1F3KfKFKzHRmYqShWBKDEdUPl6YU23lPq5BdCGsKYN04CWSaz2mCslHBoBLyAQVHhnpmgf_JHHAcJ-s6d6mS8ecGIbOjkyFqY_yBwq5-i7dGCn9P4dI3sHuR9-aUB6rC67iLxL3ohI6DQYGnJKoqtktX2RODKS6eHU41FFXj4JivCkDQ86654p5X9c1KataGJdZJkBfTwDAk5qtjKhjahEh5IgZRUkYQwqLvw1E_o"/>
+<span class="font-headline-md text-[16px]">Register with Google</span>
+</button>
+<div class="flex items-center gap-4 py-2">
+<div class="h-[1px] flex-grow bg-outline-variant"></div>
+<span class="text-body-sm text-outline font-tabular-label uppercase">or with email</span>
+<div class="h-[1px] flex-grow bg-outline-variant"></div>
+</div>
+<!-- Form Fields -->
+<form class="space-y-4" onsubmit="return false">
+<!-- Full Name -->
+<div class="relative floating-label-input">
+<input class="w-full h-[56px] px-4 pt-2 border border-outline rounded-lg focus:ring-0 focus:border-primary-container outline-none transition-all peer" id="fullname" placeholder=" " type="text"/>
+<label class="absolute left-4 top-4 text-on-surface-variant transition-all pointer-events-none" for="fullname">Full Name</label>
+</div>
+<!-- Email -->
+<div class="relative floating-label-input">
+<input class="w-full h-[56px] px-4 pt-2 border border-outline rounded-lg focus:ring-0 focus:border-primary-container outline-none transition-all peer" id="email" placeholder=" " type="email"/>
+<label class="absolute left-4 top-4 text-on-surface-variant transition-all pointer-events-none" for="email">Email Address</label>
+</div>
+<!-- Phone Number -->
+<div class="relative floating-label-input">
+<input class="w-full h-[56px] px-4 pt-2 border border-outline rounded-lg focus:ring-0 focus:border-primary-container outline-none transition-all peer" id="phone" placeholder=" " type="tel"/>
+<label class="absolute left-4 top-4 text-on-surface-variant transition-all pointer-events-none" for="phone">Phone Number</label>
+</div>
+<!-- Password -->
+<div class="relative floating-label-input">
+<input class="w-full h-[56px] px-4 pt-2 border border-outline rounded-lg focus:ring-0 focus:border-primary-container outline-none transition-all peer" id="password" placeholder=" " type="password"/>
+<label class="absolute left-4 top-4 text-on-surface-variant transition-all pointer-events-none" for="password">Password</label>
+<button class="absolute right-4 top-4 text-outline material-symbols-outlined" type="button">visibility</button>
+</div>
+<!-- Terms -->
+<div class="flex items-start gap-3 pt-2">
+<div class="flex items-center h-5">
+<input class="w-5 h-5 rounded border-outline text-primary-container focus:ring-primary-container" id="terms" type="checkbox"/>
+</div>
+<label class="text-body-sm text-on-surface-variant" for="terms">
+                            I agree to the <a class="text-primary font-semibold hover:underline" href="#">Terms of Service</a> and <a class="text-primary font-semibold hover:underline" href="#">Privacy Policy</a>.
+                        </label>
+</div>
+<!-- Submit Button -->
+<button class="w-full py-4 rounded-lg text-on-primary font-headline-md text-[18px] gradient-button shadow-lg mt-4" type="submit">
+                        Create Account
+                    </button>
+</form>
+<p class="text-center text-body-sm text-on-surface-variant pt-2">
+                    Already have an account? <a class="text-secondary font-semibold hover:underline" href="#">Log in</a>
+</p>
+</div>
+</div>
+</main>
+<!-- Footer (Shared Component: Footer) -->
+<footer class="bg-surface-container-lowest dark:bg-surface-container-lowest border-t border-outline-variant dark:border-outline mt-auto">
+<div class="w-full px-container-padding py-base flex flex-col md:flex-row justify-between items-center gap-4 max-w-7xl mx-auto">
+<div class="text-body-lg font-headline-md text-primary dark:text-primary-fixed">PayHub</div>
+<div class="text-body-sm font-body-sm text-secondary dark:text-secondary-fixed text-center">
+                © 2024 PayHub. Secured by institutional-grade encryption.
+            </div>
+<div class="flex gap-6">
+<a class="text-on-surface-variant dark:text-outline-variant text-body-sm hover:text-secondary dark:hover:text-secondary-fixed underline transition-all opacity-80 hover:opacity-100" href="#">Privacy Policy</a>
+<a class="text-on-surface-variant dark:text-outline-variant text-body-sm hover:text-secondary dark:hover:text-secondary-fixed underline transition-all opacity-80 hover:opacity-100" href="#">Terms of Service</a>
+<a class="text-on-surface-variant dark:text-outline-variant text-body-sm hover:text-secondary dark:hover:text-secondary-fixed underline transition-all opacity-80 hover:opacity-100" href="#">Contact Support</a>
+</div>
+</div>
+</footer>
+<script>
+        // Micro-interaction for password visibility
+        const toggleBtn = document.querySelector('.material-symbols-outlined:last-of-type');
+        const passInput = document.getElementById('password');
+        
+        if (toggleBtn && passInput) {
+            toggleBtn.addEventListener('click', () => {
+                const isPass = passInput.type === 'password';
+                passInput.type = isPass ? 'text' : 'password';
+                toggleBtn.textContent = isPass ? 'visibility_off' : 'visibility';
+            });
+        }
+
+        // Ambient movement for background glow
+        document.addEventListener('mousemove', (e) => {
+            const glows = document.querySelectorAll('.ambient-glow');
+            const x = e.clientX / window.innerWidth;
+            const y = e.clientY / window.innerHeight;
+            
+            glows.forEach((glow, index) => {
+                const speed = (index + 1) * 20;
+                glow.style.transform = `translate(${x * speed}px, ${y * speed}px)`;
+            });
+        });
+    </script>
+</body></html>

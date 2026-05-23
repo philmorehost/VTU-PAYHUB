@@ -1,0 +1,481 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>PayHub Smart Pricing AI Dashboard</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&amp;family=JetBrains+Mono:wght@500;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                      "on-tertiary": "#ffffff",
+                      "on-error-container": "#93000a",
+                      "on-tertiary-container": "#ffb79d",
+                      "inverse-surface": "#313030",
+                      "error-container": "#ffdad6",
+                      "secondary-container": "#e2165f",
+                      "surface": "#fcf9f8",
+                      "surface-tint": "#6d23f9",
+                      "surface-bright": "#fcf9f8",
+                      "primary-fixed": "#e8ddff",
+                      "on-primary-fixed-variant": "#5300cd",
+                      "on-primary": "#ffffff",
+                      "on-secondary-container": "#fffbff",
+                      "surface-container-highest": "#e5e2e1",
+                      "secondary-fixed-dim": "#ffb2be",
+                      "on-surface": "#1c1b1b",
+                      "on-surface-variant": "#494456",
+                      "on-background": "#1c1b1b",
+                      "on-secondary-fixed": "#400014",
+                      "outline-variant": "#cbc3d9",
+                      "on-tertiary-fixed": "#380d00",
+                      "primary-container": "#6200ee",
+                      "surface-dim": "#dcd9d9",
+                      "surface-container-low": "#f6f3f2",
+                      "on-primary-container": "#d0beff",
+                      "tertiary-fixed-dim": "#ffb59a",
+                      "surface-container-high": "#ebe7e7",
+                      "on-primary-fixed": "#22005d",
+                      "on-error": "#ffffff",
+                      "outline": "#7a7488",
+                      "error": "#ba1a1a",
+                      "surface-container": "#f0edec",
+                      "inverse-primary": "#cfbdff",
+                      "surface-variant": "#e5e2e1",
+                      "secondary-fixed": "#ffd9de",
+                      "on-secondary": "#ffffff",
+                      "on-secondary-fixed-variant": "#900038",
+                      "secondary": "#b80049",
+                      "tertiary": "#6f2300",
+                      "primary": "#4800b2",
+                      "on-tertiary-fixed-variant": "#802a00",
+                      "background": "#fcf9f8",
+                      "tertiary-fixed": "#ffdbcf",
+                      "tertiary-container": "#963200",
+                      "inverse-on-surface": "#f3f0ef",
+                      "surface-container-lowest": "#ffffff",
+                      "primary-fixed-dim": "#cfbdff"
+              },
+              "borderRadius": {
+                      "DEFAULT": "0.25rem",
+                      "lg": "0.5rem",
+                      "xl": "0.75rem",
+                      "full": "9999px"
+              },
+              "spacing": {
+                      "base": "8px",
+                      "gutter": "16px",
+                      "container-padding": "24px",
+                      "card-gap": "20px"
+              },
+              "fontFamily": {
+                      "headline-lg": ["Inter"],
+                      "tabular-label": ["JetBrains Mono"],
+                      "headline-md": ["Inter"],
+                      "display-currency": ["JetBrains Mono"],
+                      "body-sm": ["Inter"],
+                      "body-lg": ["Inter"]
+              },
+              "fontSize": {
+                      "headline-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "700"}],
+                      "tabular-label": ["12px", {"lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "500"}],
+                      "headline-md": ["20px", {"lineHeight": "28px", "fontWeight": "600"}],
+                      "display-currency": ["40px", {"lineHeight": "48px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                      "body-sm": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                      "body-lg": ["16px", {"lineHeight": "24px", "fontWeight": "400"}]
+              }
+            },
+          },
+        }
+    </script>
+<style>
+        .glass-card {
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.4);
+            box-shadow: 0 4px 16px -1px rgba(98, 0, 238, 0.08);
+        }
+        .active-nav-glow {
+            box-shadow: 0 0 15px rgba(98, 0, 238, 0.2);
+        }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .fill-icon {
+            font-variation-settings: 'FILL' 1;
+        }
+    </style>
+</head>
+<body class="bg-background text-on-background font-body-lg overflow-x-hidden">
+<!-- Sidebar Navigation (Desktop) -->
+<aside class="fixed left-0 top-0 h-full w-[280px] hidden lg:flex flex-col bg-surface-container-low border-r border-outline-variant z-50 py-8 space-y-2">
+<div class="px-8 mb-10">
+<h1 class="font-headline-md text-headline-md font-black text-primary">PayHub</h1>
+</div>
+<nav class="flex-1 space-y-1">
+<div class="text-on-surface-variant hover:bg-surface-container-high rounded-xl mx-4 my-1 px-4 py-3 flex items-center gap-3 cursor-pointer transition-all duration-200">
+<span class="material-symbols-outlined">dashboard</span>
+<span class="font-body-lg text-body-lg">Dashboard</span>
+</div>
+<div class="text-on-surface-variant hover:bg-surface-container-high rounded-xl mx-4 my-1 px-4 py-3 flex items-center gap-3 cursor-pointer transition-all duration-200">
+<span class="material-symbols-outlined">smartphone</span>
+<span class="font-body-lg text-body-lg">Airtime</span>
+</div>
+<div class="text-on-surface-variant hover:bg-surface-container-high rounded-xl mx-4 my-1 px-4 py-3 flex items-center gap-3 cursor-pointer transition-all duration-200">
+<span class="material-symbols-outlined">signal_cellular_alt</span>
+<span class="font-body-lg text-body-lg">Data</span>
+</div>
+<div class="text-on-surface-variant hover:bg-surface-container-high rounded-xl mx-4 my-1 px-4 py-3 flex items-center gap-3 cursor-pointer transition-all duration-200">
+<span class="material-symbols-outlined">electric_bolt</span>
+<span class="font-body-lg text-body-lg">Electricity</span>
+</div>
+<!-- ACTIVE: Pricing & Comms (Simulated context match) -->
+<div class="bg-primary-container text-on-primary-container font-semibold rounded-xl mx-4 my-1 px-4 py-3 flex items-center gap-3 active-nav-glow cursor-pointer transition-all duration-200">
+<span class="material-symbols-outlined fill-icon" style="font-variation-settings: 'FILL' 1;">insights</span>
+<span class="font-body-lg text-body-lg">Pricing &amp; Comms</span>
+</div>
+<div class="text-on-surface-variant hover:bg-surface-container-high rounded-xl mx-4 my-1 px-4 py-3 flex items-center gap-3 cursor-pointer transition-all duration-200">
+<span class="material-symbols-outlined">settings</span>
+<span class="font-body-lg text-body-lg">Settings</span>
+</div>
+</nav>
+<div class="px-4 py-6 border-t border-outline-variant/30">
+<div class="bg-surface-container-high rounded-2xl p-4 flex items-center gap-3">
+<img alt="User Profile" class="w-10 h-10 rounded-full bg-primary-fixed shadow-inner" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDIINyIkpAuB9fJ1MSH5r_v9jlm6PAujcmvNBlNL83AR9wy7lohTZbRQ4jxjOoOFxwLpdydOazrGQx7hE1QUtSWXq4L_XS0DMoXoomMaX1-FJHXO_QhwvdUhl7HmJOIDEFIjlH8QyMFyzu3VnGgdsNh1gvVAiFJeiG_PBHnPnG3LqZAcJwKLDVoLAX1g-FlHSlKtmx_XuY2r1W5nPHt8ECU5y8RF0J9c1uZSkL2yl5OsCPKfYCR8nyWMtqq7kSGn4DGQRI41H37dTI"/>
+<div>
+<p class="font-bold text-on-surface text-sm">Alex Johnson</p>
+<p class="text-xs text-on-surface-variant">Admin Strategist</p>
+</div>
+</div>
+<button class="w-full mt-4 bg-primary text-on-primary py-3 rounded-xl font-bold active:scale-95 transition-transform">
+                Logout
+            </button>
+</div>
+</aside>
+<!-- Main Content Area -->
+<main class="lg:ml-[280px] min-h-screen">
+<!-- Top App Bar -->
+<header class="fixed top-0 right-0 left-0 lg:left-[280px] bg-surface/80 backdrop-blur-xl border-b border-outline-variant/30 h-16 z-40 px-container-padding flex justify-between items-center">
+<div class="flex items-center gap-4">
+<button class="lg:hidden p-2 text-primary">
+<span class="material-symbols-outlined">menu</span>
+</button>
+<h2 class="font-headline-md text-headline-md font-bold text-primary">Smart Pricing AI Strategy</h2>
+</div>
+<div class="flex items-center gap-gutter">
+<div class="hidden md:flex items-center gap-2 bg-surface-container-high px-4 py-2 rounded-full border border-outline-variant/20">
+<span class="text-xs font-bold text-on-surface-variant uppercase tracking-wider">Wallet</span>
+<span class="font-tabular-label text-tabular-label font-bold text-primary">₦24,500,000.00</span>
+</div>
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-on-surface-variant cursor-pointer hover:text-primary transition-colors">notifications</span>
+<span class="material-symbols-outlined text-on-surface-variant cursor-pointer hover:text-primary transition-colors">help</span>
+</div>
+</div>
+</header>
+<!-- Dashboard Canvas -->
+<section class="pt-24 pb-12 px-container-padding max-w-7xl mx-auto space-y-gutter">
+<!-- Hero Header & Global Toggle -->
+<div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8">
+<div>
+<span class="text-primary font-bold text-sm tracking-widest uppercase">System Engine</span>
+<h1 class="font-headline-lg text-headline-lg mt-1">Autonomous Yield Management</h1>
+<p class="text-on-surface-variant mt-2 max-w-2xl">AI-driven margin optimization reacting to real-time competitor pricing and provider availability across West African telcos.</p>
+</div>
+<div class="bg-surface-container rounded-2xl p-4 flex items-center justify-between min-w-[320px] border border-outline-variant/50">
+<div class="flex flex-col">
+<span class="text-sm font-bold text-on-surface">Global AI Optimization</span>
+<span class="text-xs text-on-tertiary-fixed-variant">System-wide auto-balancing</span>
+</div>
+<label class="relative inline-flex items-center cursor-pointer">
+<input checked="" class="sr-only peer" type="checkbox"/>
+<div class="w-14 h-8 bg-surface-variant peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full rtl:peer-checked:after:-translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-1 after:start-[4px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-6 after:w-6 after:transition-all peer-checked:bg-primary"></div>
+</label>
+</div>
+</div>
+<!-- Key Metrics Bento Grid -->
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-card-gap">
+<div class="glass-card p-6 rounded-3xl relative overflow-hidden group">
+<div class="absolute -right-4 -top-4 w-20 h-20 bg-primary/5 rounded-full blur-2xl group-hover:bg-primary/10 transition-colors"></div>
+<p class="text-on-surface-variant font-body-sm mb-1">Avg. Margin Optimization</p>
+<div class="flex items-baseline gap-2">
+<h3 class="font-display-currency text-display-currency text-primary">+1.24%</h3>
+<span class="material-symbols-outlined text-primary text-sm font-bold">trending_up</span>
+</div>
+<p class="text-xs text-secondary font-bold mt-2">↑ 0.12% from yesterday</p>
+</div>
+<div class="glass-card p-6 rounded-3xl relative overflow-hidden group">
+<div class="absolute -right-4 -top-4 w-20 h-20 bg-secondary/5 rounded-full blur-2xl group-hover:bg-secondary/10 transition-colors"></div>
+<p class="text-on-surface-variant font-body-sm mb-1">AI Intervention Count (24h)</p>
+<h3 class="font-display-currency text-display-currency text-on-surface">1,402</h3>
+<p class="text-xs text-on-surface-variant font-medium mt-2">Automated pricing adjustments</p>
+</div>
+<div class="glass-card p-6 rounded-3xl relative overflow-hidden group">
+<div class="absolute -right-4 -top-4 w-20 h-20 bg-tertiary/5 rounded-full blur-2xl group-hover:bg-tertiary/10 transition-colors"></div>
+<p class="text-on-surface-variant font-body-sm mb-1">Market Comp. Score</p>
+<div class="flex items-baseline gap-2">
+<h3 class="font-display-currency text-display-currency text-on-surface">94<span class="text-2xl">%</span></h3>
+</div>
+<div class="w-full bg-surface-variant h-1.5 rounded-full mt-4">
+<div class="bg-primary h-full rounded-full" style="width: 94%"></div>
+</div>
+</div>
+<div class="bg-primary-container p-6 rounded-3xl relative overflow-hidden shadow-xl">
+<div class="absolute -right-6 -bottom-6 w-32 h-32 bg-white/10 rounded-full blur-3xl"></div>
+<p class="text-on-primary-container font-body-sm mb-1">Revenue Uplift</p>
+<h3 class="font-display-currency text-display-currency text-white">₦3.8M</h3>
+<p class="text-xs text-white/80 font-medium mt-2">Attributed to AI strategies</p>
+</div>
+</div>
+<div class="grid grid-cols-1 lg:grid-cols-3 gap-card-gap">
+<!-- Provider Performance Chart -->
+<div class="lg:col-span-2 glass-card rounded-3xl p-8 flex flex-col">
+<div class="flex justify-between items-center mb-8">
+<div>
+<h4 class="font-headline-md text-headline-md text-on-surface">Provider Performance vs. Price</h4>
+<p class="text-body-sm text-on-surface-variant">Real-time cost efficiency analysis</p>
+</div>
+<div class="flex gap-2">
+<button class="bg-surface-container-high px-3 py-1 rounded-lg text-xs font-bold text-primary">Reliability</button>
+<button class="hover:bg-surface-container-high px-3 py-1 rounded-lg text-xs font-bold text-on-surface-variant transition-colors">Latency</button>
+</div>
+</div>
+<div class="flex-1 min-h-[300px] relative bg-surface-container-lowest rounded-2xl overflow-hidden border border-outline-variant/20 p-4">
+<!-- Stylized Data Visualization (SVG) -->
+<div class="absolute inset-0 flex items-center justify-center">
+<img alt="Abstract Market Performance Chart" class="w-full h-full object-cover opacity-80" data-alt="A sophisticated abstract data visualization chart on a pristine white background. The graphic features multiple intersecting paths of vibrant purple and magenta light trails representing market trends. The lines vary in thickness and glow intensity, set against a subtle grid pattern of light gray. The lighting is high-key and corporate, with a focus on precision and digital elegance, maintaining a light-mode fintech aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBxM0WJVY87ZZoD46eFp7lXM1Z8cS9Q2HwWLe_wVbMBN8H5pery0LLuWl778OwQBKCNkwYrDpjDOIrSJGbwAAXdEB9wR-_6WGMidwoxT0tFVYjLlOddEnb-g5KKY8tnsMXIFmjEmJ9-oXkao8ZiD_KgeEfwleqwXWfkLS3pOtHzaWx2L925LJxDgsS5SpaYnVyFz-IpqOYQEbX9wXN-6RskJ01Ehn5Ouca4_zrS521XlAnhq_Hg4-t8niyW6wAxhu-Yxn16xIn6an8"/>
+</div>
+<!-- Legend Overlay -->
+<div class="absolute bottom-4 left-4 flex gap-4">
+<div class="flex items-center gap-2">
+<div class="w-3 h-3 rounded-full bg-primary"></div>
+<span class="text-xs font-bold text-on-surface-variant">MTN Nigeria</span>
+</div>
+<div class="flex items-center gap-2">
+<div class="w-3 h-3 rounded-full bg-secondary"></div>
+<span class="text-xs font-bold text-on-surface-variant">Airtel</span>
+</div>
+<div class="flex items-center gap-2">
+<div class="w-3 h-3 rounded-full bg-tertiary"></div>
+<span class="text-xs font-bold text-on-surface-variant">9Mobile</span>
+</div>
+</div>
+</div>
+</div>
+<!-- AI Parameters Panel -->
+<div class="glass-card rounded-3xl p-8 space-y-6">
+<h4 class="font-headline-md text-headline-md text-on-surface">AI Parameters</h4>
+<!-- Target Margin Slider -->
+<div class="space-y-4">
+<div class="flex justify-between items-center">
+<label class="text-sm font-bold text-on-surface-variant">Target Margin</label>
+<span class="font-tabular-label text-primary font-bold">5.2%</span>
+</div>
+<input class="w-full h-2 bg-surface-variant rounded-lg appearance-none cursor-pointer accent-primary" max="7" min="3" step="0.1" type="range" value="5.2"/>
+<div class="flex justify-between text-[10px] font-bold text-outline uppercase tracking-tighter">
+<span>3% (Volume)</span>
+<span>7% (Profit)</span>
+</div>
+</div>
+<!-- Aggressiveness Level -->
+<div class="space-y-4">
+<label class="text-sm font-bold text-on-surface-variant">Aggressiveness Level</label>
+<div class="grid grid-cols-3 gap-2">
+<button class="py-3 px-1 border border-outline-variant rounded-xl text-xs font-bold text-on-surface-variant hover:bg-surface-container-high transition-colors">Cons.</button>
+<button class="py-3 px-1 bg-primary text-on-primary rounded-xl text-xs font-bold shadow-md">Balanced</button>
+<button class="py-3 px-1 border border-outline-variant rounded-xl text-xs font-bold text-on-surface-variant hover:bg-surface-container-high transition-colors">Aggr.</button>
+</div>
+</div>
+<!-- Manual Override List -->
+<div class="space-y-3 pt-4 border-t border-outline-variant/30">
+<label class="text-sm font-bold text-on-surface-variant flex items-center justify-between">
+                            Manual Override
+                            <span class="material-symbols-outlined text-sm cursor-pointer text-primary">add_circle</span>
+</label>
+<div class="space-y-2">
+<div class="flex items-center justify-between p-3 bg-surface-container rounded-xl border border-outline-variant/20">
+<div class="flex items-center gap-2">
+<span class="w-2 h-2 rounded-full bg-secondary-container"></span>
+<span class="text-xs font-medium">Ikeja Electric (VIP)</span>
+</div>
+<span class="text-[10px] font-bold bg-white text-secondary px-2 py-0.5 rounded-full border border-secondary/20">Fixed 2%</span>
+</div>
+<div class="flex items-center justify-between p-3 bg-surface-container rounded-xl border border-outline-variant/20">
+<div class="flex items-center gap-2">
+<span class="w-2 h-2 rounded-full bg-primary-container"></span>
+<span class="text-xs font-medium">MTN SME 10GB</span>
+</div>
+<span class="text-[10px] font-bold bg-white text-primary px-2 py-0.5 rounded-full border border-primary/20">Fixed 4.5%</span>
+</div>
+</div>
+</div>
+<button class="w-full py-4 bg-on-surface text-surface rounded-2xl font-bold hover:bg-on-surface-variant transition-colors flex items-center justify-center gap-2">
+<span class="material-symbols-outlined text-sm">save</span>
+                        Deploy Settings
+                    </button>
+</div>
+</div>
+<!-- Optimization Log Table -->
+<div class="glass-card rounded-3xl overflow-hidden border border-outline-variant/30">
+<div class="p-8 border-b border-outline-variant/30 flex justify-between items-center">
+<div>
+<h4 class="font-headline-md text-headline-md text-on-surface">Optimization Log</h4>
+<p class="text-body-sm text-on-surface-variant">Latest AI decisions and margin adjustments</p>
+</div>
+<button class="flex items-center gap-2 text-primary font-bold text-sm">
+                        View Full History
+                        <span class="material-symbols-outlined">arrow_forward</span>
+</button>
+</div>
+<div class="overflow-x-auto">
+<table class="w-full text-left">
+<thead class="bg-surface-container-low text-on-surface-variant text-xs font-bold uppercase tracking-widest">
+<tr>
+<th class="px-8 py-4">Service Name</th>
+<th class="px-8 py-4">Action</th>
+<th class="px-8 py-4">Reason</th>
+<th class="px-8 py-4">Impact</th>
+<th class="px-8 py-4">Status</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-outline-variant/20">
+<tr class="hover:bg-surface-container-lowest transition-colors">
+<td class="px-8 py-5">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-full bg-primary-fixed flex items-center justify-center">
+<span class="material-symbols-outlined text-primary">smartphone</span>
+</div>
+<div>
+<p class="font-bold text-on-surface">MTN SME 1GB</p>
+<p class="text-xs text-on-surface-variant">Data Top-up</p>
+</div>
+</div>
+</td>
+<td class="px-8 py-5">
+<span class="px-3 py-1 bg-secondary-fixed text-on-secondary-fixed-variant rounded-full text-[10px] font-black uppercase">Reduced Margin</span>
+</td>
+<td class="px-8 py-5">
+<p class="text-sm font-medium">Competitor Price Drop detected on 'MobiePay'</p>
+</td>
+<td class="px-8 py-5">
+<span class="font-tabular-label text-sm font-bold text-primary">-₦5.00/GB</span>
+</td>
+<td class="px-8 py-5">
+<div class="flex items-center gap-2">
+<div class="w-2 h-2 rounded-full bg-green-500 animate-pulse"></div>
+<span class="text-xs font-bold text-green-700">Applied</span>
+</div>
+</td>
+</tr>
+<tr class="hover:bg-surface-container-lowest transition-colors">
+<td class="px-8 py-5">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-full bg-tertiary-fixed flex items-center justify-center">
+<span class="material-symbols-outlined text-tertiary">electric_bolt</span>
+</div>
+<div>
+<p class="font-bold text-on-surface">Ikeja Electric</p>
+<p class="text-xs text-on-surface-variant">Utility Payment</p>
+</div>
+</div>
+</td>
+<td class="px-8 py-5">
+<span class="px-3 py-1 bg-primary-fixed text-on-primary-fixed-variant rounded-full text-[10px] font-black uppercase">Increased Margin</span>
+</td>
+<td class="px-8 py-5">
+<p class="text-sm font-medium">Provider Reliability Surge (99.8%)</p>
+</td>
+<td class="px-8 py-5">
+<span class="font-tabular-label text-sm font-bold text-primary">+0.5% Commission</span>
+</td>
+<td class="px-8 py-5">
+<div class="flex items-center gap-2">
+<div class="w-2 h-2 rounded-full bg-green-500"></div>
+<span class="text-xs font-bold text-green-700">Applied</span>
+</div>
+</td>
+</tr>
+<tr class="hover:bg-surface-container-lowest transition-colors">
+<td class="px-8 py-5">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-full bg-secondary-fixed flex items-center justify-center">
+<span class="material-symbols-outlined text-secondary">tv</span>
+</div>
+<div>
+<p class="font-bold text-on-surface">DSTV Premium</p>
+<p class="text-xs text-on-surface-variant">Cable TV</p>
+</div>
+</div>
+</td>
+<td class="px-8 py-5">
+<span class="px-3 py-1 bg-surface-container-highest text-on-surface-variant rounded-full text-[10px] font-black uppercase">Auto-Paused</span>
+</td>
+<td class="px-8 py-5">
+<p class="text-sm font-medium">Multiple upstream provider failures</p>
+</td>
+<td class="px-8 py-5">
+<span class="font-tabular-label text-sm font-bold text-error">N/A</span>
+</td>
+<td class="px-8 py-5">
+<div class="flex items-center gap-2">
+<div class="w-2 h-2 rounded-full bg-orange-500"></div>
+<span class="text-xs font-bold text-orange-700">Reviewing</span>
+</div>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</section>
+<!-- Footer Shell -->
+<footer class="w-full py-12 bg-surface-container-highest border-t border-outline-variant">
+<div class="flex flex-col md:flex-row justify-between items-center px-container-padding max-w-7xl mx-auto gap-gutter">
+<div class="flex flex-col items-center md:items-start">
+<h3 class="font-headline-md text-headline-md font-bold text-primary mb-2">PayHub Admin</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant text-center md:text-left">© 2024 PayHub Technologies. Licensed by the Central Bank of Nigeria.</p>
+</div>
+<div class="flex gap-gutter">
+<a class="text-on-surface-variant hover:text-primary transition-colors text-body-sm font-medium" href="#">Terms of Service</a>
+<a class="text-on-surface-variant hover:text-primary transition-colors text-body-sm font-medium" href="#">Privacy Policy</a>
+<a class="text-on-surface-variant hover:text-primary transition-colors text-body-sm font-medium" href="#">Compliance</a>
+<a class="text-on-surface-variant hover:text-primary transition-colors text-body-sm font-medium" href="#">Help Center</a>
+</div>
+</div>
+</footer>
+</main>
+<!-- Mobile Bottom Nav (Suppressed for focused admin view per relevance check, but keeping structure if needed for responsive pivot) -->
+<nav class="md:hidden fixed bottom-0 left-0 right-0 bg-surface-container-lowest border-t border-outline-variant h-16 flex items-center justify-around px-4 z-50">
+<span class="material-symbols-outlined text-on-surface-variant">dashboard</span>
+<span class="material-symbols-outlined text-primary font-bold">insights</span>
+<span class="material-symbols-outlined text-on-surface-variant">settings</span>
+<span class="material-symbols-outlined text-on-surface-variant">account_circle</span>
+</nav>
+<script>
+        // Simple micro-interactions for interactivity
+        document.querySelectorAll('.glass-card').forEach(card => {
+            card.addEventListener('mouseenter', () => {
+                card.style.transform = 'translateY(-4px)';
+                card.style.transition = 'transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1)';
+            });
+            card.addEventListener('mouseleave', () => {
+                card.style.transform = 'translateY(0)';
+            });
+        });
+
+        // Range slider value update simulation
+        const range = document.querySelector('input[type="range"]');
+        const display = document.querySelector('.font-tabular-label.text-primary');
+        if (range && display) {
+            range.addEventListener('input', (e) => {
+                display.innerText = e.target.value + '%';
+            });
+        }
+    </script>
+</body></html>

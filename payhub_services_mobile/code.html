@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>PayHub - Services</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@500;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "secondary": "#b80049",
+                        "on-error-container": "#93000a",
+                        "surface-container": "#f0edec",
+                        "on-tertiary": "#ffffff",
+                        "on-surface-variant": "#494456",
+                        "surface-container-highest": "#e5e2e1",
+                        "on-secondary": "#ffffff",
+                        "surface-dim": "#dcd9d9",
+                        "on-tertiary-container": "#ffb79d",
+                        "error-container": "#ffdad6",
+                        "on-primary-container": "#d0beff",
+                        "on-tertiary-fixed-variant": "#802a00",
+                        "outline-variant": "#cbc3d9",
+                        "on-tertiary-fixed": "#380d00",
+                        "surface-container-low": "#f6f3f2",
+                        "on-background": "#1c1b1b",
+                        "surface-variant": "#e5e2e1",
+                        "on-primary-fixed-variant": "#5300cd",
+                        "secondary-container": "#e2165f",
+                        "primary-container": "#6200ee",
+                        "on-secondary-container": "#fffbff",
+                        "on-primary-fixed": "#22005d",
+                        "tertiary": "#6f2300",
+                        "surface-container-lowest": "#ffffff",
+                        "surface-tint": "#6d23f9",
+                        "on-secondary-fixed-variant": "#900038",
+                        "on-surface": "#1c1b1b",
+                        "on-secondary-fixed": "#400014",
+                        "tertiary-container": "#963200",
+                        "surface-bright": "#fcf9f8",
+                        "on-primary": "#ffffff",
+                        "background": "#fcf9f8",
+                        "primary": "#4800b2",
+                        "error": "#ba1a1a",
+                        "primary-fixed-dim": "#cfbdff",
+                        "tertiary-fixed-dim": "#ffb59a",
+                        "surface-container-high": "#ebe7e7",
+                        "primary-fixed": "#e8ddff",
+                        "outline": "#7a7488",
+                        "tertiary-fixed": "#ffdbcf",
+                        "inverse-on-surface": "#f3f0ef",
+                        "inverse-surface": "#313030",
+                        "inverse-primary": "#cfbdff",
+                        "secondary-fixed-dim": "#ffb2be",
+                        "surface": "#fcf9f8",
+                        "secondary-fixed": "#ffd9de",
+                        "on-error": "#ffffff"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "container-padding": "24px",
+                        "gutter": "16px",
+                        "base": "8px",
+                        "card-gap": "20px"
+                    },
+                    "fontFamily": {
+                        "headline-md": ["Inter"],
+                        "tabular-label": ["JetBrains Mono"],
+                        "headline-lg-mobile": ["Inter"],
+                        "body-lg": ["Inter"],
+                        "headline-lg": ["Inter"],
+                        "body-sm": ["Inter"],
+                        "display-currency": ["JetBrains Mono"]
+                    },
+                    "fontSize": {
+                        "headline-md": ["20px", {"lineHeight": "28px", "fontWeight": "600"}],
+                        "tabular-label": ["12px", {"lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "500"}],
+                        "headline-lg-mobile": ["24px", {"lineHeight": "32px", "fontWeight": "700"}],
+                        "body-lg": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                        "headline-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "700"}],
+                        "body-sm": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                        "display-currency": ["40px", {"lineHeight": "48px", "letterSpacing": "-0.02em", "fontWeight": "700"}]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .glass-card {
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+        }
+        ::-webkit-scrollbar {
+            display: none;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background text-on-background font-body-lg min-h-screen pb-24">
+<!-- TopAppBar -->
+<header class="fixed top-0 w-full z-50 bg-surface/80 dark:bg-surface-container-low/80 backdrop-blur-xl shadow-sm dark:shadow-none">
+<div class="flex justify-between items-center px-container-padding h-16 w-full max-w-screen-xl mx-auto">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-full overflow-hidden border-2 border-primary/20">
+<img alt="User Profile" class="w-full h-full object-cover" data-alt="A clean, professional headshot of a young African tech entrepreneur with a friendly expression. He is wearing a minimalist dark polo shirt against a soft, out-of-focus modern office background. The lighting is high-key and bright, maintaining the clean light-mode aesthetic of a premium financial application." src="https://lh3.googleusercontent.com/aida-public/AB6AXuA8U8EqKPQgm6eJjltYpdJdBRVAHWgMSUBGAyv-CcfGW8ctYII10yhd5SwFXeo9pa5tTQNFoXLVmzl4A-WKqpPwfNxXMIlLXLkIf91JJarnyi25mTNaLKOvLn0g_u5KVBb7ujE9NPw_pmx_C_Q9mHHLxj5HRqly1nA_oWndjeheQSmQBFf_CiNPde5DtqcwrKfzAe9RczQpxLhXf3lMj-XOfedSVGdmNbzEcveEHGZGBTgxwP4xHJWmLi3CTvLBfOjMJiWxOrpssBY"/>
+</div>
+<h1 class="font-headline-lg-mobile text-headline-lg-mobile font-bold text-primary">PayHub</h1>
+</div>
+<button class="w-10 h-10 flex items-center justify-center rounded-full hover:bg-primary/10 transition-colors active:scale-95">
+<span class="material-symbols-outlined text-primary">notifications</span>
+</button>
+</div>
+</header>
+<main class="pt-20 px-container-padding space-y-6 max-w-md mx-auto">
+<!-- Search Section -->
+<section class="relative group">
+<div class="absolute inset-y-0 left-4 flex items-center pointer-events-none">
+<span class="material-symbols-outlined text-outline">search</span>
+</div>
+<input class="w-full h-14 pl-12 pr-4 bg-surface-container-low border-none rounded-2xl focus:ring-2 focus:ring-primary/20 font-body-lg transition-all shadow-sm" id="serviceSearch" placeholder="Search services (e.g. Data, TV)" type="text"/>
+</section>
+<!-- Featured Banner (Bento Style) -->
+<section class="relative overflow-hidden rounded-3xl bg-primary h-44 flex items-center shadow-lg group active:scale-[0.98] transition-transform">
+<div class="absolute inset-0 opacity-20 pointer-events-none">
+<div class="absolute top-[-20%] right-[-10%] w-64 h-64 bg-secondary rounded-full blur-3xl"></div>
+<div class="absolute bottom-[-20%] left-[-10%] w-48 h-48 bg-primary-container rounded-full blur-2xl"></div>
+</div>
+<div class="relative z-10 p-6 flex justify-between w-full items-center">
+<div class="max-w-[60%]">
+<span class="inline-block px-3 py-1 bg-white/20 backdrop-blur-md rounded-full text-[10px] font-bold text-white uppercase tracking-wider mb-2">New Feature</span>
+<h2 class="font-headline-md text-headline-md text-white mb-1">Global Virtual Cards</h2>
+<p class="text-white/80 font-body-sm leading-tight">Create dollar cards for international payments in seconds.</p>
+</div>
+<div class="w-24 h-24 bg-white/10 backdrop-blur-lg rounded-2xl border border-white/20 flex items-center justify-center rotate-6 group-hover:rotate-0 transition-transform">
+<span class="material-symbols-outlined text-white text-5xl" style="font-variation-settings: 'FILL' 1;">credit_card</span>
+</div>
+</div>
+</section>
+<!-- Services Grid -->
+<section>
+<div class="flex items-center justify-between mb-4">
+<h3 class="font-headline-md text-headline-md text-on-background">All Services</h3>
+<span class="text-primary font-tabular-label text-tabular-label">12 AVAILABLE</span>
+</div>
+<div class="grid grid-cols-3 gap-card-gap" id="servicesGrid">
+<!-- Airtime -->
+<button class="service-card group flex flex-col items-center gap-2 p-4 bg-white rounded-3xl shadow-sm border border-outline-variant/30 active:scale-90 transition-all duration-200">
+<div class="w-14 h-14 flex items-center justify-center rounded-2xl bg-primary/5 text-primary group-hover:bg-primary group-hover:text-white transition-colors">
+<span class="material-symbols-outlined text-3xl">phone_android</span>
+</div>
+<span class="font-tabular-label text-tabular-label text-on-surface-variant text-center">Airtime</span>
+</button>
+<!-- Data -->
+<button class="service-card group flex flex-col items-center gap-2 p-4 bg-white rounded-3xl shadow-sm border border-outline-variant/30 active:scale-90 transition-all duration-200">
+<div class="w-14 h-14 flex items-center justify-center rounded-2xl bg-secondary/5 text-secondary group-hover:bg-secondary group-hover:text-white transition-colors">
+<span class="material-symbols-outlined text-3xl">signal_cellular_alt</span>
+</div>
+<span class="font-tabular-label text-tabular-label text-on-surface-variant text-center">Data</span>
+</button>
+<!-- Electricity -->
+<button class="service-card group flex flex-col items-center gap-2 p-4 bg-white rounded-3xl shadow-sm border border-outline-variant/30 active:scale-90 transition-all duration-200">
+<div class="w-14 h-14 flex items-center justify-center rounded-2xl bg-tertiary-container/5 text-tertiary-container group-hover:bg-tertiary-container group-hover:text-white transition-colors">
+<span class="material-symbols-outlined text-3xl">bolt</span>
+</div>
+<span class="font-tabular-label text-tabular-label text-on-surface-variant text-center">Electricity</span>
+</button>
+<!-- Cable TV -->
+<button class="service-card group flex flex-col items-center gap-2 p-4 bg-white rounded-3xl shadow-sm border border-outline-variant/30 active:scale-90 transition-all duration-200">
+<div class="w-14 h-14 flex items-center justify-center rounded-2xl bg-primary-container/5 text-primary group-hover:bg-primary-container group-hover:text-white transition-colors">
+<span class="material-symbols-outlined text-3xl">tv</span>
+</div>
+<span class="font-tabular-label text-tabular-label text-on-surface-variant text-center">Cable TV</span>
+</button>
+<!-- Virtual Cards -->
+<button class="service-card group flex flex-col items-center gap-2 p-4 bg-white rounded-3xl shadow-sm border border-outline-variant/30 active:scale-90 transition-all duration-200">
+<div class="w-14 h-14 flex items-center justify-center rounded-2xl bg-primary/5 text-primary group-hover:bg-primary group-hover:text-white transition-colors">
+<span class="material-symbols-outlined text-3xl">credit_card</span>
+</div>
+<span class="font-tabular-label text-tabular-label text-on-surface-variant text-center">Virtual Cards</span>
+</button>
+<!-- Gift Cards -->
+<button class="service-card group flex flex-col items-center gap-2 p-4 bg-white rounded-3xl shadow-sm border border-outline-variant/30 active:scale-90 transition-all duration-200">
+<div class="w-14 h-14 flex items-center justify-center rounded-2xl bg-secondary/5 text-secondary group-hover:bg-secondary group-hover:text-white transition-colors">
+<span class="material-symbols-outlined text-3xl">redeem</span>
+</div>
+<span class="font-tabular-label text-tabular-label text-on-surface-variant text-center">Gift Cards</span>
+</button>
+<!-- Exam PINs -->
+<button class="service-card group flex flex-col items-center gap-2 p-4 bg-white rounded-3xl shadow-sm border border-outline-variant/30 active:scale-90 transition-all duration-200">
+<div class="w-14 h-14 flex items-center justify-center rounded-2xl bg-tertiary-container/5 text-tertiary-container group-hover:bg-tertiary-container group-hover:text-white transition-colors">
+<span class="material-symbols-outlined text-3xl">school</span>
+</div>
+<span class="font-tabular-label text-tabular-label text-on-surface-variant text-center">Exam PINs</span>
+</button>
+<!-- Bulk SMS -->
+<button class="service-card group flex flex-col items-center gap-2 p-4 bg-white rounded-3xl shadow-sm border border-outline-variant/30 active:scale-90 transition-all duration-200">
+<div class="w-14 h-14 flex items-center justify-center rounded-2xl bg-primary-container/5 text-primary group-hover:bg-primary-container group-hover:text-white transition-colors">
+<span class="material-symbols-outlined text-3xl">chat</span>
+</div>
+<span class="font-tabular-label text-tabular-label text-on-surface-variant text-center">Bulk SMS</span>
+</button>
+<!-- Betting -->
+<button class="service-card group flex flex-col items-center gap-2 p-4 bg-white rounded-3xl shadow-sm border border-outline-variant/30 active:scale-90 transition-all duration-200">
+<div class="w-14 h-14 flex items-center justify-center rounded-2xl bg-primary/5 text-primary group-hover:bg-primary group-hover:text-white transition-colors">
+<span class="material-symbols-outlined text-3xl">sports_esports</span>
+</div>
+<span class="font-tabular-label text-tabular-label text-on-surface-variant text-center">Betting</span>
+</button>
+</div>
+</section>
+<!-- Trust Marker -->
+<section class="flex justify-center items-center gap-2 py-4 opacity-60">
+<span class="material-symbols-outlined text-primary text-sm">verified_user</span>
+<p class="font-tabular-label text-tabular-label text-on-surface-variant">SECURE TRANSACTIONS BY PAYHUB</p>
+</section>
+</main>
+<!-- BottomNavBar -->
+<nav class="fixed bottom-0 left-0 w-full flex justify-around items-center px-4 py-3 pb-safe bg-surface/90 dark:bg-inverse-surface/90 backdrop-blur-lg border-t border-outline-variant/30 shadow-[0_-4px_16px_rgba(98,0,238,0.08)] z-50">
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-outline-variant px-4 py-1.5 hover:bg-surface-container-highest/50 transition-all duration-200 active:scale-90" href="#">
+<span class="material-symbols-outlined">home</span>
+<span class="font-tabular-label text-tabular-label mt-1">Home</span>
+</a>
+<a class="flex flex-col items-center justify-center bg-primary-container dark:bg-primary text-on-primary-container dark:text-on-primary rounded-xl px-4 py-1.5 active:scale-90 transition-all duration-200" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">grid_view</span>
+<span class="font-tabular-label text-tabular-label mt-1">Services</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-outline-variant px-4 py-1.5 hover:bg-surface-container-highest/50 transition-all duration-200 active:scale-90" href="#">
+<span class="material-symbols-outlined">smart_toy</span>
+<span class="font-tabular-label text-tabular-label mt-1">Assistant</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-outline-variant px-4 py-1.5 hover:bg-surface-container-highest/50 transition-all duration-200 active:scale-90" href="#">
+<span class="material-symbols-outlined">person</span>
+<span class="font-tabular-label text-tabular-label mt-1">Profile</span>
+</a>
+</nav>
+<script>
+        // Simple search filtering logic
+        const searchInput = document.getElementById('serviceSearch');
+        const serviceCards = document.querySelectorAll('.service-card');
+
+        searchInput.addEventListener('input', (e) => {
+            const term = e.target.value.toLowerCase();
+            serviceCards.forEach(card => {
+                const label = card.querySelector('span:last-child').textContent.toLowerCase();
+                if (label.includes(term)) {
+                    card.style.display = 'flex';
+                } else {
+                    card.style.display = 'none';
+                }
+            });
+        });
+
+        // Add haptic feedback simulation
+        serviceCards.forEach(card => {
+            card.addEventListener('click', () => {
+                if (window.navigator.vibrate) {
+                    window.navigator.vibrate(10);
+                }
+            });
+        });
+    </script>
+</body></html>

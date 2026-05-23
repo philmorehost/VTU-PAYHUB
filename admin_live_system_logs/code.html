@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0, viewport-fit=cover" name="viewport"/>
+<title>PayHub Admin - Live System Audit</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@500;700&amp;family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                      "on-tertiary-fixed-variant": "#802a00",
+                      "surface-container-highest": "#e5e2e1",
+                      "on-tertiary-fixed": "#380d00",
+                      "on-primary": "#ffffff",
+                      "on-background": "#1c1b1b",
+                      "background": "#fcf9f8",
+                      "primary-fixed-dim": "#cfbdff",
+                      "inverse-on-surface": "#f3f0ef",
+                      "surface-tint": "#6d23f9",
+                      "on-tertiary": "#ffffff",
+                      "error": "#ba1a1a",
+                      "inverse-primary": "#cfbdff",
+                      "on-secondary-container": "#fffbff",
+                      "secondary-fixed": "#ffd9de",
+                      "inverse-surface": "#313030",
+                      "tertiary-fixed": "#ffdbcf",
+                      "tertiary-container": "#963200",
+                      "on-surface": "#1c1b1b",
+                      "tertiary-fixed-dim": "#ffb59a",
+                      "surface": "#fcf9f8",
+                      "secondary-container": "#e2165f",
+                      "surface-container-low": "#f6f3f2",
+                      "error-container": "#ffdad6",
+                      "surface-container-high": "#ebe7e7",
+                      "secondary": "#b80049",
+                      "on-surface-variant": "#494456",
+                      "on-primary-fixed-variant": "#5300cd",
+                      "on-secondary-fixed-variant": "#900038",
+                      "on-secondary": "#ffffff",
+                      "outline-variant": "#cbc3d9",
+                      "on-primary-container": "#d0beff",
+                      "tertiary": "#6f2300",
+                      "secondary-fixed-dim": "#ffb2be",
+                      "on-secondary-fixed": "#400014",
+                      "primary-container": "#6200ee",
+                      "primary-fixed": "#e8ddff",
+                      "surface-dim": "#dcd9d9",
+                      "outline": "#7a7488",
+                      "on-tertiary-container": "#ffb79d",
+                      "on-error-container": "#93000a",
+                      "on-error": "#ffffff",
+                      "surface-container": "#f0edec",
+                      "on-primary-fixed": "#22005d",
+                      "surface-container-lowest": "#ffffff",
+                      "surface-bright": "#fcf9f8",
+                      "primary": "#4800b2",
+                      "surface-variant": "#e5e2e1"
+              },
+              "borderRadius": {
+                      "DEFAULT": "0.25rem",
+                      "lg": "0.5rem",
+                      "xl": "0.75rem",
+                      "full": "9999px"
+              },
+              "spacing": {
+                      "gutter": "16px",
+                      "card-gap": "20px",
+                      "container-padding": "24px",
+                      "base": "8px"
+              },
+              "fontFamily": {
+                      "body-lg": ["Inter"],
+                      "headline-lg-mobile": ["Inter"],
+                      "body-sm": ["Inter"],
+                      "display-currency": ["JetBrains Mono"],
+                      "headline-md": ["Inter"],
+                      "tabular-label": ["JetBrains Mono"],
+                      "headline-lg": ["Inter"]
+              },
+              "fontSize": {
+                      "body-lg": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                      "headline-lg-mobile": ["24px", {"lineHeight": "32px", "fontWeight": "700"}],
+                      "body-sm": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                      "display-currency": ["40px", {"lineHeight": "48px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                      "headline-md": ["20px", {"lineHeight": "28px", "fontWeight": "600"}],
+                      "tabular-label": ["12px", {"lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "500"}],
+                      "headline-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "700"}]
+              }
+            },
+          },
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .custom-scrollbar::-webkit-scrollbar {
+            width: 4px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb {
+            background: #cbc3d9;
+            border-radius: 10px;
+        }
+        @keyframes pulse-ring {
+            0% { transform: scale(0.8); opacity: 0.5; }
+            100% { transform: scale(1.5); opacity: 0; }
+        }
+        .pulse-effect::before {
+            content: '';
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            background-color: currentColor;
+            animation: pulse-ring 2s infinite;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background text-on-background min-h-screen pb-24">
+<!-- TopAppBar -->
+<header class="flex justify-between items-center w-full px-gutter h-16 sticky top-0 z-50 bg-surface/80 backdrop-blur-md shadow-sm">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-full bg-primary-container flex items-center justify-center text-on-primary-container overflow-hidden">
+<img alt="Admin User Profile" class="w-full h-full object-cover" data-alt="A professional close-up headshot of a corporate administrator in a high-tech environment. The lighting is soft and professional with a clean, modern corporate background featuring subtle purple and white tones. The overall aesthetic is clean, authoritative, and minimalist, matching a fintech super-app dashboard environment." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAPtJvqU8SrkCTvlcBPuMKrZns-OxI38PGhVmIordRC29IsXFzxbRtYItAQiXQMfPL8n-Z3wpBYHuyU8JpQIe4GoKN7Yg0W4SmfJy8TVEjNp5D-iLEJ_MW0paCM_ZroAks442Dy728jWMNoH-7yKxmWygumxPDkDTPNfeA0K7tOsRTcBHNud32BHPdMBI7ptGG-VxFUlsRgg5hg-jmt4oAYV7muv2Psd6DHWeEpYl77HaYpIljWUFg-wptF_UoaLLXw8WNbWa4ny7o"/>
+</div>
+<h1 class="font-headline-md text-headline-md font-bold text-primary">PayHub Admin</h1>
+</div>
+<div class="flex items-center gap-2">
+<button class="material-symbols-outlined p-2 text-on-surface-variant hover:bg-surface-container-high transition-colors rounded-full active:scale-95">settings</button>
+</div>
+</header>
+<main class="px-gutter pt-4 space-y-6">
+<!-- Emergency Intervention Section -->
+<section class="bg-surface-container-lowest border border-error/20 rounded-xl p-4 shadow-sm flex flex-col gap-4">
+<div class="flex justify-between items-center">
+<div class="flex items-center gap-2 text-error">
+<span class="material-symbols-outlined pulse-effect relative">report</span>
+<span class="font-headline-md text-headline-md font-bold">Emergency Controls</span>
+</div>
+<div class="flex items-center gap-2 bg-surface-container-high px-3 py-1 rounded-full">
+<div class="w-2 h-2 rounded-full bg-secondary animate-pulse"></div>
+<span class="font-tabular-label text-tabular-label uppercase tracking-widest text-on-surface-variant">System Live</span>
+</div>
+</div>
+<button class="w-full py-4 bg-secondary text-on-secondary rounded-xl font-headline-md text-headline-md flex items-center justify-center gap-3 active:scale-[0.98] transition-all shadow-lg shadow-secondary/20" id="emergencyToggle">
+<span class="material-symbols-outlined" id="toggleIcon">pause_circle</span>
+<span id="toggleText">Pause All Vends</span>
+</button>
+<p class="text-body-sm font-body-sm text-outline text-center">Intervention logs will be recorded with Trace ID: AUDIT-9921-X</p>
+</section>
+<!-- Throughput & Performance -->
+<section class="grid grid-cols-1 md:grid-cols-2 gap-card-gap">
+<div class="bg-surface-container rounded-xl p-4 border border-outline-variant/30">
+<div class="flex justify-between items-start mb-4">
+<div>
+<h3 class="font-body-sm text-body-sm text-outline">System Throughput</h3>
+<p class="font-display-currency text-display-currency text-primary">842<span class="text-body-sm font-body-sm text-outline-variant ml-1">req/s</span></p>
+</div>
+<span class="material-symbols-outlined text-primary text-3xl">query_stats</span>
+</div>
+<!-- Sparkline SVG -->
+<div class="h-16 w-full flex items-end gap-1">
+<div class="flex-1 bg-primary/20 rounded-t-sm h-[40%]"></div>
+<div class="flex-1 bg-primary/20 rounded-t-sm h-[60%]"></div>
+<div class="flex-1 bg-primary/20 rounded-t-sm h-[55%]"></div>
+<div class="flex-1 bg-primary/20 rounded-t-sm h-[80%]"></div>
+<div class="flex-1 bg-primary/20 rounded-t-sm h-[90%] animate-pulse"></div>
+<div class="flex-1 bg-primary/20 rounded-t-sm h-[70%]"></div>
+<div class="flex-1 bg-primary/20 rounded-t-sm h-[85%]"></div>
+<div class="flex-1 bg-primary/20 rounded-t-sm h-[75%]"></div>
+<div class="flex-1 bg-primary/30 rounded-t-sm h-[95%]"></div>
+<div class="flex-1 bg-primary/40 rounded-t-sm h-[80%]"></div>
+</div>
+</div>
+<div class="bg-surface-container rounded-xl p-4 border border-outline-variant/30 flex flex-col justify-between">
+<div class="flex justify-between items-center">
+<h3 class="font-body-sm text-body-sm text-outline">Active Providers</h3>
+<span class="bg-primary-fixed text-on-primary-fixed px-2 py-0.5 rounded font-tabular-label text-tabular-label">12 ONLINE</span>
+</div>
+<div class="flex -space-x-2 mt-4">
+<div class="w-10 h-10 rounded-full border-2 border-surface bg-on-tertiary-fixed-variant flex items-center justify-center text-white text-xs font-bold">MTN</div>
+<div class="w-10 h-10 rounded-full border-2 border-surface bg-secondary-container flex items-center justify-center text-white text-xs font-bold">AIR</div>
+<div class="w-10 h-10 rounded-full border-2 border-surface bg-primary flex items-center justify-center text-white text-xs font-bold">GLO</div>
+<div class="w-10 h-10 rounded-full border-2 border-surface bg-surface-container-highest flex items-center justify-center text-on-surface-variant text-xs font-bold">+9</div>
+</div>
+</div>
+</section>
+<!-- Search & Filter Bar -->
+<section class="flex gap-2">
+<div class="relative flex-1">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-outline">search</span>
+<input class="w-full pl-10 pr-4 py-3 bg-surface-container-low border border-outline-variant/50 rounded-xl focus:ring-2 focus:ring-primary focus:border-transparent outline-none transition-all font-body-sm text-body-sm" placeholder="Search Status or Provider..." type="text"/>
+</div>
+<button class="bg-surface-container-high p-3 rounded-xl flex items-center justify-center hover:bg-surface-container-highest transition-colors active:scale-95">
+<span class="material-symbols-outlined">filter_list</span>
+</button>
+</section>
+<!-- Live Audit Feed -->
+<section class="space-y-4">
+<div class="flex justify-between items-center">
+<h2 class="font-headline-md text-headline-md text-on-background">Live Audit Feed</h2>
+<span class="text-primary font-body-sm text-body-sm font-semibold">Real-time</span>
+</div>
+<div class="space-y-3 custom-scrollbar overflow-y-auto max-h-[500px] pr-1" id="auditScrollContainer">
+<!-- Event Card: Success Payment -->
+<div class="bg-surface-container-lowest p-4 rounded-xl shadow-sm border-l-4 border-primary active:scale-[0.99] transition-all cursor-pointer group" onclick="toggleDetails('detail-1')">
+<div class="flex justify-between items-start">
+<div class="flex gap-3">
+<div class="w-10 h-10 rounded-full bg-primary/10 flex items-center justify-center text-primary">
+<span class="material-symbols-outlined">payments</span>
+</div>
+<div>
+<p class="font-headline-md text-headline-md text-sm leading-tight">Payment Disbursed</p>
+<p class="font-body-sm text-body-sm text-outline">MTN / VTU-9102-AQ</p>
+</div>
+</div>
+<div class="text-right">
+<p class="font-tabular-label text-tabular-label text-primary font-bold">SUCCESS</p>
+<p class="text-body-sm font-body-sm text-outline-variant">12:44:02</p>
+</div>
+</div>
+<!-- Detailed Snippet (Hidden by default) -->
+<div class="hidden mt-4 pt-4 border-t border-outline-variant/30 space-y-3" id="detail-1">
+<div class="bg-surface-dim p-3 rounded-lg font-tabular-label text-tabular-label overflow-x-auto">
+<p class="text-primary-fixed-variant mb-1 font-bold">// API REQUEST</p>
+<code class="text-on-surface-variant block whitespace-pre">POST /v1/vend-airtime
+{ "msisdn": "2349012...", "amount": 5000, "provider": "MTN" }</code>
+</div>
+<div class="flex justify-between items-center text-body-sm font-body-sm">
+<span class="text-outline">Trace ID: <span class="text-on-surface font-mono">TRX-7781-B2-X9</span></span>
+<button class="text-primary font-semibold flex items-center gap-1">Copy JSON <span class="material-symbols-outlined text-sm">content_copy</span></button>
+</div>
+</div>
+</div>
+<!-- Event Card: API Vend -->
+<div class="bg-surface-container-lowest p-4 rounded-xl shadow-sm border-l-4 border-secondary-container active:scale-[0.99] transition-all cursor-pointer group" onclick="toggleDetails('detail-2')">
+<div class="flex justify-between items-start">
+<div class="flex gap-3">
+<div class="w-10 h-10 rounded-full bg-secondary-container/10 flex items-center justify-center text-secondary-container">
+<span class="material-symbols-outlined">api</span>
+</div>
+<div>
+<p class="font-headline-md text-headline-md text-sm leading-tight">API Vend Initiated</p>
+<p class="font-body-sm text-body-sm text-outline">Airtel / DATA-5GB-TOP</p>
+</div>
+</div>
+<div class="text-right">
+<p class="font-tabular-label text-tabular-label text-secondary font-bold">PENDING</p>
+<p class="text-body-sm font-body-sm text-outline-variant">12:43:58</p>
+</div>
+</div>
+<div class="hidden mt-4 pt-4 border-t border-outline-variant/30 space-y-3" id="detail-2">
+<div class="bg-surface-dim p-3 rounded-lg font-tabular-label text-tabular-label">
+<p class="text-secondary mb-1 font-bold">// QUEUE STATUS</p>
+<code class="text-on-surface-variant block">Status: Processing in Worker #4... Latency: 240ms</code>
+</div>
+</div>
+</div>
+<!-- Event Card: Error -->
+<div class="bg-surface-container-lowest p-4 rounded-xl shadow-sm border-l-4 border-error active:scale-[0.99] transition-all cursor-pointer group" onclick="toggleDetails('detail-3')">
+<div class="flex justify-between items-start">
+<div class="flex gap-3">
+<div class="w-10 h-10 rounded-full bg-error/10 flex items-center justify-center text-error">
+<span class="material-symbols-outlined">error</span>
+</div>
+<div>
+<p class="font-headline-md text-headline-md text-sm leading-tight">Provider Failover</p>
+<p class="font-body-sm text-body-sm text-outline">Glo / ERR-503-DOWN</p>
+</div>
+</div>
+<div class="text-right">
+<p class="font-tabular-label text-tabular-label text-error font-bold">ERROR</p>
+<p class="text-body-sm font-body-sm text-outline-variant">12:43:45</p>
+</div>
+</div>
+<div class="hidden mt-4 pt-4 border-t border-outline-variant/30 space-y-3" id="detail-3">
+<div class="bg-error-container p-3 rounded-lg font-tabular-label text-tabular-label">
+<p class="text-error mb-1 font-bold">// EXCEPTION SNIPPET</p>
+<code class="text-on-error-container block">503 Service Unavailable: Provider API Gateway Timed Out after 10000ms. Rerouting to Backup Node...</code>
+</div>
+<div class="flex justify-between items-center text-body-sm font-body-sm">
+<span class="text-outline">Trace ID: <span class="text-on-surface font-mono">ERR-VOID-992</span></span>
+<button class="bg-error text-on-error px-3 py-1 rounded-md text-xs font-bold">Retrigger Manually</button>
+</div>
+</div>
+</div>
+<!-- Event Card: System Health -->
+<div class="bg-surface-container-lowest p-4 rounded-xl shadow-sm border-l-4 border-outline active:scale-[0.99] transition-all cursor-pointer group">
+<div class="flex justify-between items-start">
+<div class="flex gap-3">
+<div class="w-10 h-10 rounded-full bg-outline-variant/20 flex items-center justify-center text-outline">
+<span class="material-symbols-outlined">dns</span>
+</div>
+<div>
+<p class="font-headline-md text-headline-md text-sm leading-tight">Worker Node Scaled</p>
+<p class="font-body-sm text-body-sm text-outline">Auto-Scaling / HPA-7</p>
+</div>
+</div>
+<div class="text-right">
+<p class="font-tabular-label text-tabular-label text-on-surface-variant font-bold">INFO</p>
+<p class="text-body-sm font-body-sm text-outline-variant">12:43:30</p>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Trust Marker / Node Info -->
+<footer class="py-8 border-t border-outline-variant/20 flex flex-col items-center gap-2 opacity-60">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-sm">verified_user</span>
+<span class="font-tabular-label text-tabular-label uppercase">NDIC Insured Architecture</span>
+</div>
+<p class="font-body-sm text-body-sm text-center">Cloud Cluster: US-EAST-1 | Active Node: HUB-PRIME-04</p>
+</footer>
+</main>
+<!-- BottomNavBar -->
+<nav class="fixed bottom-0 left-0 w-full z-50 flex justify-around items-center px-4 py-2 pb-safe bg-surface/90 dark:bg-surface-container-lowest/90 backdrop-blur-xl border-t border-outline-variant/30">
+<button class="flex flex-col items-center justify-center text-on-surface-variant dark:text-outline hover:bg-surface-container-low transition-all p-2 rounded-xl active:scale-90">
+<span class="material-symbols-outlined">monitoring</span>
+<span class="font-body-sm text-body-sm mt-1">Health</span>
+</button>
+<button class="flex flex-col items-center justify-center text-on-surface-variant dark:text-outline hover:bg-surface-container-low transition-all p-2 rounded-xl active:scale-90">
+<span class="material-symbols-outlined">manage_accounts</span>
+<span class="font-body-sm text-body-sm mt-1">Users</span>
+</button>
+<button class="flex flex-col items-center justify-center text-secondary bg-secondary-fixed/20 rounded-full px-4 py-1 active:scale-90 transition-all">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">receipt_long</span>
+<span class="font-body-sm text-body-sm mt-0.5">Logs</span>
+</button>
+<button class="flex flex-col items-center justify-center text-on-surface-variant dark:text-outline hover:bg-surface-container-low transition-all p-2 rounded-xl active:scale-90">
+<span class="material-symbols-outlined">widgets</span>
+<span class="font-body-sm text-body-sm mt-1">More</span>
+</button>
+</nav>
+<script>
+        function toggleDetails(id) {
+            const el = document.getElementById(id);
+            if (el.classList.contains('hidden')) {
+                el.classList.remove('hidden');
+                el.classList.add('animate-in', 'fade-in', 'slide-in-from-top-2');
+            } else {
+                el.classList.add('hidden');
+            }
+        }
+
+        const emergencyBtn = document.getElementById('emergencyToggle');
+        const toggleIcon = document.getElementById('toggleIcon');
+        const toggleText = document.getElementById('toggleText');
+        let isPaused = false;
+
+        emergencyBtn.addEventListener('click', () => {
+            isPaused = !isPaused;
+            if (isPaused) {
+                emergencyBtn.classList.remove('bg-secondary');
+                emergencyBtn.classList.add('bg-on-surface', 'scale-95');
+                toggleIcon.textContent = 'play_circle';
+                toggleText.textContent = 'Resume All Vends';
+                alert('CRITICAL: All Vending processes have been paused immediately.');
+            } else {
+                emergencyBtn.classList.add('bg-secondary');
+                emergencyBtn.classList.remove('bg-on-surface', 'scale-95');
+                toggleIcon.textContent = 'pause_circle';
+                toggleText.textContent = 'Pause All Vends';
+                alert('SYSTEM RESTORED: Vending processes resumed.');
+            }
+        });
+
+        // Simulate real-time feed updates
+        setInterval(() => {
+            const container = document.getElementById('auditScrollContainer');
+            // Simplified: in a real app we would prepend a new div here
+        }, 5000);
+    </script>
+</body></html>

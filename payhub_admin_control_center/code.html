@@ -1,0 +1,486 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>PayHub Admin Panel</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@500;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<style>
+        body { font-family: 'Inter', sans-serif; }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .glass-card {
+            background: rgba(252, 249, 248, 0.8);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(203, 195, 217, 0.3);
+        }
+        .custom-scrollbar::-webkit-scrollbar { width: 4px; }
+        .custom-scrollbar::-webkit-scrollbar-track { background: transparent; }
+        .custom-scrollbar::-webkit-scrollbar-thumb { background: #cbc3d9; border-radius: 10px; }
+    </style>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                "outline-variant": "#cbc3d9",
+                "inverse-on-surface": "#f3f0ef",
+                "tertiary-fixed-dim": "#ffb59a",
+                "surface-tint": "#6d23f9",
+                "tertiary-fixed": "#ffdbcf",
+                "on-error": "#ffffff",
+                "on-secondary": "#ffffff",
+                "surface-container": "#f0edec",
+                "tertiary-container": "#963200",
+                "error": "#ba1a1a",
+                "on-tertiary-fixed": "#380d00",
+                "primary-fixed-dim": "#cfbdff",
+                "on-tertiary": "#ffffff",
+                "on-surface-variant": "#494456",
+                "on-tertiary-container": "#ffb79d",
+                "on-primary-fixed": "#22005d",
+                "primary-fixed": "#e8ddff",
+                "tertiary": "#6f2300",
+                "surface-container-lowest": "#ffffff",
+                "surface-bright": "#fcf9f8",
+                "on-background": "#1c1b1b",
+                "surface-container-high": "#ebe7e7",
+                "outline": "#7a7488",
+                "secondary": "#b80049",
+                "primary": "#4800b2",
+                "on-secondary-container": "#fffbff",
+                "error-container": "#ffdad6",
+                "inverse-surface": "#313030",
+                "on-secondary-fixed-variant": "#900038",
+                "surface-dim": "#dcd9d9",
+                "on-primary-fixed-variant": "#5300cd",
+                "surface-variant": "#e5e2e1",
+                "surface-container-low": "#f6f3f2",
+                "inverse-primary": "#cfbdff",
+                "on-primary-container": "#d0beff",
+                "on-surface": "#1c1b1b",
+                "secondary-fixed": "#ffd9de",
+                "secondary-container": "#e2165f",
+                "on-secondary-fixed": "#400014",
+                "on-primary": "#ffffff",
+                "primary-container": "#6200ee",
+                "surface-container-highest": "#e5e2e1",
+                "surface": "#fcf9f8",
+                "secondary-fixed-dim": "#ffb2be",
+                "on-error-container": "#93000a",
+                "background": "#fcf9f8",
+                "on-tertiary-fixed-variant": "#802a00"
+            },
+            "borderRadius": {
+                "DEFAULT": "0.25rem",
+                "lg": "0.5rem",
+                "xl": "0.75rem",
+                "full": "9999px"
+            },
+            "spacing": {
+                "container-padding": "24px",
+                "gutter": "16px",
+                "card-gap": "20px",
+                "base": "8px"
+            },
+            "fontFamily": {
+                "display-currency": ["JetBrains Mono"],
+                "tabular-label": ["JetBrains Mono"],
+                "headline-lg": ["Inter"],
+                "body-sm": ["Inter"],
+                "headline-md": ["Inter"],
+                "body-lg": ["Inter"]
+            },
+            "fontSize": {
+                "display-currency": ["40px", {"lineHeight": "48px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                "tabular-label": ["12px", {"lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "500"}],
+                "headline-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "700"}],
+                "body-sm": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                "headline-md": ["20px", {"lineHeight": "28px", "fontWeight": "600"}],
+                "body-lg": ["16px", {"lineHeight": "24px", "fontWeight": "400"}]
+            }
+          }
+        }
+      }
+    </script>
+</head>
+<body class="bg-background text-on-surface selection:bg-primary-fixed">
+<!-- Top Navigation Anchor -->
+<header class="fixed top-0 w-full z-50 bg-surface/80 backdrop-blur-xl border-b border-outline-variant/30 shadow-sm flex justify-between items-center px-container-padding h-16">
+<div class="flex items-center gap-4">
+<span class="text-headline-md font-headline-md font-bold text-primary">PayHub</span>
+<div class="h-6 w-[1px] bg-outline-variant/50 hidden md:block"></div>
+<span class="text-body-sm font-tabular-label text-outline hidden md:block">ADMIN CONSOLE</span>
+</div>
+<div class="flex items-center gap-card-gap">
+<div class="hidden md:flex bg-surface-container-low px-4 py-2 rounded-full border border-outline-variant/20 items-center gap-2">
+<span class="material-symbols-outlined text-primary text-sm">payments</span>
+<span class="font-tabular-label text-tabular-label text-primary font-bold">₦24,500,000.00</span>
+</div>
+<div class="flex items-center gap-2">
+<button class="p-2 hover:bg-surface-container-high rounded-full transition-colors active:scale-95">
+<span class="material-symbols-outlined text-on-surface-variant" data-icon="notifications">notifications</span>
+</button>
+<div class="flex items-center gap-3 pl-2 ml-2 border-l border-outline-variant/30">
+<div class="text-right hidden sm:block">
+<p class="text-body-sm font-semibold">Admin Alex</p>
+<p class="text-[10px] text-outline uppercase tracking-wider">Super Admin</p>
+</div>
+<button class="w-10 h-10 rounded-full bg-primary-container flex items-center justify-center text-on-primary-container active:scale-95 transition-transform overflow-hidden">
+<img alt="Avatar" class="w-full h-full object-cover" data-alt="A professional 3D rendered avatar profile picture of a young male tech administrator with glasses and a clean-cut look. The background is a soft gradient of light purple and gray to match a fintech dashboard aesthetic. The lighting is bright and corporate, highlighting clean skin textures and a friendly expression." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAZJzsRCfly2ZL69o9ssWG2jCW3thWwU02nNo_varGygNKBV0wAa07rKcNByChIkZpjHY72Bb6wD_s93bnTuRoqoQDRBxkuGrzMfG01LqLajR4FOi0ZSWo3gNGg58kgDT-KZD5Lq6wOzjLxSECeIz7cMPUaxiiA-FZUQil8F3fszj7u5QteK_Q5w0FOFR3w7aDm4rnx262POt2o1evAPUJWgFWSs0hB2zmRdsSZeQo6jGgvfyOLwd0NS7gsQ6_oOvN8mT36JwDvjSI"/>
+</button>
+</div>
+</div>
+</div>
+</header>
+<!-- Sidebar Layout -->
+<aside class="fixed left-0 top-0 h-full w-[280px] hidden lg:flex flex-col bg-surface-container-low border-r border-outline-variant py-8 space-y-2 pt-24 z-40">
+<div class="px-6 pb-6">
+<button class="w-full bg-primary-container text-on-primary-container h-12 rounded-xl flex items-center justify-center gap-2 font-semibold shadow-md active:scale-[0.98] transition-all">
+<span class="material-symbols-outlined" data-icon="add">add</span>
+                Fund Wallet
+            </button>
+</div>
+<nav class="flex-1 px-2 space-y-1">
+<a class="bg-primary-container text-on-primary-container font-semibold rounded-xl mx-4 my-1 flex items-center gap-4 px-4 py-3 cursor-pointer transition-all duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="dashboard">dashboard</span>
+<span class="font-body-lg text-body-lg">Dashboard</span>
+</a>
+<a class="text-on-surface-variant hover:bg-surface-container-high rounded-xl mx-4 my-1 flex items-center gap-4 px-4 py-3 cursor-pointer transition-all duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="group">group</span>
+<span class="font-body-lg text-body-lg">User Management</span>
+</a>
+<a class="text-on-surface-variant hover:bg-surface-container-high rounded-xl mx-4 my-1 flex items-center gap-4 px-4 py-3 cursor-pointer transition-all duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="api">api</span>
+<span class="font-body-lg text-body-lg">API Configuration</span>
+</a>
+<a class="text-on-surface-variant hover:bg-surface-container-high rounded-xl mx-4 my-1 flex items-center gap-4 px-4 py-3 cursor-pointer transition-all duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="router">router</span>
+<span class="font-body-lg text-body-lg">Service Routing</span>
+</a>
+<div class="mx-6 my-4 border-t border-outline-variant/50"></div>
+<a class="text-on-surface-variant hover:bg-surface-container-high rounded-xl mx-4 my-1 flex items-center gap-4 px-4 py-3 cursor-pointer transition-all duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="smartphone">smartphone</span>
+<span class="font-body-lg text-body-lg">Airtime</span>
+</a>
+<a class="text-on-surface-variant hover:bg-surface-container-high rounded-xl mx-4 my-1 flex items-center gap-4 px-4 py-3 cursor-pointer transition-all duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="signal_cellular_alt">signal_cellular_alt</span>
+<span class="font-body-lg text-body-lg">Data</span>
+</a>
+<a class="text-on-surface-variant hover:bg-surface-container-high rounded-xl mx-4 my-1 flex items-center gap-4 px-4 py-3 cursor-pointer transition-all duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="settings">settings</span>
+<span class="font-body-lg text-body-lg">Settings</span>
+</a>
+</nav>
+<div class="px-2 pb-4">
+<a class="text-on-surface-variant hover:bg-error-container/20 hover:text-error rounded-xl mx-4 my-1 flex items-center gap-4 px-4 py-3 cursor-pointer transition-all duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="logout">logout</span>
+<span class="font-body-lg text-body-lg">Logout</span>
+</a>
+</div>
+</aside>
+<!-- Main Content Canvas -->
+<main class="lg:ml-[280px] pt-24 px-container-padding pb-12 min-h-screen">
+<div class="max-w-7xl mx-auto space-y-8">
+<!-- Page Header -->
+<div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
+<div>
+<h1 class="font-headline-lg text-headline-lg text-on-surface">Admin Overview</h1>
+<p class="text-on-surface-variant font-body-lg">Welcome back, Alex. Here is what's happening with PayHub today.</p>
+</div>
+<div class="flex items-center gap-2 bg-surface-container px-3 py-1.5 rounded-lg border border-outline-variant/30">
+<span class="material-symbols-outlined text-primary text-sm" data-icon="calendar_today">calendar_today</span>
+<span class="text-body-sm font-semibold">Oct 24, 2024</span>
+</div>
+</div>
+<!-- Bento Grid Metrics -->
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-card-gap">
+<!-- Total Volume -->
+<div class="glass-card p-6 rounded-3xl shadow-sm border border-outline-variant/20 flex flex-col justify-between h-40">
+<div class="flex justify-between items-start">
+<div class="w-10 h-10 rounded-full bg-primary/10 flex items-center justify-center text-primary">
+<span class="material-symbols-outlined" data-icon="trending_up">trending_up</span>
+</div>
+<span class="text-[10px] font-bold text-success px-2 py-1 bg-green-100 text-green-700 rounded-full">+12.5%</span>
+</div>
+<div>
+<p class="text-on-surface-variant text-body-sm font-medium">Total Transaction Volume</p>
+<p class="text-headline-md font-display-currency">₦142.8M</p>
+</div>
+</div>
+<!-- Active Users -->
+<div class="glass-card p-6 rounded-3xl shadow-sm border border-outline-variant/20 flex flex-col justify-between h-40">
+<div class="flex justify-between items-start">
+<div class="w-10 h-10 rounded-full bg-secondary/10 flex items-center justify-center text-secondary">
+<span class="material-symbols-outlined" data-icon="person_check">person_check</span>
+</div>
+<span class="text-[10px] font-bold px-2 py-1 bg-secondary-fixed text-on-secondary-fixed-variant rounded-full">Active</span>
+</div>
+<div>
+<p class="text-on-surface-variant text-body-sm font-medium">Active Users</p>
+<p class="text-headline-md font-display-currency">12,402</p>
+</div>
+</div>
+<!-- Success Rate -->
+<div class="glass-card p-6 rounded-3xl shadow-sm border border-outline-variant/20 flex flex-col justify-between h-40">
+<div class="flex justify-between items-start">
+<div class="w-10 h-10 rounded-full bg-tertiary/10 flex items-center justify-center text-tertiary">
+<span class="material-symbols-outlined" data-icon="verified">verified</span>
+</div>
+</div>
+<div>
+<p class="text-on-surface-variant text-body-sm font-medium">Success Rate</p>
+<div class="flex items-end gap-2">
+<p class="text-headline-md font-display-currency">99.2%</p>
+<div class="h-2 w-full bg-surface-container-high rounded-full mb-2 overflow-hidden">
+<div class="h-full bg-primary w-[99%]"></div>
+</div>
+</div>
+</div>
+</div>
+<!-- Wallet Balances -->
+<div class="bg-primary-container p-6 rounded-3xl shadow-md flex flex-col justify-between h-40 text-on-primary-container relative overflow-hidden">
+<div class="absolute -right-4 -top-4 w-24 h-24 bg-white/10 rounded-full blur-2xl"></div>
+<div class="flex justify-between items-start relative z-10">
+<div class="w-10 h-10 rounded-full bg-white/20 flex items-center justify-center">
+<span class="material-symbols-outlined" data-icon="account_balance_wallet">account_balance_wallet</span>
+</div>
+<button class="material-symbols-outlined text-white/70 hover:text-white" data-icon="visibility">visibility</button>
+</div>
+<div class="relative z-10">
+<p class="text-on-primary-container/80 text-body-sm font-medium">System Wallet Balance</p>
+<p class="text-headline-md font-display-currency">₦84.2M</p>
+</div>
+</div>
+</div>
+<!-- Main Content Area: Pending Requests & Service Routing -->
+<div class="grid grid-cols-1 xl:grid-cols-3 gap-card-gap">
+<!-- Pending Manual Funding Table -->
+<div class="xl:col-span-2 glass-card rounded-3xl overflow-hidden flex flex-col min-h-[500px]">
+<div class="p-6 border-b border-outline-variant/30 flex justify-between items-center bg-surface-container-low/50">
+<div>
+<h2 class="font-headline-md text-headline-md">Pending Funding Requests</h2>
+<p class="text-body-sm text-on-surface-variant">Manual bank transfer verifications required</p>
+</div>
+<button class="text-primary font-semibold text-body-sm hover:underline">View All</button>
+</div>
+<div class="overflow-x-auto flex-1 custom-scrollbar">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="text-outline uppercase text-[10px] tracking-widest border-b border-outline-variant/20 bg-surface-container-lowest">
+<th class="px-6 py-4 font-bold">User</th>
+<th class="px-6 py-4 font-bold">Amount</th>
+<th class="px-6 py-4 font-bold">Proof</th>
+<th class="px-6 py-4 font-bold">Status</th>
+<th class="px-6 py-4 font-bold text-right">Actions</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-outline-variant/10">
+<!-- Row 1 -->
+<tr class="hover:bg-surface-container-low/30 transition-colors">
+<td class="px-6 py-4">
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 rounded-full bg-surface-container-high overflow-hidden">
+<img alt="User" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBMJT-VSZcwRbKW4UQP9387PdRudJPljhu9RouJI2x95xCiTcl4s175MEdLIs4X49PQw5CpgtC0WiyT4oVSI6TkW9Gt35rwgtV8gz_yHmYLaDRxELgb6j5ECE-1skh4LmR7qcep0irljQPPzGXrHnHiUopicyWlBajeJmogdSeHfLQIThZkaolPoBrpQUIol64iqyf9oDXq290a6DY3GjocFGHcJ5-g3BE-XzZnEMtrt9ttSJ7Ewjrg9W7_shDJjHiNrst6ljjShpc"/>
+</div>
+<div>
+<p class="text-body-sm font-bold">John Doe</p>
+<p class="text-[10px] text-outline">ID: PH-9283</p>
+</div>
+</div>
+</td>
+<td class="px-6 py-4 font-display-currency text-body-lg">₦50,000.00</td>
+<td class="px-6 py-4">
+<button class="group relative w-12 h-12 rounded-lg border border-outline-variant overflow-hidden" onclick="document.getElementById('proofModal').classList.remove('hidden')">
+<div class="absolute inset-0 bg-black/40 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity">
+<span class="material-symbols-outlined text-white text-sm" data-icon="visibility">visibility</span>
+</div>
+<img alt="Proof" class="w-full h-full object-cover" data-alt="A clean, minimalist high-fidelity digital mock-up of a mobile bank transfer receipt. The design features soft purple accents, a clear transaction ID, and a distinct bank logo. The lighting is soft and neutral, presenting a professional fintech verification document in a light-mode aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCdn9tMlNUg77YqzGL8RG4mevFLkBCOxaXgRZCFFGXnoiRLVMGLB0kJ6nioPUwYSxUwB87o2YlfRUtYYOxEgXxuBqQC5RxxzOpJoQbF-TB_LJhM9uNqtlJ9caQU389qHdGtLd2zHBliSyLUMx6BBNygfsfqkR2WYLOAb4g7R8Z1pJDG0EuVvySimCv4H4UlNxAvqMJkPDkvEB5XY77Uy6NdlfAhA0P4yTjBAh5D7Ed4HNbm2CPq8iH-yPlr99rD-wyHo11-wWPZU1U"/>
+</button>
+</td>
+<td class="px-6 py-4">
+<span class="px-2 py-1 rounded-full bg-tertiary-fixed text-on-tertiary-fixed-variant text-[10px] font-bold uppercase tracking-wide">Pending</span>
+</td>
+<td class="px-6 py-4 text-right">
+<div class="flex justify-end gap-2">
+<button class="px-3 py-1.5 bg-error text-on-error text-[12px] font-bold rounded-lg hover:opacity-90 active:scale-95 transition-all">Reject</button>
+<button class="px-3 py-1.5 bg-primary text-on-primary text-[12px] font-bold rounded-lg hover:bg-primary-container active:scale-95 transition-all">Approve</button>
+</div>
+</td>
+</tr>
+<!-- Row 2 -->
+<tr class="hover:bg-surface-container-low/30 transition-colors">
+<td class="px-6 py-4">
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 rounded-full bg-surface-container-high overflow-hidden">
+<img alt="User" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAgvxn94D87vw8xKP5-Pl5UUWT46IlXg7UCxC5lLfmwoIXGEhiPFCq2sM1kECfwdcOY_L-YreU4hTvR6HWvhKus-7PKGPhtT8wEbEFKm7jW9iAd5vFdAkcLSHvEm8Ui7-i-wewiVt29My7jQKoPnQ2SDWQ6ZigQ59mXFlZc_mTbSwpnKMzgAQ-lnKWhIQReZvgNq8Rv5EalFNOATIlz7pkMRavgGRErEkBsqOmBO7gaWHkxl258o8G9WWtk5EL5P7ujUoxzy4XMODY"/>
+</div>
+<div>
+<p class="text-body-sm font-bold">Maria Santos</p>
+<p class="text-[10px] text-outline">ID: PH-1104</p>
+</div>
+</div>
+</td>
+<td class="px-6 py-4 font-display-currency text-body-lg">₦12,500.00</td>
+<td class="px-6 py-4">
+<button class="group relative w-12 h-12 rounded-lg border border-outline-variant overflow-hidden">
+<div class="absolute inset-0 bg-black/40 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity">
+<span class="material-symbols-outlined text-white text-sm" data-icon="visibility">visibility</span>
+</div>
+<img alt="Proof" class="w-full h-full object-cover" data-alt="A high-resolution digital image of a financial transaction confirmation screen. The layout is modern and sleek, showing a successful transfer of 12,500 Naira. The color scheme is white and deep purple, evoking a sense of security and professional banking standards." src="https://lh3.googleusercontent.com/aida-public/AB6AXuA4qfSS-m_hLWhbgQudLt7SLyC4MF1sFwwIMSChvsUU5pSkqSaoAObm8zc33DRge7AOXsg4EmZFsD4qhjdqo39Q0WIVkSSEPBAikrSLrToWAONKlZwbd6b1BlWZ-FuE8u9h3gStbNezzwkkwnvEzFLKRzmhylHhDrSGc0mrTX11dG4Wh9fTJIapZR_yNCk_SYcW3iQrnE9OKmwj4WSH5CucBgQ5jtn2co8XtS6P80IJOkypeXryNsKzc445MGUf6SX8GhOgTQMN59M"/>
+</button>
+</td>
+<td class="px-6 py-4">
+<span class="px-2 py-1 rounded-full bg-tertiary-fixed text-on-tertiary-fixed-variant text-[10px] font-bold uppercase tracking-wide">Pending</span>
+</td>
+<td class="px-6 py-4 text-right">
+<div class="flex justify-end gap-2">
+<button class="px-3 py-1.5 bg-error text-on-error text-[12px] font-bold rounded-lg hover:opacity-90 transition-all">Reject</button>
+<button class="px-3 py-1.5 bg-primary text-on-primary text-[12px] font-bold rounded-lg hover:bg-primary-container transition-all">Approve</button>
+</div>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<!-- Service Routing & API Configuration -->
+<div class="space-y-card-gap">
+<!-- Service Routing -->
+<div class="glass-card p-6 rounded-3xl border border-outline-variant/20">
+<div class="flex items-center gap-3 mb-6">
+<div class="w-10 h-10 rounded-xl bg-secondary-fixed flex items-center justify-center text-on-secondary-fixed-variant">
+<span class="material-symbols-outlined" data-icon="route">route</span>
+</div>
+<div>
+<h3 class="font-headline-md text-body-lg font-bold">Service Routing</h3>
+<p class="text-body-sm text-on-surface-variant">Switch active providers</p>
+</div>
+</div>
+<div class="space-y-4">
+<!-- Data Gifting Router -->
+<div class="p-4 rounded-2xl bg-surface-container border border-outline-variant/20">
+<div class="flex justify-between items-center mb-2">
+<span class="text-body-sm font-bold">Data Gifting</span>
+<span class="text-[10px] font-bold text-success flex items-center gap-1">
+<span class="w-1.5 h-1.5 rounded-full bg-green-500"></span> ACTIVE
+                                    </span>
+</div>
+<select class="w-full bg-surface-container-lowest border border-outline-variant rounded-xl px-4 py-2.5 text-body-sm focus:ring-primary focus:border-primary transition-all">
+<option selected="">DataGifting Pro API</option>
+<option>VtuEdge Secondary</option>
+<option>Direct Telco Hub</option>
+</select>
+</div>
+<!-- Airtime Router -->
+<div class="p-4 rounded-2xl bg-surface-container border border-outline-variant/20">
+<div class="flex justify-between items-center mb-2">
+<span class="text-body-sm font-bold">Airtime Top-up</span>
+<span class="text-[10px] font-bold text-success flex items-center gap-1">
+<span class="w-1.5 h-1.5 rounded-full bg-green-500"></span> ACTIVE
+                                    </span>
+</div>
+<select class="w-full bg-surface-container-lowest border border-outline-variant rounded-xl px-4 py-2.5 text-body-sm focus:ring-primary focus:border-primary">
+<option>Global VTU API</option>
+<option selected="">PayHub Direct Engine</option>
+<option>Backup Cloud Airtime</option>
+</select>
+</div>
+</div>
+<button class="w-full mt-6 py-3 bg-secondary text-on-secondary rounded-xl font-bold text-body-sm shadow-sm hover:opacity-95 active:scale-95 transition-all">
+                            Save Route Changes
+                        </button>
+</div>
+<!-- API Health -->
+<div class="glass-card p-6 rounded-3xl border border-outline-variant/20">
+<h3 class="text-body-sm font-bold text-on-surface-variant uppercase tracking-widest mb-4">API Configuration</h3>
+<div class="space-y-3">
+<div class="flex justify-between items-center p-3 hover:bg-surface-container rounded-xl transition-colors cursor-pointer">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-primary" data-icon="key">key</span>
+<span class="text-body-sm font-medium">Webhook URL</span>
+</div>
+<span class="material-symbols-outlined text-outline" data-icon="chevron_right">chevron_right</span>
+</div>
+<div class="flex justify-between items-center p-3 hover:bg-surface-container rounded-xl transition-colors cursor-pointer">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-primary" data-icon="shield">shield</span>
+<span class="text-body-sm font-medium">Security Keys</span>
+</div>
+<span class="material-symbols-outlined text-outline" data-icon="chevron_right">chevron_right</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Footer Section -->
+<footer class="w-full py-12 border-t border-outline-variant flex flex-col md:flex-row justify-between items-center max-w-7xl mx-auto gap-gutter text-on-surface-variant text-body-sm">
+<div class="flex items-center gap-4">
+<span class="font-bold text-primary">PayHub</span>
+<p>© 2024 PayHub Technologies. Licensed by the Central Bank of Nigeria.</p>
+</div>
+<div class="flex gap-6">
+<a class="hover:text-primary transition-colors" href="#">Terms of Service</a>
+<a class="hover:text-primary transition-colors" href="#">Privacy Policy</a>
+<a class="hover:text-primary transition-colors" href="#">Compliance</a>
+<a class="hover:text-primary transition-colors" href="#">Help Center</a>
+</div>
+</footer>
+</div>
+</main>
+<!-- Modal for Proof Preview (Hidden by default) -->
+<div class="fixed inset-0 z-[60] bg-black/60 backdrop-blur-sm hidden flex items-center justify-center p-container-padding" id="proofModal">
+<div class="bg-surface max-w-lg w-full rounded-3xl overflow-hidden shadow-2xl animate-in fade-in zoom-in duration-300">
+<div class="p-6 border-b border-outline-variant/30 flex justify-between items-center">
+<h3 class="font-headline-md text-headline-md">Proof of Payment</h3>
+<button class="w-10 h-10 flex items-center justify-center rounded-full hover:bg-surface-container-high transition-colors" onclick="document.getElementById('proofModal').classList.add('hidden')">
+<span class="material-symbols-outlined">close</span>
+</button>
+</div>
+<div class="p-6">
+<img alt="Full Proof" class="w-full aspect-[3/4] object-cover rounded-xl border border-outline-variant" data-alt="An ultra-detailed digital reconstruction of a banking app's payment success screen. It displays a transaction amount of 50,000 Naira, a timestamp from today, and a sender name 'John Doe'. The UI design is sleek and modern with vibrant teal and primary purple colors. The image is crisp, professional, and designed to look like a legitimate fintech confirmation screenshot." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAJPSFfkIOZhxttB3UIYQk6Xsb6qmam24YtQZnBw64bxykGdE7-TV_SO9X4EZysaIMBJajTD3L4ZvY6NRYz7YzXaxjTE1q5Kz1WEwtz3aTpi24qImazN8Gz8G9vlLllkG57vqL_SPyKj2NPUwbkz87LDVxOP6FBXEc4SPUPquecg-4QntTWUdIzu7AfHuizPLM8WtY5gMMA7lr6mEBXojlMzZQqp3i05jQbG0-QeUB9Qeyw7MYZXxJxettaL-1pS5sUsg6fEmPksOM"/>
+<div class="mt-6 space-y-3">
+<div class="flex justify-between text-body-sm">
+<span class="text-outline">User ID</span>
+<span class="font-bold">PH-9283</span>
+</div>
+<div class="flex justify-between text-body-sm">
+<span class="text-outline">Submitted At</span>
+<span class="font-bold">24 Oct, 2024 - 10:45 AM</span>
+</div>
+</div>
+</div>
+<div class="p-6 bg-surface-container-low flex gap-3">
+<button class="flex-1 py-3 border border-outline text-on-surface font-bold rounded-xl hover:bg-surface transition-all" onclick="document.getElementById('proofModal').classList.add('hidden')">Close</button>
+<button class="flex-1 py-3 bg-primary text-on-primary font-bold rounded-xl shadow-md hover:opacity-90 active:scale-95 transition-all">Approve Funding</button>
+</div>
+</div>
+</div>
+<!-- Micro-interactions Script -->
+<script>
+        // Toggle Active States visually for demo
+        const navItems = document.querySelectorAll('aside nav a');
+        navItems.forEach(item => {
+            item.addEventListener('click', (e) => {
+                navItems.forEach(nav => {
+                    nav.classList.remove('bg-primary-container', 'text-on-primary-container', 'font-semibold');
+                    nav.classList.add('text-on-surface-variant', 'hover:bg-surface-container-high');
+                });
+                item.classList.add('bg-primary-container', 'text-on-primary-container', 'font-semibold');
+                item.classList.remove('text-on-surface-variant', 'hover:bg-surface-container-high');
+            });
+        });
+
+        // Close modal on escape key
+        window.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') {
+                document.getElementById('proofModal').classList.add('hidden');
+            }
+        });
+    </script>
+</body></html>

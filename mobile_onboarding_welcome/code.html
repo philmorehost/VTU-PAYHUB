@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0, viewport-fit=cover" name="viewport"/>
+<title>Welcome to PayHub</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;family=JetBrains+Mono:wght@500;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "tertiary-fixed": "#ffdbcf",
+                        "primary-container": "#6200ee",
+                        "on-background": "#1c1b1b",
+                        "secondary-fixed": "#ffd9de",
+                        "on-surface-variant": "#494456",
+                        "inverse-primary": "#cfbdff",
+                        "surface-container-low": "#f6f3f2",
+                        "on-tertiary-fixed": "#380d00",
+                        "on-secondary-container": "#fffbff",
+                        "surface-container-lowest": "#ffffff",
+                        "surface-container": "#f0edec",
+                        "error-container": "#ffdad6",
+                        "on-error": "#ffffff",
+                        "surface-bright": "#fcf9f8",
+                        "primary": "#4800b2",
+                        "on-primary-container": "#d0beff",
+                        "on-primary-fixed": "#22005d",
+                        "primary-fixed": "#e8ddff",
+                        "on-tertiary-fixed-variant": "#802a00",
+                        "on-primary-fixed-variant": "#5300cd",
+                        "secondary": "#b80049",
+                        "on-error-container": "#93000a",
+                        "surface-dim": "#dcd9d9",
+                        "on-tertiary-container": "#ffb79d",
+                        "on-secondary": "#ffffff",
+                        "surface-container-highest": "#e5e2e1",
+                        "tertiary-container": "#963200",
+                        "surface": "#fcf9f8",
+                        "surface-container-high": "#ebe7e7",
+                        "inverse-on-surface": "#f3f0ef",
+                        "tertiary-fixed-dim": "#ffb59a",
+                        "tertiary": "#6f2300",
+                        "on-surface": "#1c1b1b",
+                        "on-tertiary": "#ffffff",
+                        "on-secondary-fixed-variant": "#900038",
+                        "primary-fixed-dim": "#cfbdff",
+                        "surface-tint": "#6d23f9",
+                        "secondary-fixed-dim": "#ffb2be",
+                        "inverse-surface": "#313030",
+                        "background": "#fcf9f8",
+                        "surface-variant": "#e5e2e1",
+                        "outline-variant": "#cbc3d9",
+                        "secondary-container": "#e2165f",
+                        "on-secondary-fixed": "#400014",
+                        "error": "#ba1a1a",
+                        "outline": "#7a7488",
+                        "on-primary": "#ffffff"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "card-gap": "20px",
+                        "gutter": "16px",
+                        "container-padding": "24px",
+                        "base": "8px"
+                    },
+                    "fontFamily": {
+                        "headline-md": ["Inter"],
+                        "body-lg": ["Inter"],
+                        "headline-lg": ["Inter"],
+                        "headline-lg-mobile": ["Inter"],
+                        "display-currency": ["JetBrains Mono"],
+                        "tabular-label": ["JetBrains Mono"],
+                        "body-sm": ["Inter"]
+                    },
+                    "fontSize": {
+                        "headline-md": ["20px", {"lineHeight": "28px", "fontWeight": "600"}],
+                        "body-lg": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                        "headline-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "700"}],
+                        "headline-lg-mobile": ["24px", {"lineHeight": "32px", "fontWeight": "700"}],
+                        "display-currency": ["40px", {"lineHeight": "48px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                        "tabular-label": ["12px", {"lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "500"}],
+                        "body-sm": ["14px", {"lineHeight": "20px", "fontWeight": "400"}]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        .glass-panel {
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+        }
+        .animated-blob {
+            filter: blur(60px);
+            z-index: -1;
+            animation: move 20s infinite alternate;
+        }
+        @keyframes move {
+            from { transform: translate(-10%, -10%) scale(1); }
+            to { transform: translate(10%, 10%) scale(1.1); }
+        }
+        .floating-ui {
+            animation: float 4s ease-in-out infinite;
+        }
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background text-on-background font-body-lg overflow-hidden h-screen flex flex-col items-center justify-center relative">
+<!-- Background Orbs (Atmospheric Effects) -->
+<div class="absolute top-[-10%] left-[-10%] w-[60%] h-[40%] bg-primary/20 rounded-full animated-blob"></div>
+<div class="absolute bottom-[-5%] right-[-10%] w-[50%] h-[40%] bg-secondary/15 rounded-full animated-blob" style="animation-delay: -5s;"></div>
+<main class="relative z-10 w-full max-w-md h-full flex flex-col px-container-padding py-12">
+<!-- Illustration Section (Bento Inspired Floating Elements) -->
+<div class="flex-grow flex flex-col items-center justify-center space-y-8 mt-4">
+<div class="relative w-full aspect-square flex items-center justify-center">
+<!-- Core Graphic -->
+<div class="relative z-20 w-64 h-64 rounded-full bg-gradient-to-tr from-primary to-secondary p-1 shadow-2xl shadow-primary/30">
+<div class="w-full h-full rounded-full overflow-hidden bg-surface relative">
+<img alt="Financial Growth Visualization" class="w-full h-full object-cover mix-blend-multiply opacity-80" data-alt="A sophisticated 3D isometric financial illustration showing glowing crystalline pillars of growth rising from a sleek purple digital surface. The lighting is high-key and futuristic, with soft glows of primary purple and magenta accents illuminating the scene. The visual style is clean, corporate-modern, and minimalist, echoing a high-fidelity fintech app environment with a light-mode aesthetic and sharp, high-definition details." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDHub8tUZk_uNHINXpusguRTtt1akk5OD2QSdxODDEJzLpFCkDbl0vDMqkbPfoni4KHmnvkJndh4AWFvkyJV9hWfvmXlPXHhcGgnM7CDBR2c_1pWoGmOHJzUcKJYicnWgjrEUa7De9ef3T3MRFgnFYq2XPMrb5E_rnrWgfQjft259MLP3xy3qJu795xjAAu4l0Jl9p7xsVakwssMxcYzVfLDvRNEiuAW-fztyQ2rWM-AKNw6URQKM3KZ9nnf-Mx_9axIUCqghKeFXg"/>
+<!-- Glass Overlay on Image -->
+<div class="absolute inset-0 bg-gradient-to-b from-transparent to-primary/20"></div>
+</div>
+</div>
+<!-- Floating Trust Badge -->
+<div class="absolute top-4 right-2 glass-panel p-3 rounded-xl shadow-lg floating-ui z-30 flex items-center gap-2">
+<div class="w-8 h-8 rounded-full bg-secondary flex items-center justify-center">
+<span class="material-symbols-outlined text-white text-[18px]">verified</span>
+</div>
+<div>
+<p class="text-[10px] font-tabular-label text-on-surface-variant uppercase tracking-widest">Secured</p>
+<p class="text-[12px] font-headline-md leading-none">Institutional</p>
+</div>
+</div>
+<!-- Floating Reward Icon -->
+<div class="absolute bottom-10 left-0 glass-panel p-3 rounded-xl shadow-lg floating-ui z-30 flex items-center gap-2" style="animation-delay: -2s;">
+<div class="w-8 h-8 rounded-full bg-primary-container flex items-center justify-center">
+<span class="material-symbols-outlined text-on-primary-container text-[18px]">card_giftcard</span>
+</div>
+<div>
+<p class="text-[10px] font-tabular-label text-on-surface-variant uppercase tracking-widest">Rewards</p>
+<p class="text-[12px] font-headline-md leading-none">Instant Cashback</p>
+</div>
+</div>
+</div>
+</div>
+<!-- Content Section -->
+<div class="mt-auto space-y-6 text-center">
+<div class="space-y-3">
+<h1 class="text-headline-lg-mobile font-headline-lg-mobile text-on-background leading-tight">
+                    Welcome to <span class="text-primary font-bold">PayHub</span>
+</h1>
+<p class="text-body-lg font-body-lg text-on-surface-variant max-w-[280px] mx-auto">
+                    Experience the future of smart VTU, instant transfers, and premium lifestyle rewards.
+                </p>
+</div>
+<!-- Features Bento-Lite -->
+<div class="grid grid-cols-2 gap-3 pt-2">
+<div class="p-4 rounded-2xl bg-surface-container-low border border-outline-variant/30 flex flex-col items-start gap-2">
+<span class="material-symbols-outlined text-primary" style="font-variation-settings: 'FILL' 1;">bolt</span>
+<span class="text-body-sm font-headline-md">Super Fast</span>
+</div>
+<div class="p-4 rounded-2xl bg-surface-container-low border border-outline-variant/30 flex flex-col items-start gap-2">
+<span class="material-symbols-outlined text-secondary" style="font-variation-settings: 'FILL' 1;">shield</span>
+<span class="text-body-sm font-headline-md">Ultra Secure</span>
+</div>
+</div>
+<!-- CTA Section -->
+<div class="pt-6 pb-4 space-y-4">
+<button class="w-full h-[56px] bg-primary text-white rounded-xl font-headline-md shadow-lg shadow-primary/20 hover:scale-[1.02] active:scale-95 transition-all flex items-center justify-center gap-2" onclick="handleStart()">
+                    Get Started
+                    <span class="material-symbols-outlined">arrow_forward</span>
+</button>
+<div class="flex items-center justify-center gap-2 text-body-sm text-on-surface-variant">
+<span>Already have an account?</span>
+<button class="text-primary font-bold hover:underline">Log in</button>
+</div>
+</div>
+<!-- Trust Footer -->
+<div class="flex items-center justify-center gap-4 py-2 border-t border-outline-variant/10">
+<div class="flex items-center gap-1 opacity-60">
+<span class="material-symbols-outlined text-[14px]">lock</span>
+<span class="text-[11px] font-tabular-label">NDIC INSURED</span>
+</div>
+<div class="w-1 h-1 rounded-full bg-outline-variant"></div>
+<div class="flex items-center gap-1 opacity-60">
+<span class="material-symbols-outlined text-[14px]">group</span>
+<span class="text-[11px] font-tabular-label">2M+ USERS</span>
+</div>
+</div>
+</div>
+</main>
+<script>
+        function handleStart() {
+            // Animation for transition
+            const main = document.querySelector('main');
+            main.style.transition = 'all 0.5s cubic-bezier(0.4, 0, 0.2, 1)';
+            main.style.opacity = '0';
+            main.style.transform = 'translateY(-20px)';
+            
+            setTimeout(() => {
+                console.log("Navigating to Onboarding Flow...");
+                // In a real app, this would route to sign-up
+            }, 500);
+        }
+
+        // Parallax effect for the illustration
+        document.addEventListener('mousemove', (e) => {
+            const blobs = document.querySelectorAll('.animated-blob');
+            const x = (e.clientX / window.innerWidth - 0.5) * 40;
+            const y = (e.clientY / window.innerHeight - 0.5) * 40;
+            
+            blobs.forEach((blob, index) => {
+                const speed = (index + 1) * 0.5;
+                blob.style.transform = `translate(${x * speed}px, ${y * speed}px)`;
+            });
+        });
+    </script>
+</body></html>

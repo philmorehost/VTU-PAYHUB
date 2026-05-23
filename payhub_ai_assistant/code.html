@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>PayHub AI Assistant</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@500;700&amp;family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                      "tertiary": "#6f2300",
+                      "on-surface": "#1c1b1b",
+                      "inverse-on-surface": "#f3f0ef",
+                      "surface-container-high": "#ebe7e7",
+                      "tertiary-fixed-dim": "#ffb59a",
+                      "on-secondary-fixed-variant": "#900038",
+                      "on-tertiary": "#ffffff",
+                      "secondary-fixed-dim": "#ffb2be",
+                      "inverse-surface": "#313030",
+                      "background": "#fcf9f8",
+                      "surface-variant": "#e5e2e1",
+                      "primary-fixed-dim": "#cfbdff",
+                      "surface-tint": "#6d23f9",
+                      "error": "#ba1a1a",
+                      "on-primary": "#ffffff",
+                      "outline": "#7a7488",
+                      "outline-variant": "#cbc3d9",
+                      "on-secondary-fixed": "#400014",
+                      "secondary-container": "#e2165f",
+                      "surface-container-low": "#f6f3f2",
+                      "on-tertiary-fixed": "#380d00",
+                      "on-surface-variant": "#494456",
+                      "inverse-primary": "#cfbdff",
+                      "on-secondary-container": "#fffbff",
+                      "secondary-fixed": "#ffd9de",
+                      "tertiary-fixed": "#ffdbcf",
+                      "primary-container": "#6200ee",
+                      "on-background": "#1c1b1b",
+                      "surface-container": "#f0edec",
+                      "surface-container-lowest": "#ffffff",
+                      "on-primary-fixed": "#22005d",
+                      "on-primary-container": "#d0beff",
+                      "on-primary-fixed-variant": "#5300cd",
+                      "primary-fixed": "#e8ddff",
+                      "on-tertiary-fixed-variant": "#802a00",
+                      "error-container": "#ffdad6",
+                      "surface-bright": "#fcf9f8",
+                      "primary": "#4800b2",
+                      "on-error": "#ffffff",
+                      "tertiary-container": "#963200",
+                      "surface-container-highest": "#e5e2e1",
+                      "surface": "#fcf9f8",
+                      "on-error-container": "#93000a",
+                      "secondary": "#b80049",
+                      "on-tertiary-container": "#ffb79d",
+                      "on-secondary": "#ffffff",
+                      "surface-dim": "#dcd9d9"
+              },
+              "borderRadius": {
+                      "DEFAULT": "0.25rem",
+                      "lg": "0.5rem",
+                      "xl": "0.75rem",
+                      "full": "9999px"
+              },
+              "spacing": {
+                      "base": "8px",
+                      "card-gap": "20px",
+                      "gutter": "16px",
+                      "container-padding": "24px"
+              },
+              "fontFamily": {
+                      "tabular-label": ["JetBrains Mono"],
+                      "body-sm": ["Inter"],
+                      "headline-lg": ["Inter"],
+                      "headline-md": ["Inter"],
+                      "body-lg": ["Inter"],
+                      "headline-lg-mobile": ["Inter"],
+                      "display-currency": ["JetBrains Mono"]
+              },
+              "fontSize": {
+                      "tabular-label": ["12px", {"lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "500"}],
+                      "body-sm": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                      "headline-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "700"}],
+                      "headline-md": ["20px", {"lineHeight": "28px", "fontWeight": "600"}],
+                      "body-lg": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                      "headline-lg-mobile": ["24px", {"lineHeight": "32px", "fontWeight": "700"}],
+                      "display-currency": ["40px", {"lineHeight": "48px", "letterSpacing": "-0.02em", "fontWeight": "700"}]
+              }
+            },
+          },
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .chat-scroll::-webkit-scrollbar {
+            width: 4px;
+        }
+        .chat-scroll::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        .chat-scroll::-webkit-scrollbar-thumb {
+            background: #cbc3d9;
+            border-radius: 10px;
+        }
+        .shimmer {
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.4), transparent);
+            background-size: 200% 100%;
+            animation: shimmer 1.5s infinite;
+        }
+        @keyframes shimmer {
+            0% { background-position: -200% 0; }
+            100% { background-position: 200% 0; }
+        }
+        .glass-card {
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(203, 195, 217, 0.3);
+        }
+    </style>
+</head>
+<body class="bg-background text-on-surface font-body-lg overflow-hidden h-screen flex flex-col">
+<!-- TopAppBar Navigation -->
+<nav class="fixed top-0 w-full z-50 bg-surface/80 dark:bg-surface-dim/80 backdrop-blur-xl border-b border-outline-variant/30 shadow-sm flex justify-between items-center px-container-padding h-16 w-full">
+<div class="flex items-center gap-4">
+<span class="text-headline-md font-headline-md font-bold text-primary dark:text-primary-fixed">PayHub</span>
+<div class="hidden md:flex gap-6 items-center ml-8">
+<span class="text-on-surface-variant dark:text-outline-variant hover:bg-surface-container-high dark:hover:bg-surface-container-highest transition-colors px-3 py-1 rounded-lg cursor-pointer font-body-sm text-body-sm">Dashboard</span>
+<span class="text-primary dark:text-primary-fixed font-bold px-3 py-1 rounded-lg cursor-pointer font-body-sm text-body-sm">AI Assistant</span>
+<span class="text-on-surface-variant dark:text-outline-variant hover:bg-surface-container-high dark:hover:bg-surface-container-highest transition-colors px-3 py-1 rounded-lg cursor-pointer font-body-sm text-body-sm">Transactions</span>
+</div>
+</div>
+<div class="flex items-center gap-4">
+<div class="hidden sm:flex items-center bg-primary-fixed text-on-primary-fixed px-3 py-1.5 rounded-full font-tabular-label text-tabular-label">
+<span class="material-symbols-outlined text-[18px] mr-1">account_balance_wallet</span>
+                ₦24,500.00
+            </div>
+<span class="material-symbols-outlined text-on-surface-variant cursor-pointer p-2 hover:bg-surface-container-high rounded-full transition-colors">notifications</span>
+<span class="material-symbols-outlined text-on-surface-variant cursor-pointer p-2 hover:bg-surface-container-high rounded-full transition-colors">account_circle</span>
+</div>
+</nav>
+<!-- Main Content Area -->
+<main class="flex-1 flex mt-16 overflow-hidden">
+<!-- Sidebar: History -->
+<aside class="fixed left-0 top-16 h-[calc(100vh-64px)] w-[280px] hidden lg:flex flex-col bg-surface-container-low dark:bg-surface-container-lowest border-r border-outline-variant py-8 px-4 space-y-6">
+<div class="flex flex-col gap-1 px-4">
+<h3 class="font-headline-md text-headline-md text-primary font-black">History</h3>
+<p class="text-body-sm text-on-surface-variant opacity-70">Past Conversations</p>
+</div>
+<button class="flex items-center gap-3 bg-primary text-on-primary px-4 py-3 rounded-xl mx-4 shadow-md active:scale-95 transition-all font-semibold">
+<span class="material-symbols-outlined">add</span>
+                New Chat
+            </button>
+<div class="flex-1 overflow-y-auto chat-scroll px-2 space-y-2">
+<div class="p-3 bg-primary-container text-on-primary-container font-semibold rounded-xl cursor-pointer">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-[20px]">chat</span>
+<span class="truncate text-body-sm">Buy MTN Airtime...</span>
+</div>
+</div>
+<div class="p-3 text-on-surface-variant hover:bg-surface-container-high rounded-xl cursor-pointer transition-colors">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-[20px]">history</span>
+<span class="truncate text-body-sm">DSTV Subscription</span>
+</div>
+</div>
+<div class="p-3 text-on-surface-variant hover:bg-surface-container-high rounded-xl cursor-pointer transition-colors">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-[20px]">history</span>
+<span class="truncate text-body-sm">Electricity Bill IKEDC</span>
+</div>
+</div>
+</div>
+<div class="px-4 pt-4 border-t border-outline-variant/50">
+<div class="flex items-center gap-3 p-3 rounded-xl hover:bg-surface-container-high cursor-pointer transition-all">
+<span class="material-symbols-outlined">settings</span>
+<span class="text-body-sm">AI Settings</span>
+</div>
+</div>
+</aside>
+<!-- Chat Container -->
+<section class="flex-1 lg:ml-[280px] flex flex-col relative h-full bg-background">
+<!-- Chat Header & Integration Badge -->
+<header class="p-6 border-b border-outline-variant/30 flex justify-between items-center bg-surface/50 backdrop-blur-md">
+<div class="flex items-center gap-4">
+<div class="w-10 h-10 rounded-full bg-primary-container flex items-center justify-center text-on-primary-container">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">smart_toy</span>
+</div>
+<div>
+<h1 class="font-headline-md text-headline-md text-on-surface">PayHub Assistant</h1>
+<p class="text-body-sm text-on-surface-variant flex items-center gap-1">
+<span class="w-2 h-2 rounded-full bg-green-500"></span> Online
+                        </p>
+</div>
+</div>
+<div class="flex items-center gap-2 px-3 py-1 bg-on-surface/5 rounded-full border border-outline-variant/50">
+<span class="text-[10px] font-bold uppercase tracking-wider text-on-surface-variant">Powered by</span>
+<span class="px-2 py-0.5 bg-gradient-to-r from-[#0054ff] to-[#00d2ff] text-white rounded text-[11px] font-bold">DeepSeek AI</span>
+</div>
+</header>
+<!-- Messages Area -->
+<div class="flex-1 overflow-y-auto chat-scroll p-6 space-y-6" id="chat-window">
+<!-- Welcome Message -->
+<div class="flex gap-4 max-w-2xl">
+<div class="w-8 h-8 rounded-full bg-secondary-container flex items-center justify-center text-on-secondary-container shrink-0">
+<span class="material-symbols-outlined text-[16px]" style="font-variation-settings: 'FILL' 1;">auto_awesome</span>
+</div>
+<div class="glass-card p-4 rounded-2xl rounded-tl-none shadow-sm">
+<p class="text-body-lg text-on-surface">Hello Alex! I'm your PayHub Assistant. I can help you recharge airtime, buy data, or pay bills instantly.</p>
+<p class="mt-2 text-body-sm text-on-surface-variant">How can I assist you today?</p>
+</div>
+</div>
+<!-- AI Response Example with Shimmer -->
+<div class="flex gap-4 max-w-2xl hidden" id="typing-state">
+<div class="w-8 h-8 rounded-full bg-secondary-container flex items-center justify-center text-on-secondary-container shrink-0">
+<span class="material-symbols-outlined text-[16px]">smart_toy</span>
+</div>
+<div class="glass-card p-4 rounded-2xl rounded-tl-none shadow-sm w-48 relative overflow-hidden">
+<div class="shimmer absolute inset-0"></div>
+<div class="flex gap-1">
+<span class="w-2 h-2 bg-outline-variant rounded-full animate-bounce"></span>
+<span class="w-2 h-2 bg-outline-variant rounded-full animate-bounce [animation-delay:0.2s]"></span>
+<span class="w-2 h-2 bg-outline-variant rounded-full animate-bounce [animation-delay:0.4s]"></span>
+</div>
+</div>
+</div>
+</div>
+<!-- Interaction Layer -->
+<footer class="p-6 bg-surface-container-low border-t border-outline-variant/30">
+<div class="max-w-4xl mx-auto space-y-4">
+<!-- Instruction Header -->
+<div class="bg-primary/5 p-4 rounded-xl border border-primary/10">
+<p class="text-primary font-semibold text-body-sm flex items-center gap-2">
+<span class="material-symbols-outlined text-[20px]">info</span>
+                            Select an action below. Edit the Network, Amount, Data Type, and Phone Number in the chat box, then press send. After the AI responds, type 'Yes' to confirm.
+                        </p>
+<div class="mt-2 flex items-center gap-3">
+<span class="text-[11px] font-bold text-on-surface-variant uppercase tracking-wide">Data Types Legend:</span>
+<div class="flex gap-2">
+<span class="bg-surface px-2 py-0.5 rounded border border-outline-variant text-[11px] font-medium">SME</span>
+<span class="bg-surface px-2 py-0.5 rounded border border-outline-variant text-[11px] font-medium">Shared Data</span>
+<span class="bg-surface px-2 py-0.5 rounded border border-outline-variant text-[11px] font-medium">CG Data</span>
+<span class="bg-surface px-2 py-0.5 rounded border border-outline-variant text-[11px] font-medium">DD (Direct Data)</span>
+</div>
+</div>
+</div>
+<!-- Quick Action Buttons -->
+<div class="flex flex-wrap gap-2 py-2">
+<button class="px-4 py-2 bg-surface text-primary border border-primary/20 rounded-full text-body-sm font-medium hover:bg-primary hover:text-on-primary transition-all active:scale-95 flex items-center gap-1" onclick="populateInput('Buy Airtime')">
+<span class="material-symbols-outlined text-[18px]">smartphone</span> Buy Airtime
+                        </button>
+<button class="px-4 py-2 bg-surface text-primary border border-primary/20 rounded-full text-body-sm font-medium hover:bg-primary hover:text-on-primary transition-all active:scale-95 flex items-center gap-1" onclick="populateInput('Buy Data')">
+<span class="material-symbols-outlined text-[18px]">signal_cellular_alt</span> Buy Data
+                        </button>
+<button class="px-4 py-2 bg-surface text-primary border border-primary/20 rounded-full text-body-sm font-medium hover:bg-primary hover:text-on-primary transition-all active:scale-95 flex items-center gap-1" onclick="populateInput('Pay PHCN')">
+<span class="material-symbols-outlined text-[18px]">electric_bolt</span> Pay PHCN
+                        </button>
+<button class="px-4 py-2 bg-surface text-primary border border-primary/20 rounded-full text-body-sm font-medium hover:bg-primary hover:text-on-primary transition-all active:scale-95 flex items-center gap-1" onclick="populateInput('Cable TV')">
+<span class="material-symbols-outlined text-[18px]">tv</span> Cable TV
+                        </button>
+<button class="px-4 py-2 bg-surface text-primary border border-primary/20 rounded-full text-body-sm font-medium hover:bg-primary hover:text-on-primary transition-all active:scale-95 flex items-center gap-1" onclick="populateInput('Betting')">
+<span class="material-symbols-outlined text-[18px]">sports_esports</span> Betting Wallet
+                        </button>
+<button class="px-4 py-2 bg-surface text-primary border border-primary/20 rounded-full text-body-sm font-medium hover:bg-primary hover:text-on-primary transition-all active:scale-95 flex items-center gap-1" onclick="populateInput('Exam Pin')">
+<span class="material-symbols-outlined text-[18px]">school</span> Buy Exam Pin
+                        </button>
+</div>
+<!-- Input Box -->
+<div class="relative group">
+<textarea class="w-full bg-surface-container-lowest border-2 border-outline-variant focus:border-primary focus:ring-0 rounded-2xl py-4 pl-4 pr-16 text-body-lg resize-none transition-all placeholder:text-outline" id="chat-input" placeholder="Ask me to buy data or pay bills..." rows="1"></textarea>
+<button class="absolute right-3 top-1/2 -translate-y-1/2 w-10 h-10 bg-primary text-on-primary rounded-xl flex items-center justify-center hover:shadow-lg active:scale-90 transition-all" onclick="sendMessage()">
+<span class="material-symbols-outlined">send</span>
+</button>
+</div>
+<p class="text-center text-[11px] text-on-surface-variant opacity-60">
+                        AI can make mistakes. Please verify transaction details before confirming with 'Yes'.
+                    </p>
+</div>
+</footer>
+</section>
+</main>
+<script>
+        const inputField = document.getElementById('chat-input');
+        const chatWindow = document.getElementById('chat-window');
+        const typingState = document.getElementById('typing-state');
+
+        const templates = {
+            'Buy Airtime': "Buy MTN 500 airtime for 08012345678",
+            'Buy Data': "Buy MTN 1GB SME data for 08123456789",
+            'Pay PHCN': "Pay IKEDC 1000 for meter 11223344556",
+            'Cable TV': "Pay DSTV 5000 for IUC 1234567890",
+            'Betting': "Fund Bet9ja 2000 for UserID 987654321",
+            'Exam Pin': "Buy 1 WAEC pin"
+        };
+
+        function populateInput(type) {
+            inputField.value = templates[type];
+            inputField.focus();
+            // Auto expand textarea height if needed
+            inputField.style.height = 'auto';
+            inputField.style.height = (inputField.scrollHeight) + 'px';
+        }
+
+        function sendMessage() {
+            const text = inputField.value.trim();
+            if (!text) return;
+
+            // Add User Message
+            const userMsg = document.createElement('div');
+            userMsg.className = "flex justify-end gap-4 max-w-2xl ml-auto";
+            userMsg.innerHTML = `
+                <div class="bg-primary text-on-primary p-4 rounded-2xl rounded-tr-none shadow-md">
+                    <p class="text-body-lg">${text}</p>
+                </div>
+                <div class="w-8 h-8 rounded-full bg-primary-fixed text-on-primary-fixed flex items-center justify-center shrink-0">
+                    <span class="material-symbols-outlined text-[16px]">person</span>
+                </div>
+            `;
+            chatWindow.appendChild(userMsg);
+            
+            // Clear Input
+            inputField.value = '';
+            inputField.style.height = 'auto';
+            chatWindow.scrollTop = chatWindow.scrollHeight;
+
+            // Show Typing State
+            typingState.classList.remove('hidden');
+            chatWindow.appendChild(typingState);
+            chatWindow.scrollTop = chatWindow.scrollHeight;
+
+            // Simulate AI Response
+            setTimeout(() => {
+                typingState.classList.add('hidden');
+                const aiMsg = document.createElement('div');
+                aiMsg.className = "flex gap-4 max-w-2xl";
+                aiMsg.innerHTML = `
+                    <div class="w-8 h-8 rounded-full bg-secondary-container flex items-center justify-center text-on-secondary-container shrink-0">
+                        <span class="material-symbols-outlined text-[16px]" style="font-variation-settings: 'FILL' 1;">smart_toy</span>
+                    </div>
+                    <div class="glass-card p-4 rounded-2xl rounded-tl-none shadow-sm border-l-4 border-l-secondary">
+                        <p class="text-body-lg font-semibold text-secondary">Transaction Summary</p>
+                        <p class="text-body-sm mt-1">I've parsed your request:</p>
+                        <div class="mt-2 space-y-1 bg-surface-container-high/50 p-2 rounded-lg font-tabular-label text-[12px]">
+                            <div class="flex justify-between"><span>Service:</span> <span class="font-bold">MTN Nigeria</span></div>
+                            <div class="flex justify-between"><span>Recipient:</span> <span class="font-bold">08012345678</span></div>
+                            <div class="flex justify-between"><span>Amount:</span> <span class="font-bold">₦500.00</span></div>
+                        </div>
+                        <p class="mt-3 text-body-sm font-medium">Shall I proceed? Type <strong class="text-primary">'Yes'</strong> to authorize payment.</p>
+                    </div>
+                `;
+                chatWindow.appendChild(aiMsg);
+                chatWindow.scrollTop = chatWindow.scrollHeight;
+            }, 1800);
+        }
+
+        // Handle Enter key for sending
+        inputField.addEventListener('keydown', (e) => {
+            if (e.key === 'Enter' && !e.shiftKey) {
+                e.preventDefault();
+                sendMessage();
+            }
+        });
+    </script>
+</body></html>

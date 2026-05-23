@@ -1,0 +1,515 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>PayHub Admin - User Management</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&amp;family=JetBrains+Mono:wght@500;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "primary-fixed-dim": "#cfbdff",
+                        "outline-variant": "#cbc3d9",
+                        "surface-container-lowest": "#ffffff",
+                        "inverse-on-surface": "#f3f0ef",
+                        "tertiary-fixed": "#ffdbcf",
+                        "on-tertiary-fixed": "#380d00",
+                        "on-primary-fixed-variant": "#5300cd",
+                        "on-error": "#ffffff",
+                        "tertiary-container": "#963200",
+                        "error": "#ba1a1a",
+                        "outline": "#7a7488",
+                        "surface-container-low": "#f6f3f2",
+                        "inverse-surface": "#313030",
+                        "error-container": "#ffdad6",
+                        "background": "#fcf9f8",
+                        "surface-dim": "#dcd9d9",
+                        "on-secondary-container": "#fffbff",
+                        "on-error-container": "#93000a",
+                        "secondary-fixed": "#ffd9de",
+                        "tertiary-fixed-dim": "#ffb59a",
+                        "primary-container": "#6200ee",
+                        "surface-variant": "#e5e2e1",
+                        "tertiary": "#6f2300",
+                        "inverse-primary": "#cfbdff",
+                        "surface-bright": "#fcf9f8",
+                        "on-secondary-fixed": "#400014",
+                        "surface-container": "#f0edec",
+                        "surface": "#fcf9f8",
+                        "secondary": "#b80049",
+                        "on-tertiary-fixed-variant": "#802a00",
+                        "secondary-fixed-dim": "#ffb2be",
+                        "secondary-container": "#e2165f",
+                        "on-tertiary-container": "#ffb79d",
+                        "primary": "#4800b2",
+                        "on-primary-fixed": "#22005d",
+                        "on-secondary-fixed-variant": "#900038",
+                        "on-primary-container": "#d0beff",
+                        "on-primary": "#ffffff",
+                        "on-background": "#1c1b1b",
+                        "surface-tint": "#6d23f9",
+                        "surface-container-highest": "#e5e2e1",
+                        "on-surface-variant": "#494456",
+                        "on-tertiary": "#ffffff",
+                        "primary-fixed": "#e8ddff",
+                        "surface-container-high": "#ebe7e7",
+                        "on-surface": "#1c1b1b",
+                        "on-secondary": "#ffffff"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "base": "8px",
+                        "gutter": "16px",
+                        "container-padding": "24px",
+                        "card-gap": "20px"
+                    },
+                    "fontFamily": {
+                        "headline-lg": ["Inter"],
+                        "body-sm": ["Inter"],
+                        "headline-lg-mobile": ["Inter"],
+                        "headline-md": ["Inter"],
+                        "body-lg": ["Inter"],
+                        "tabular-label": ["JetBrains Mono"],
+                        "display-currency": ["JetBrains Mono"]
+                    },
+                    "fontSize": {
+                        "headline-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "700"}],
+                        "body-sm": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                        "headline-lg-mobile": ["24px", {"lineHeight": "32px", "fontWeight": "700"}],
+                        "headline-md": ["20px", {"lineHeight": "28px", "fontWeight": "600"}],
+                        "body-lg": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                        "tabular-label": ["12px", {"lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "500"}],
+                        "display-currency": ["40px", {"lineHeight": "48px", "letterSpacing": "-0.02em", "fontWeight": "700"}]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        .glass-card {
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(203, 195, 217, 0.3);
+        }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+            vertical-align: middle;
+        }
+        .custom-scrollbar::-webkit-scrollbar {
+            width: 6px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb {
+            background: #cbc3d9;
+            border-radius: 10px;
+        }
+    </style>
+</head>
+<body class="bg-background text-on-background font-body-lg min-h-screen">
+<!-- TopAppBar -->
+<header class="fixed top-0 w-full z-50 bg-surface/80 dark:bg-surface-dim/80 backdrop-blur-xl border-b border-outline-variant/30 shadow-sm flex justify-between items-center px-container-padding h-16 w-full">
+<div class="flex items-center gap-4">
+<span class="text-headline-md font-headline-md font-bold text-primary dark:text-primary-fixed">PayHub</span>
+<div class="h-6 w-[1px] bg-outline-variant/50 hidden md:block"></div>
+<span class="text-on-surface-variant font-medium hidden md:block">Admin Central</span>
+</div>
+<div class="flex items-center gap-gutter">
+<div class="hidden md:flex items-center bg-surface-container px-4 py-2 rounded-full border border-outline-variant/20">
+<span class="material-symbols-outlined text-outline mr-2">search</span>
+<input class="bg-transparent border-none focus:ring-0 text-body-sm w-48" placeholder="Global search..." type="text"/>
+</div>
+<div class="flex items-center gap-3">
+<span class="text-primary dark:text-primary-fixed font-headline-md text-headline-md font-tabular-label text-tabular-label">₦24,500.00</span>
+<div class="flex gap-1">
+<button class="p-2 rounded-full hover:bg-surface-container-high dark:hover:bg-surface-container-highest transition-colors active:scale-95 transition-transform">
+<span class="material-symbols-outlined">notifications</span>
+</button>
+<button class="p-2 rounded-full hover:bg-surface-container-high dark:hover:bg-surface-container-highest transition-colors active:scale-95 transition-transform">
+<span class="material-symbols-outlined">account_circle</span>
+</button>
+</div>
+</div>
+</div>
+</header>
+<!-- SideNavBar -->
+<aside class="fixed left-0 top-0 h-full w-[280px] hidden lg:flex flex-col bg-surface-container-low dark:bg-surface-container-lowest border-r border-outline-variant pt-20">
+<div class="px-6 py-4 flex items-center gap-4">
+<div class="w-12 h-12 rounded-full bg-primary-fixed flex items-center justify-center overflow-hidden">
+<img alt="User Profile" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAPrY3yPbrEkZXwtlEXbyOjVd0QHEgOAn8h2caa1y-7Rc-2T0opcq-SbM5EdrFuMNfOq6zj6ECfEBqbdUfnxrNgo2dFi4n5lijBH0yygyQhhIx7pbdsNXqFJSk9kpWlyvFPnruRbohBVp-hzVzyOixspz9a-hhuBRB5aU3DCz6H6KXGkcug0vSpdK59mQcoeTCZ_g6yjyjVjUaW6DRJf6u3hiGvyhZaXFaki9UsVW9gvTYHx5z4zo0glKK3Vczqg-FxEvWcoPmxDuc"/>
+</div>
+<div>
+<p class="font-headline-md text-body-lg font-semibold text-on-surface">Alex Johnson</p>
+<p class="text-body-sm text-on-surface-variant">Verified Admin</p>
+</div>
+</div>
+<nav class="flex-grow py-4 space-y-1">
+<a class="flex items-center gap-4 px-4 py-3 mx-4 my-1 text-on-surface-variant hover:bg-surface-container-high rounded-xl transition-all duration-200" href="#">
+<span class="material-symbols-outlined">dashboard</span>
+<span class="font-medium">Dashboard</span>
+</a>
+<a class="flex items-center gap-4 px-4 py-3 bg-primary-container text-on-primary-container font-semibold rounded-xl mx-4 my-1 transition-all duration-200" href="#">
+<span class="material-symbols-outlined">person</span>
+<span class="font-medium">User Management</span>
+</a>
+<a class="flex items-center gap-4 px-4 py-3 mx-4 my-1 text-on-surface-variant hover:bg-surface-container-high rounded-xl transition-all duration-200" href="#">
+<span class="material-symbols-outlined">verified_user</span>
+<span class="font-medium">KYC Requests</span>
+</a>
+<a class="flex items-center gap-4 px-4 py-3 mx-4 my-1 text-on-surface-variant hover:bg-surface-container-high rounded-xl transition-all duration-200" href="#">
+<span class="material-symbols-outlined">account_balance_wallet</span>
+<span class="font-medium">Wallet Audit</span>
+</a>
+<a class="flex items-center gap-4 px-4 py-3 mx-4 my-1 text-on-surface-variant hover:bg-surface-container-high rounded-xl transition-all duration-200" href="#">
+<span class="material-symbols-outlined">assessment</span>
+<span class="font-medium">Reports</span>
+</a>
+<a class="flex items-center gap-4 px-4 py-3 mx-4 my-1 text-on-surface-variant hover:bg-surface-container-high rounded-xl transition-all duration-200" href="#">
+<span class="material-symbols-outlined">settings</span>
+<span class="font-medium">Settings</span>
+</a>
+</nav>
+<div class="p-6">
+<button class="w-full py-3 bg-primary text-on-primary rounded-xl font-semibold flex items-center justify-center gap-2 hover:opacity-90 active:scale-95 transition-all">
+<span class="material-symbols-outlined">account_balance_wallet</span>
+                Fund Wallet
+            </button>
+</div>
+<div class="mt-auto border-t border-outline-variant/30 py-4">
+<a class="flex items-center gap-4 px-4 py-3 mx-4 my-1 text-error hover:bg-error-container/20 rounded-xl transition-all duration-200" href="#">
+<span class="material-symbols-outlined">logout</span>
+<span class="font-medium">Logout</span>
+</a>
+</div>
+</aside>
+<!-- Main Content Canvas -->
+<main class="lg:ml-[280px] pt-24 pb-12 px-container-padding">
+<div class="max-w-7xl mx-auto">
+<!-- Page Header -->
+<div class="flex flex-col md:flex-row justify-between items-start md:items-center mb-8 gap-4">
+<div>
+<h1 class="font-headline-lg text-headline-lg text-on-surface">User Management &amp; KYC</h1>
+<p class="text-on-surface-variant mt-1">Manage platform users, verify identities, and handle manual adjustments.</p>
+</div>
+<div class="flex items-center gap-3">
+<button class="flex items-center gap-2 px-4 py-2 bg-surface-container-high rounded-lg font-medium text-on-surface-variant hover:bg-surface-container-highest transition-colors">
+<span class="material-symbols-outlined">download</span> Export
+                    </button>
+<button class="flex items-center gap-2 px-4 py-2 bg-primary text-on-primary rounded-lg font-medium hover:opacity-90 transition-opacity">
+<span class="material-symbols-outlined">person_add</span> Add New User
+                    </button>
+</div>
+</div>
+<!-- Stats Overview - Bento Style -->
+<div class="grid grid-cols-1 md:grid-cols-4 gap-card-gap mb-8">
+<div class="glass-card p-6 rounded-2xl shadow-sm">
+<div class="flex justify-between items-start mb-4">
+<div class="p-2 bg-primary-fixed rounded-lg">
+<span class="material-symbols-outlined text-primary">group</span>
+</div>
+<span class="text-tertiary font-medium text-body-sm bg-tertiary-fixed px-2 py-1 rounded-md">+12%</span>
+</div>
+<p class="text-on-surface-variant font-medium">Total Users</p>
+<p class="font-display-currency text-display-currency text-on-surface mt-1">12,482</p>
+</div>
+<div class="glass-card p-6 rounded-2xl shadow-sm">
+<div class="flex justify-between items-start mb-4">
+<div class="p-2 bg-secondary-fixed rounded-lg">
+<span class="material-symbols-outlined text-secondary">pending_actions</span>
+</div>
+<span class="text-secondary font-medium text-body-sm bg-secondary-fixed px-2 py-1 rounded-md">48 New</span>
+</div>
+<p class="text-on-surface-variant font-medium">Pending KYC</p>
+<p class="font-display-currency text-display-currency text-on-surface mt-1">156</p>
+</div>
+<div class="glass-card p-6 rounded-2xl shadow-sm">
+<div class="flex justify-between items-start mb-4">
+<div class="p-2 bg-tertiary-fixed rounded-lg">
+<span class="material-symbols-outlined text-tertiary">store</span>
+</div>
+<span class="text-on-surface-variant font-medium text-body-sm">82% Total</span>
+</div>
+<p class="text-on-surface-variant font-medium">Resellers</p>
+<p class="font-display-currency text-display-currency text-on-surface mt-1">10,230</p>
+</div>
+<div class="glass-card p-6 rounded-2xl shadow-sm border-primary/20 bg-primary-fixed/30">
+<div class="flex justify-between items-start mb-4">
+<div class="p-2 bg-primary-container rounded-lg">
+<span class="material-symbols-outlined text-on-primary-container">shield</span>
+</div>
+</div>
+<p class="text-on-surface-variant font-medium">Compliance Rate</p>
+<p class="font-display-currency text-display-currency text-on-surface mt-1">94.2%</p>
+</div>
+</div>
+<!-- Main Table Section -->
+<div class="bg-surface-container-lowest border border-outline-variant/30 rounded-3xl overflow-hidden shadow-md">
+<!-- Filter Bar -->
+<div class="px-6 py-5 border-b border-outline-variant/30 flex flex-col md:flex-row gap-4 justify-between items-center">
+<div class="flex items-center gap-4 w-full md:w-auto">
+<div class="relative w-full md:w-80">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-outline">search</span>
+<input class="w-full pl-10 pr-4 py-2.5 bg-surface rounded-xl border border-outline-variant focus:ring-2 focus:ring-primary/20 focus:border-primary transition-all text-body-sm" placeholder="Search by name, email, or phone..." type="text"/>
+</div>
+<button class="p-2.5 bg-surface rounded-xl border border-outline-variant hover:bg-surface-container-high transition-colors">
+<span class="material-symbols-outlined">filter_list</span>
+</button>
+</div>
+<div class="flex items-center gap-2 overflow-x-auto pb-1 md:pb-0 w-full md:w-auto">
+<button class="px-4 py-2 bg-primary-fixed text-on-primary-fixed rounded-full text-body-sm font-semibold whitespace-nowrap">All Users</button>
+<button class="px-4 py-2 text-on-surface-variant hover:bg-surface-container-high rounded-full text-body-sm font-medium whitespace-nowrap transition-colors">Retail</button>
+<button class="px-4 py-2 text-on-surface-variant hover:bg-surface-container-high rounded-full text-body-sm font-medium whitespace-nowrap transition-colors">Reseller</button>
+<div class="w-[1px] h-6 bg-outline-variant mx-2"></div>
+<button class="px-4 py-2 text-on-surface-variant hover:bg-surface-container-high rounded-full text-body-sm font-medium whitespace-nowrap transition-colors">Verified</button>
+<button class="px-4 py-2 text-on-surface-variant hover:bg-surface-container-high rounded-full text-body-sm font-medium whitespace-nowrap transition-colors">Pending</button>
+</div>
+</div>
+<!-- Table Content -->
+<div class="overflow-x-auto custom-scrollbar">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="bg-surface-container-low">
+<th class="px-6 py-4 text-body-sm font-bold text-on-surface-variant uppercase tracking-wider">User Profile</th>
+<th class="px-6 py-4 text-body-sm font-bold text-on-surface-variant uppercase tracking-wider">Role</th>
+<th class="px-6 py-4 text-body-sm font-bold text-on-surface-variant uppercase tracking-wider">KYC Status</th>
+<th class="px-6 py-4 text-body-sm font-bold text-on-surface-variant uppercase tracking-wider">Wallet Balance</th>
+<th class="px-6 py-4 text-body-sm font-bold text-on-surface-variant uppercase tracking-wider">Joined Date</th>
+<th class="px-6 py-4 text-body-sm font-bold text-on-surface-variant uppercase tracking-wider text-right">Actions</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-outline-variant/20">
+<!-- Row 1 -->
+<tr class="hover:bg-surface-container transition-colors group">
+<td class="px-6 py-4">
+<div class="flex items-center gap-3">
+<img alt="User Avatar" class="w-10 h-10 rounded-full bg-surface-variant" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAmmp9QaBnpF00WFaVjUjXjdL4QvZudsy6JNNgqNsEut_UzA7SV65zMORvas_QApTmIkMqrda1UB0XNTGCrJffegYzK9CzT47mqA83XTXeIv4JpsI82MqLaHISZ-n2zvQlz6Ek-A6LFBIIRM1kNFicTBubSpFBrQdwF8O8bSGDEb9IV4b9ZYVAYyYzb1nZWibuVIet-kM2urTv06hCZX5Qmf5GaB7EYVvWv4FUZNp7ClLTT8rajiRc6AzM5J9wwGUhCKIc3mT-WEsI"/>
+<div>
+<p class="font-semibold text-on-surface">Oladimeji Felix</p>
+<p class="text-body-sm text-on-surface-variant">felix.o@example.com</p>
+</div>
+</div>
+</td>
+<td class="px-6 py-4">
+<span class="px-3 py-1 bg-tertiary-fixed text-on-tertiary-fixed-variant rounded-full text-xs font-bold uppercase">Reseller</span>
+</td>
+<td class="px-6 py-4">
+<div class="flex items-center gap-2">
+<div class="w-2 h-2 rounded-full bg-primary animate-pulse"></div>
+<span class="text-primary font-semibold text-body-sm">Pending Approval</span>
+</div>
+</td>
+<td class="px-6 py-4">
+<p class="font-tabular-label text-body-lg font-bold">₦1,240,500.00</p>
+</td>
+<td class="px-6 py-4 text-on-surface-variant text-body-sm">
+                                    Oct 24, 2023
+                                </td>
+<td class="px-6 py-4 text-right">
+<div class="flex justify-end gap-2 opacity-0 group-hover:opacity-100 transition-opacity">
+<button class="p-2 text-primary hover:bg-primary/10 rounded-lg title='Review Documents'">
+<span class="material-symbols-outlined">description</span>
+</button>
+<button class="p-2 text-secondary hover:bg-secondary/10 rounded-lg title='Credit Wallet'">
+<span class="material-symbols-outlined">payments</span>
+</button>
+<button class="p-2 text-on-surface-variant hover:bg-surface-variant rounded-lg">
+<span class="material-symbols-outlined">more_vert</span>
+</button>
+</div>
+</td>
+</tr>
+<!-- Row 2 -->
+<tr class="hover:bg-surface-container transition-colors group">
+<td class="px-6 py-4">
+<div class="flex items-center gap-3">
+<img alt="User Avatar" class="w-10 h-10 rounded-full bg-surface-variant" src="https://lh3.googleusercontent.com/aida-public/AB6AXuChNYyL--0lOb64T8yCZ_EFbDdjlTFWt0GsSnw1ty6BYojzIOJg7xFc-OkdGr4EL3uj7Tg6PD20WrcR5JdtbebjtFKL2XSLWGAXucTB7xVlBX210AB5dLW5x4Gv8VQVAeNlCkbv0HV9dUA9sF40dizI57aZJDlFSic4Jfnxp6SXsuhVRlm9ssYWjOM24TIRrLGjDnvsGOy-keiDqqFLVrLq8VOrwKy4CqOXRIJ7ld4NKQY8CTNzaRBbwrp2su91Rhn5zpEFzAYqjXY"/>
+<div>
+<p class="font-semibold text-on-surface">Amaka Williams</p>
+<p class="text-body-sm text-on-surface-variant">amaka.w@domain.ng</p>
+</div>
+</div>
+</td>
+<td class="px-6 py-4">
+<span class="px-3 py-1 bg-surface-variant text-on-surface-variant rounded-full text-xs font-bold uppercase">Retail</span>
+</td>
+<td class="px-6 py-4">
+<div class="flex items-center gap-2">
+<div class="w-2 h-2 rounded-full bg-green-500"></div>
+<span class="text-green-600 font-semibold text-body-sm">Verified</span>
+</div>
+</td>
+<td class="px-6 py-4">
+<p class="font-tabular-label text-body-lg font-bold">₦42,000.00</p>
+</td>
+<td class="px-6 py-4 text-on-surface-variant text-body-sm">
+                                    Nov 02, 2023
+                                </td>
+<td class="px-6 py-4 text-right">
+<div class="flex justify-end gap-2 opacity-0 group-hover:opacity-100 transition-opacity">
+<button class="p-2 text-primary hover:bg-primary/10 rounded-lg">
+<span class="material-symbols-outlined">visibility</span>
+</button>
+<button class="p-2 text-secondary hover:bg-secondary/10 rounded-lg">
+<span class="material-symbols-outlined">payments</span>
+</button>
+<button class="p-2 text-on-surface-variant hover:bg-surface-variant rounded-lg">
+<span class="material-symbols-outlined">more_vert</span>
+</button>
+</div>
+</td>
+</tr>
+<!-- Row 3 -->
+<tr class="hover:bg-surface-container transition-colors group">
+<td class="px-6 py-4">
+<div class="flex items-center gap-3">
+<img alt="User Avatar" class="w-10 h-10 rounded-full bg-surface-variant" src="https://lh3.googleusercontent.com/aida-public/AB6AXuC2HLRNwTW_jvo86FFF5-Y7IM-83hEq7NaTH1IyTbW_e9tFpQCskgU1nGYJLPOS9OqbDz1E9hCYlDJonpGzrSQGrhxxlHInKYRaHOJtaticZckCuu3KowGI_qGuDZ7fwETf8A3jstE01Bx7NO-a4yVx88oQ0hwFzYYCzJpDfR4iKYiaonqMrWBjeociwB4_5WtwzXMoVwJk8huA79buaFGrF9wbW67OuuZtS8ibZStN7kd3bW4iKuD6fEa0ZF0Kx74vN-DKQHdyZNI"/>
+<div>
+<p class="font-semibold text-on-surface">Chidi Eze</p>
+<p class="text-body-sm text-on-surface-variant">chidi.eze@live.com</p>
+</div>
+</div>
+</td>
+<td class="px-6 py-4">
+<span class="px-3 py-1 bg-tertiary-fixed text-on-tertiary-fixed-variant rounded-full text-xs font-bold uppercase">Reseller</span>
+</td>
+<td class="px-6 py-4">
+<div class="flex items-center gap-2">
+<div class="w-2 h-2 rounded-full bg-error"></div>
+<span class="text-error font-semibold text-body-sm">Unverified</span>
+</div>
+</td>
+<td class="px-6 py-4">
+<p class="font-tabular-label text-body-lg font-bold text-error">₦0.00</p>
+</td>
+<td class="px-6 py-4 text-on-surface-variant text-body-sm">
+                                    Dec 15, 2023
+                                </td>
+<td class="px-6 py-4 text-right">
+<div class="flex justify-end gap-2 opacity-0 group-hover:opacity-100 transition-opacity">
+<button class="p-2 text-primary hover:bg-primary/10 rounded-lg">
+<span class="material-symbols-outlined">send</span>
+</button>
+<button class="p-2 text-secondary hover:bg-secondary/10 rounded-lg">
+<span class="material-symbols-outlined">payments</span>
+</button>
+<button class="p-2 text-on-surface-variant hover:bg-surface-variant rounded-lg">
+<span class="material-symbols-outlined">more_vert</span>
+</button>
+</div>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<!-- Pagination -->
+<div class="px-6 py-4 bg-surface-container-low border-t border-outline-variant/30 flex justify-between items-center">
+<p class="text-body-sm text-on-surface-variant">Showing 1-10 of 12,482 users</p>
+<div class="flex items-center gap-2">
+<button class="p-2 rounded-lg border border-outline-variant disabled:opacity-50" disabled="">
+<span class="material-symbols-outlined">chevron_left</span>
+</button>
+<button class="w-8 h-8 rounded-lg bg-primary text-on-primary font-bold text-sm">1</button>
+<button class="w-8 h-8 rounded-lg hover:bg-surface-container-high text-sm">2</button>
+<button class="w-8 h-8 rounded-lg hover:bg-surface-container-high text-sm">3</button>
+<span class="text-on-surface-variant">...</span>
+<button class="w-8 h-8 rounded-lg hover:bg-surface-container-high text-sm">1,248</button>
+<button class="p-2 rounded-lg border border-outline-variant">
+<span class="material-symbols-outlined">chevron_right</span>
+</button>
+</div>
+</div>
+</div>
+<!-- KYC Quick Review Modal (Hidden by default, used for demonstration flow) -->
+<div class="hidden fixed inset-0 z-[60] flex items-center justify-center px-4" id="kycModal">
+<div class="absolute inset-0 bg-on-surface/40 backdrop-blur-sm"></div>
+<div class="relative bg-surface-container-lowest w-full max-w-2xl rounded-3xl overflow-hidden shadow-2xl border border-outline-variant/50">
+<div class="p-6 border-b border-outline-variant/30 flex justify-between items-center">
+<h2 class="text-headline-md font-bold">Review KYC: Oladimeji Felix</h2>
+<button class="p-2 rounded-full hover:bg-surface-container-high" onclick="toggleModal()">
+<span class="material-symbols-outlined">close</span>
+</button>
+</div>
+<div class="p-6 grid grid-cols-2 gap-6">
+<div class="space-y-4">
+<div>
+<p class="text-xs font-bold text-on-surface-variant uppercase">Document Type</p>
+<p class="font-semibold">National Identity Card (NIN)</p>
+</div>
+<div>
+<p class="text-xs font-bold text-on-surface-variant uppercase">ID Number</p>
+<p class="font-semibold font-tabular-label">2849 **** 9321</p>
+</div>
+<div class="bg-surface-container p-4 rounded-2xl">
+<p class="text-body-sm text-on-surface-variant mb-2">Confidence Score</p>
+<div class="w-full h-2 bg-outline-variant rounded-full overflow-hidden">
+<div class="h-full bg-green-500 w-[92%]"></div>
+</div>
+<p class="text-right text-xs font-bold mt-1 text-green-600">92% Match</p>
+</div>
+</div>
+<div class="relative group">
+<div class="w-full aspect-[4/3] bg-surface rounded-xl border-2 border-dashed border-outline-variant flex items-center justify-center overflow-hidden">
+<img class="w-full h-full object-cover" data-alt="A high-resolution photograph of a professional identification card resting on a clean, light-colored wooden surface. The card features a clear portrait of a person, holographic security markers, and microprint text, symbolizing institutional security and verification. The scene is illuminated by soft, neutral daylight, creating a professional and trustworthy fintech-oriented atmosphere. The background remains blurred, focusing all attention on the integrity of the document." src="https://lh3.googleusercontent.com/aida-public/AB6AXuB37wMiDc5N3V7gltmOSh7fzV5VabtYwLsYPj-6sQ_pjHlfhn9Dh1MueEhRJWHSz0FPMI6Lpl4EDLkLbCG_kTV4sfCphRXBfLZRyD3kiwNqFf5ziMos76C9QX7YbC7bqNPtX8xJtajkJDLjsyUVb-ScaTkDbCRl8kl7V-p6lzCnzeme3zQrg1QHREh4l-XQR-tKdx8EOS38af5idOOWlyCdbD0WCeSAayH4_KqOKYsYk7jfml6Wk2mz-iXdYUjYh19DxO5T8rAKXs0"/>
+</div>
+<button class="absolute bottom-2 right-2 p-2 bg-white/90 rounded-full shadow-lg text-primary">
+<span class="material-symbols-outlined">zoom_in</span>
+</button>
+</div>
+</div>
+<div class="p-6 bg-surface-container-low flex justify-end gap-3">
+<button class="px-6 py-2 border border-error text-error font-bold rounded-xl hover:bg-error/5 transition-colors">Reject Document</button>
+<button class="px-6 py-2 bg-primary text-on-primary font-bold rounded-xl hover:opacity-90 shadow-md shadow-primary/20">Approve Identity</button>
+</div>
+</div>
+</div>
+</div>
+</main>
+<!-- Footer -->
+<footer class="lg:ml-[280px] bg-surface-container-highest dark:bg-inverse-surface border-t border-outline-variant w-full py-12">
+<div class="flex flex-col md:flex-row justify-between items-center px-container-padding max-w-7xl mx-auto gap-gutter">
+<div class="mb-6 md:mb-0 text-center md:text-left">
+<p class="font-headline-md text-headline-md font-bold text-on-surface">PayHub</p>
+<p class="font-body-sm text-body-sm text-on-surface-variant max-w-xs mt-2">© 2024 PayHub Technologies. Licensed by the Central Bank of Nigeria. Authorized Dealer for all major Telcos.</p>
+</div>
+<div class="flex gap-8 flex-wrap justify-center">
+<a class="text-body-sm text-on-surface-variant hover:text-primary transition-colors" href="#">Terms of Service</a>
+<a class="text-body-sm text-on-surface-variant hover:text-primary transition-colors" href="#">Privacy Policy</a>
+<a class="text-body-sm text-on-surface-variant hover:text-primary transition-colors" href="#">Compliance</a>
+<a class="text-body-sm text-on-surface-variant hover:text-primary transition-colors" href="#">Help Center</a>
+</div>
+</div>
+</footer>
+<script>
+        function toggleModal() {
+            const modal = document.getElementById('kycModal');
+            modal.classList.toggle('hidden');
+        }
+
+        // Logic to simulate opening review on clicking first row doc icon
+        document.querySelectorAll('button[title="Review Documents"]').forEach(btn => {
+            btn.addEventListener('click', toggleModal);
+        });
+
+        // Atmospheric Micro-interactions
+        document.querySelectorAll('tr').forEach(row => {
+            row.addEventListener('mouseenter', () => {
+                row.style.transform = 'translateX(4px)';
+            });
+            row.addEventListener('mouseleave', () => {
+                row.style.transform = 'translateX(0)';
+            });
+        });
+    </script>
+</body></html>

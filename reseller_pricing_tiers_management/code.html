@@ -1,0 +1,435 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>PayHub Admin - Reseller Pricing Tiers</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&amp;family=JetBrains+Mono:wght@500;700&amp;family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-primary-fixed-variant": "#5300cd",
+                        "surface-dim": "#dcd9d9",
+                        "secondary": "#b80049",
+                        "primary": "#4800b2",
+                        "outline": "#7a7488",
+                        "surface-container-high": "#ebe7e7",
+                        "on-background": "#1c1b1b",
+                        "on-secondary-fixed-variant": "#900038",
+                        "inverse-surface": "#313030",
+                        "error-container": "#ffdad6",
+                        "on-secondary-container": "#fffbff",
+                        "on-primary": "#ffffff",
+                        "secondary-container": "#e2165f",
+                        "on-secondary-fixed": "#400014",
+                        "secondary-fixed": "#ffd9de",
+                        "on-tertiary-fixed-variant": "#802a00",
+                        "background": "#fcf9f8",
+                        "on-error-container": "#93000a",
+                        "surface-container-highest": "#e5e2e1",
+                        "surface": "#fcf9f8",
+                        "secondary-fixed-dim": "#ffb2be",
+                        "primary-container": "#6200ee",
+                        "surface-container-low": "#f6f3f2",
+                        "surface-variant": "#e5e2e1",
+                        "on-surface": "#1c1b1b",
+                        "on-primary-container": "#d0beff",
+                        "inverse-primary": "#cfbdff",
+                        "on-error": "#ffffff",
+                        "tertiary-fixed": "#ffdbcf",
+                        "surface-tint": "#6d23f9",
+                        "outline-variant": "#cbc3d9",
+                        "tertiary-fixed-dim": "#ffb59a",
+                        "inverse-on-surface": "#f3f0ef",
+                        "tertiary": "#6f2300",
+                        "surface-container-lowest": "#ffffff",
+                        "primary-fixed": "#e8ddff",
+                        "on-primary-fixed": "#22005d",
+                        "on-tertiary-container": "#ffb79d",
+                        "surface-bright": "#fcf9f8",
+                        "on-tertiary-fixed": "#380d00",
+                        "tertiary-container": "#963200",
+                        "surface-container": "#f0edec",
+                        "error": "#ba1a1a",
+                        "on-secondary": "#ffffff",
+                        "on-surface-variant": "#494456",
+                        "primary-fixed-dim": "#cfbdff",
+                        "on-tertiary": "#ffffff"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "2xl": "24px",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "gutter": "16px",
+                        "container-padding": "24px",
+                        "card-gap": "20px",
+                        "base": "8px"
+                    },
+                    "fontFamily": {
+                        "display-currency": ["JetBrains Mono"],
+                        "tabular-label": ["JetBrains Mono"],
+                        "headline-lg": ["Inter"],
+                        "body-sm": ["Inter"],
+                        "headline-md": ["Inter"],
+                        "body-lg": ["Inter"]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        .glass-card {
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(241, 241, 241, 1);
+        }
+        .sidebar-mask {
+            mask-image: linear-gradient(to bottom, black 90%, transparent);
+        }
+        .custom-scrollbar::-webkit-scrollbar {
+            width: 4px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb {
+            background: #cbc3d9;
+            border-radius: 10px;
+        }
+        .glow-primary {
+            box-shadow: 0 0 20px rgba(98, 0, 238, 0.15);
+        }
+    </style>
+</head>
+<body class="bg-background font-body-lg text-on-surface">
+<!-- SideNavBar -->
+<aside class="flex flex-col fixed left-0 top-0 h-full border-r border-outline-variant/30 px-4 py-6 z-50 bg-surface-container-low w-72 hidden md:flex">
+<div class="flex items-center gap-3 px-4 mb-10">
+<div class="w-10 h-10 bg-primary rounded-xl flex items-center justify-center glow-primary">
+<span class="material-symbols-outlined text-white" style="font-variation-settings: 'FILL' 1;">hub</span>
+</div>
+<div>
+<h2 class="text-headline-md font-black text-primary leading-tight">PayHub Admin</h2>
+<p class="text-body-sm text-on-surface-variant">System Operator</p>
+</div>
+</div>
+<nav class="flex-1 space-y-1 custom-scrollbar overflow-y-auto">
+<a class="flex items-center gap-base text-on-surface-variant px-4 py-3 hover:bg-surface-container-high transition-all rounded-lg" href="#">
+<span class="material-symbols-outlined">dashboard</span>
+<span class="font-body-sm">Dashboard</span>
+</a>
+<a class="flex items-center gap-base text-on-surface-variant px-4 py-3 hover:bg-surface-container-high transition-all rounded-lg" href="#">
+<span class="material-symbols-outlined">receipt_long</span>
+<span class="font-body-sm">Transactions</span>
+</a>
+<a class="flex items-center gap-base text-on-surface-variant px-4 py-3 hover:bg-surface-container-high transition-all rounded-lg" href="#">
+<span class="material-symbols-outlined">group</span>
+<span class="font-body-sm">Users</span>
+</a>
+<a class="flex items-center gap-base bg-primary-container text-on-primary-container rounded-lg px-4 py-3 font-bold active:translate-x-1 transition-transform duration-150" href="#">
+<span class="material-symbols-outlined">settings_input_component</span>
+<span class="font-body-sm">Services</span>
+</a>
+<a class="flex items-center gap-base text-on-surface-variant px-4 py-3 hover:bg-surface-container-high transition-all rounded-lg" href="#">
+<span class="material-symbols-outlined">shield</span>
+<span class="font-body-sm">Security</span>
+</a>
+<a class="flex items-center gap-base text-on-surface-variant px-4 py-3 hover:bg-surface-container-high transition-all rounded-lg" href="#">
+<span class="material-symbols-outlined">settings</span>
+<span class="font-body-sm">App Settings</span>
+</a>
+</nav>
+<div class="mt-auto pt-6 border-t border-outline-variant/20">
+<button class="w-full bg-primary text-white py-4 px-6 rounded-2xl font-bold flex items-center justify-center gap-2 hover:opacity-90 transition-opacity active:scale-95">
+<span class="material-symbols-outlined">add_chart</span>
+                Generate Report
+            </button>
+</div>
+</aside>
+<!-- Main Content Canvas -->
+<main class="md:ml-72 min-h-screen relative">
+<!-- TopNavBar -->
+<header class="flex justify-between items-center w-full px-container-padding h-16 sticky top-0 z-40 bg-surface/80 backdrop-blur-xl shadow-[0px_4px_16px_rgba(98,0,238,0.08)]">
+<div class="flex items-center gap-6">
+<h1 class="text-headline-md font-bold text-primary">Services Management</h1>
+<div class="hidden lg:flex items-center gap-4">
+<a class="text-on-surface-variant font-body-sm hover:text-primary transition-colors" href="#">Service List</a>
+<a class="text-primary font-bold border-b-2 border-primary py-1" href="#">Pricing Tiers</a>
+<a class="text-on-surface-variant font-body-sm hover:text-primary transition-colors" href="#">API Keys</a>
+</div>
+</div>
+<div class="flex items-center gap-4">
+<div class="relative hidden sm:block">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-outline">search</span>
+<input class="bg-surface-container-low border-none rounded-full pl-10 pr-4 py-2 w-64 focus:ring-2 focus:ring-primary/20 text-body-sm" placeholder="Search tiers..." type="text"/>
+</div>
+<div class="flex items-center gap-2">
+<button class="p-2 rounded-full hover:bg-primary-container/20 text-primary transition-colors">
+<span class="material-symbols-outlined">notifications</span>
+</button>
+<button class="p-2 rounded-full hover:bg-primary-container/20 text-primary transition-colors">
+<span class="material-symbols-outlined">help_outline</span>
+</button>
+<div class="h-10 w-10 rounded-full overflow-hidden border-2 border-primary-fixed ml-2">
+<img alt="Admin User Profile" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDzF7JVZabbYXHBAkxsrb2LP7ZauxVkflY30mDRLMr0J3PTKp1zgJBYwH6uS07lrqBeo3CSuZ4iu1xiScBOnMEm02CH_1Jd4kGJFQANHK5e6M3rv66b46gkcoYc20yo1ZiFCnbmAfK1XYvvnsN-Fmfv9rEwSQ7kx5PdOpZVBK3wUhTfy-SJgnZMRhQ5mskxr9Is7juaY3qgjPJwjZXwa3h6fUP4JXkofuXooM6N49QjaTmIr6kK_F_b536-OJwY9FI6ueI6oOF_pbs"/>
+</div>
+</div>
+</div>
+</header>
+<!-- Page Content -->
+<div class="p-container-padding">
+<!-- Summary Bento Grid -->
+<section class="grid grid-cols-1 md:grid-cols-4 gap-card-gap mb-10">
+<div class="glass-card p-6 rounded-2xl flex flex-col justify-between shadow-[0px_4px_16px_rgba(98,0,238,0.04)]">
+<div class="flex justify-between items-start">
+<div class="p-3 bg-primary-fixed rounded-xl text-primary">
+<span class="material-symbols-outlined">person_pin</span>
+</div>
+<span class="text-tabular-label bg-surface-container text-on-surface-variant px-2 py-1 rounded">GLOBAL</span>
+</div>
+<div class="mt-4">
+<p class="text-body-sm text-on-surface-variant font-medium">Total Resellers</p>
+<h3 class="text-headline-lg font-headline-lg text-primary">12,482</h3>
+</div>
+</div>
+<div class="glass-card p-6 rounded-2xl flex flex-col justify-between shadow-[0px_4px_16px_rgba(98,0,238,0.04)] border-l-4 border-l-outline-variant">
+<div class="flex justify-between items-start">
+<div class="p-3 bg-surface-container-high rounded-xl text-on-surface-variant">
+<span class="material-symbols-outlined">verified</span>
+</div>
+<span class="text-tabular-label text-on-surface-variant font-bold">STARTER</span>
+</div>
+<div class="mt-4">
+<p class="text-body-sm text-on-surface-variant font-medium">Active Members</p>
+<h3 class="text-headline-lg font-headline-lg">8,104</h3>
+</div>
+</div>
+<div class="glass-card p-6 rounded-2xl flex flex-col justify-between shadow-[0px_4px_16px_rgba(98,0,238,0.04)] border-l-4 border-l-secondary-container">
+<div class="flex justify-between items-start">
+<div class="p-3 bg-secondary-fixed rounded-xl text-secondary">
+<span class="material-symbols-outlined">stars</span>
+</div>
+<span class="text-tabular-label text-secondary font-bold">PRO</span>
+</div>
+<div class="mt-4">
+<p class="text-body-sm text-on-surface-variant font-medium">Active Members</p>
+<h3 class="text-headline-lg font-headline-lg text-secondary">3,921</h3>
+</div>
+</div>
+<div class="glass-card p-6 rounded-2xl flex flex-col justify-between shadow-[0px_4px_16px_rgba(98,0,238,0.04)] border-l-4 border-l-primary">
+<div class="flex justify-between items-start">
+<div class="p-3 bg-primary-fixed-dim rounded-xl text-primary">
+<span class="material-symbols-outlined">diamond</span>
+</div>
+<span class="text-tabular-label text-primary font-bold">ENTERPRISE</span>
+</div>
+<div class="mt-4">
+<p class="text-body-sm text-on-surface-variant font-medium">Active Members</p>
+<h3 class="text-headline-lg font-headline-lg text-primary">457</h3>
+</div>
+</div>
+</section>
+<!-- Pricing Management Grid -->
+<div class="flex flex-col xl:flex-row gap-card-gap">
+<!-- Main Comparison Table -->
+<section class="flex-1 glass-card rounded-2xl overflow-hidden shadow-sm">
+<div class="p-6 border-b border-outline-variant/30 flex justify-between items-center bg-white/50">
+<div>
+<h2 class="text-headline-md font-bold text-on-surface">Service Commissions</h2>
+<p class="text-body-sm text-on-surface-variant">Define percentage-based margins for each tier</p>
+</div>
+<button class="flex items-center gap-2 bg-secondary text-white px-4 py-2 rounded-xl font-bold hover:opacity-90 transition-opacity">
+<span class="material-symbols-outlined text-[20px]">add</span>
+                            Create New Tier
+                        </button>
+</div>
+<div class="overflow-x-auto">
+<table class="w-full text-left border-collapse">
+<thead class="bg-surface-container-low">
+<tr>
+<th class="px-6 py-4 text-tabular-label text-outline uppercase tracking-wider">Service Category</th>
+<th class="px-6 py-4 text-tabular-label text-on-surface-variant uppercase tracking-wider bg-surface-container/50">Starter (Base)</th>
+<th class="px-6 py-4 text-tabular-label text-secondary uppercase tracking-wider bg-secondary-fixed/30">Pro (Premium)</th>
+<th class="px-6 py-4 text-tabular-label text-primary uppercase tracking-wider bg-primary-fixed/30">Enterprise (Max)</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-outline-variant/20">
+<!-- Row: Airtime MTN -->
+<tr class="hover:bg-surface-container-lowest transition-colors">
+<td class="px-6 py-5">
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 rounded-lg bg-orange-100 flex items-center justify-center">
+<img alt="MTN Logo" class="w-5" src="https://lh3.googleusercontent.com/aida-public/AB6AXuB0G0adpLwzDCa2LBl87lBgaKurvIJK9KDOfGd3ngQQyqMz4OSXDEaFr20yklYaqxtW8hOJx8-h5v9oS2V3M2X9SJi0rOpMOQTSj3q9DMizPUmW1Y7Ors7SGxFG494JSWc77fcgW-BIGTAv9At6mlkEc8SufPswZdTC8N9vETQnyD-LKkDUKSZ66Pp7--H9YSvTsPepwv3kR-Sg2ojcykovNSiBHt7S86-lPebIAnpr65S49x1Y_x1AhnPqmhbwOL91-4IEaBeD4jo"/>
+</div>
+<span class="font-medium text-body-lg">Airtime - MTN</span>
+</div>
+</td>
+<td class="px-6 py-5 bg-surface-container/20">
+<span class="font-display-currency text-body-lg">1.5%</span>
+</td>
+<td class="px-6 py-5 bg-secondary-fixed/10">
+<span class="font-display-currency text-body-lg text-secondary">2.8%</span>
+</td>
+<td class="px-6 py-5 bg-primary-fixed/10">
+<span class="font-display-currency text-body-lg text-primary font-bold">4.0%</span>
+</td>
+</tr>
+<!-- Row: Data SME -->
+<tr class="hover:bg-surface-container-lowest transition-colors">
+<td class="px-6 py-5">
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 rounded-lg bg-primary-container/10 flex items-center justify-center">
+<span class="material-symbols-outlined text-primary text-[18px]">database</span>
+</div>
+<span class="font-medium text-body-lg">Data - SME (All)</span>
+</div>
+</td>
+<td class="px-6 py-5 bg-surface-container/20">
+<span class="font-display-currency text-body-lg">₦210/GB</span>
+</td>
+<td class="px-6 py-5 bg-secondary-fixed/10">
+<span class="font-display-currency text-body-lg text-secondary">₦205/GB</span>
+</td>
+<td class="px-6 py-5 bg-primary-fixed/10">
+<span class="font-display-currency text-body-lg text-primary font-bold">₦198/GB</span>
+</td>
+</tr>
+<!-- Row: Electricity -->
+<tr class="hover:bg-surface-container-lowest transition-colors">
+<td class="px-6 py-5">
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 rounded-lg bg-amber-100 flex items-center justify-center">
+<span class="material-symbols-outlined text-amber-600 text-[18px]">bolt</span>
+</div>
+<span class="font-medium text-body-lg">Electricity Bills</span>
+</div>
+</td>
+<td class="px-6 py-5 bg-surface-container/20">
+<span class="font-display-currency text-body-lg">₦50 Fixed</span>
+</td>
+<td class="px-6 py-5 bg-secondary-fixed/10">
+<span class="font-display-currency text-body-lg text-secondary">0.5%</span>
+</td>
+<td class="px-6 py-5 bg-primary-fixed/10">
+<span class="font-display-currency text-body-lg text-primary font-bold">1.2%</span>
+</td>
+</tr>
+<!-- Row: Cable TV -->
+<tr class="hover:bg-surface-container-lowest transition-colors">
+<td class="px-6 py-5">
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 rounded-lg bg-blue-100 flex items-center justify-center">
+<span class="material-symbols-outlined text-blue-600 text-[18px]">tv</span>
+</div>
+<span class="font-medium text-body-lg">Cable TV (DSTV/GOtv)</span>
+</div>
+</td>
+<td class="px-6 py-5 bg-surface-container/20">
+<span class="font-display-currency text-body-lg">₦30 Fixed</span>
+</td>
+<td class="px-6 py-5 bg-secondary-fixed/10">
+<span class="font-display-currency text-body-lg text-secondary">₦45 Fixed</span>
+</td>
+<td class="px-6 py-5 bg-primary-fixed/10">
+<span class="font-display-currency text-body-lg text-primary font-bold">0.8%</span>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+<!-- Sidebar Edit Panel -->
+<aside class="w-full xl:w-96 space-y-card-gap">
+<!-- Edit Current Tier Card -->
+<section class="glass-card rounded-2xl p-6 shadow-sm">
+<div class="flex items-center gap-2 mb-6">
+<span class="material-symbols-outlined text-primary">edit_note</span>
+<h3 class="text-headline-md font-bold">Modify Tier Details</h3>
+</div>
+<form class="space-y-4">
+<div>
+<label class="block text-tabular-label text-outline mb-1">SELECTED TIER</label>
+<select class="w-full bg-surface-container-low border-none rounded-xl px-4 py-3 text-body-lg focus:ring-2 focus:ring-primary/20 appearance-none">
+<option>Enterprise (Active)</option>
+<option>Pro</option>
+<option>Starter</option>
+</select>
+</div>
+<div>
+<label class="block text-tabular-label text-outline mb-1">TIER LABEL COLOR</label>
+<div class="flex gap-3">
+<button class="w-8 h-8 rounded-full bg-primary ring-2 ring-offset-2 ring-primary" type="button"></button>
+<button class="w-8 h-8 rounded-full bg-secondary" type="button"></button>
+<button class="w-8 h-8 rounded-full bg-amber-500" type="button"></button>
+<button class="w-8 h-8 rounded-full bg-emerald-500" type="button"></button>
+</div>
+</div>
+<div>
+<label class="block text-tabular-label text-outline mb-1">MTN AIRTIME MARGIN (%)</label>
+<input class="w-full bg-surface-container-low border-none rounded-xl px-4 py-3 font-display-currency focus:ring-2 focus:ring-primary/20" type="text" value="4.0"/>
+</div>
+<div class="pt-4 space-y-3">
+<button class="w-full bg-primary text-white py-3 rounded-xl font-bold shadow-lg shadow-primary/20 hover:opacity-95 transition-all" type="submit">
+                                    Update Tier Rates
+                                </button>
+<button class="w-full bg-transparent border-2 border-outline-variant text-on-surface-variant py-3 rounded-xl font-bold hover:bg-surface-container transition-colors" type="button">
+                                    Discard Changes
+                                </button>
+</div>
+</form>
+</section>
+<!-- Trust Markers & Stats -->
+<section class="glass-card rounded-2xl p-6 bg-gradient-to-br from-primary-container to-primary text-on-primary-container border-none shadow-xl">
+<div class="flex items-center justify-between mb-4">
+<span class="material-symbols-outlined text-[32px]">verified_user</span>
+<span class="text-tabular-label opacity-70">SYSTEM SECURE</span>
+</div>
+<h4 class="text-headline-md font-bold mb-2">Automated Payouts</h4>
+<p class="text-body-sm mb-6 opacity-90">All pricing tiers are synchronized with the core banking gateway. Changes propagate instantly to 12,482 resellers.</p>
+<div class="flex items-center gap-2 text-body-sm font-bold">
+<span class="material-symbols-outlined">security</span>
+                            NDIC Insured Compliance
+                        </div>
+</section>
+</aside>
+</div>
+<!-- Bottom Action Footer -->
+<footer class="mt-10 py-8 border-t border-outline-variant/30 text-center">
+<div class="flex flex-wrap justify-center gap-8 items-center">
+<div class="flex items-center gap-2 grayscale opacity-50">
+<img alt="CBN Logo" class="h-6" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBzJV10swZGZHUrUxw7ep7QMgYoxzu0wcFrKhaOaI9smQqYXgvN8NBM0OHUWHlx0ec9TSYCTQWIPjiKK7wKadQZdz_o5LtivX56n8nO16zfgn8AmdVfT5BS3_GRmPeLQ4MZV5X_TN4PuQwEYPVUpAcew1kHuErMlWYTomZllm85dtJ6qTxybzAo9cqxzPYhebPXDgqmZna-0Nr5O2H8R4quUEQjp28TUJkaqVLOi_RhuiYom1Jr-k6Ssvh0vnEd5YytQPq1j_nm1ys"/>
+<span class="text-tabular-label font-bold">CBN LICENSED</span>
+</div>
+<div class="flex items-center gap-2 grayscale opacity-50">
+<img alt="PCI DSS Logo" class="h-6" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBOIUNl78HRp2dgFIBOF9X-Xz6FzLJ_74ckS0cLTK1yCCagtQ6DvjASTMdsvqGskznffLLXqVcJMa3RfDz9OielUaYgKj120GlOcIOwm-tEreHgeDIbS1ytWQHq3GgSECHX1x1Utnhuln6ROjH2Ga1qUBLfD-U8DCbo7PZVY5pm3f3qwD6ZXD35uYU4MAKI6rjTmCFf2v5ksJEK6YaVm7a9gYyhCOvxs_AIIFLLOYWnfdSJmf-3aqd9b-GKPi_vaoO_nXO47lga5zc"/>
+<span class="text-tabular-label font-bold">PCI-DSS COMPLIANT</span>
+</div>
+<div class="flex items-center gap-2 text-primary font-bold">
+<span class="material-symbols-outlined">group</span>
+<span class="text-tabular-label">12.4K+ RESELLERS ACTIVE</span>
+</div>
+</div>
+</footer>
+</div>
+</main>
+<!-- Contextual FAB (Only for Global Pricing Action) -->
+<button class="fixed bottom-8 right-8 w-16 h-16 bg-primary text-white rounded-full flex items-center justify-center shadow-2xl hover:scale-105 active:scale-95 transition-transform z-50 glow-primary">
+<span class="material-symbols-outlined text-[32px]">add</span>
+</button>
+<script>
+        // Simple Interaction: Mock selection change
+        document.querySelector('select').addEventListener('change', function(e) {
+            const table = document.querySelector('table');
+            table.classList.add('opacity-50');
+            setTimeout(() => {
+                table.classList.remove('opacity-50');
+            }, 300);
+        });
+    </script>
+</body></html>

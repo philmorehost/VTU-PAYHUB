@@ -1,0 +1,397 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>API Documentation | PayHub Developer Portal</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&amp;family=JetBrains+Mono:wght@400;500;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "on-primary-fixed-variant": "#5300cd",
+                    "surface-container": "#f0edec",
+                    "error": "#ba1a1a",
+                    "surface-tint": "#6d23f9",
+                    "on-secondary": "#ffffff",
+                    "on-primary-fixed": "#22005d",
+                    "secondary-container": "#e2165f",
+                    "primary": "#4800b2",
+                    "surface-container-highest": "#e5e2e1",
+                    "on-secondary-fixed": "#400014",
+                    "on-secondary-fixed-variant": "#900038",
+                    "on-surface": "#1c1b1b",
+                    "surface-container-lowest": "#ffffff",
+                    "on-tertiary": "#ffffff",
+                    "on-surface-variant": "#494456",
+                    "tertiary-fixed": "#ffdbcf",
+                    "inverse-surface": "#313030",
+                    "on-tertiary-container": "#ffb79d",
+                    "outline": "#7a7488",
+                    "primary-fixed": "#e8ddff",
+                    "primary-container": "#6200ee",
+                    "on-primary-container": "#d0beff",
+                    "tertiary-fixed-dim": "#ffb59a",
+                    "on-tertiary-fixed": "#380d00",
+                    "secondary-fixed-dim": "#ffb2be",
+                    "on-primary": "#ffffff",
+                    "surface-dim": "#dcd9d9",
+                    "inverse-on-surface": "#f3f0ef",
+                    "error-container": "#ffdad6",
+                    "on-error-container": "#93000a",
+                    "tertiary": "#6f2300",
+                    "primary-fixed-dim": "#cfbdff",
+                    "on-error": "#ffffff",
+                    "on-secondary-container": "#fffbff",
+                    "inverse-primary": "#cfbdff",
+                    "surface-container-low": "#f6f3f2",
+                    "surface-variant": "#e5e2e1",
+                    "tertiary-container": "#963200",
+                    "secondary": "#b80049",
+                    "on-tertiary-fixed-variant": "#802a00",
+                    "surface": "#fcf9f8",
+                    "surface-container-high": "#ebe7e7",
+                    "surface-bright": "#fcf9f8",
+                    "outline-variant": "#cbc3d9",
+                    "on-background": "#1c1b1b",
+                    "background": "#fcf9f8",
+                    "secondary-fixed": "#ffd9de"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "gutter": "16px",
+                    "container-padding": "24px",
+                    "card-gap": "20px",
+                    "base": "8px"
+            },
+            "fontFamily": {
+                    "tabular-label": ["JetBrains Mono"],
+                    "headline-md": ["Inter"],
+                    "headline-lg": ["Inter"],
+                    "body-lg": ["Inter"],
+                    "display-currency": ["JetBrains Mono"],
+                    "headline-lg-mobile": ["Inter"],
+                    "body-sm": ["Inter"]
+            },
+            "fontSize": {
+                    "tabular-label": ["12px", {"lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "500"}],
+                    "headline-md": ["20px", {"lineHeight": "28px", "fontWeight": "600"}],
+                    "headline-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "700"}],
+                    "body-lg": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                    "display-currency": ["40px", {"lineHeight": "48px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                    "headline-lg-mobile": ["24px", {"lineHeight": "32px", "fontWeight": "700"}],
+                    "body-sm": ["14px", {"lineHeight": "20px", "fontWeight": "400"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .code-block {
+            background-color: #1e1e1e;
+            color: #d4d4d4;
+            border-radius: 0.75rem;
+            font-family: 'JetBrains Mono', monospace;
+        }
+        ::-webkit-scrollbar { width: 6px; }
+        ::-webkit-scrollbar-track { background: transparent; }
+        ::-webkit-scrollbar-thumb { background: #cbc3d9; border-radius: 10px; }
+        .glass-panel {
+            backdrop-filter: blur(12px);
+            background: rgba(252, 249, 248, 0.8);
+        }
+    </style>
+</head>
+<body class="bg-background text-on-surface font-body-lg overflow-x-hidden">
+<!-- TopAppBar -->
+<header class="fixed top-0 w-full z-50 bg-surface/80 dark:bg-surface-dim/80 backdrop-blur-xl border-b border-outline-variant/30 shadow-sm flex justify-between items-center px-container-padding h-16 w-full">
+<div class="flex items-center gap-4">
+<span class="text-headline-md font-headline-md font-bold text-primary">PayHub</span>
+<div class="hidden md:flex items-center gap-6 ml-8">
+<a class="text-primary font-bold transition-all duration-200" href="#">API Reference</a>
+<a class="text-on-surface-variant hover:bg-surface-container-high transition-colors px-3 py-1 rounded-lg" href="#">Changelog</a>
+<a class="text-on-surface-variant hover:bg-surface-container-high transition-colors px-3 py-1 rounded-lg" href="#">Support</a>
+</div>
+</div>
+<div class="flex items-center gap-4">
+<div class="hidden sm:flex bg-primary-container/10 px-4 py-1.5 rounded-full items-center gap-2">
+<span class="font-tabular-label text-tabular-label text-primary">Balance:</span>
+<span class="font-headline-md text-headline-md font-tabular-label text-primary">₦24,500.00</span>
+</div>
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-on-surface-variant cursor-pointer p-2 hover:bg-surface-container-high rounded-full">notifications</span>
+<span class="material-symbols-outlined text-on-surface-variant cursor-pointer p-2 hover:bg-surface-container-high rounded-full">account_circle</span>
+</div>
+</div>
+</header>
+<!-- SideNavBar (Fixed for Desktop) -->
+<aside class="fixed left-0 top-0 h-full w-[280px] hidden lg:flex flex-col bg-surface-container-low border-r border-outline-variant py-8 space-y-2 mt-16 overflow-y-auto">
+<div class="px-6 mb-6">
+<div class="flex items-center gap-3 p-3 bg-surface rounded-xl border border-outline-variant/30">
+<div class="w-10 h-10 rounded-full bg-primary-container flex items-center justify-center text-on-primary-container font-bold">AJ</div>
+<div>
+<p class="font-headline-md text-body-sm font-semibold">Alex Johnson</p>
+<p class="text-[10px] text-on-surface-variant uppercase tracking-wider">Verified Account</p>
+</div>
+</div>
+<button class="w-full mt-4 bg-primary text-on-primary py-3 rounded-xl font-semibold shadow-md active:scale-95 transition-transform">Fund Wallet</button>
+</div>
+<nav class="flex-1">
+<p class="px-8 text-[11px] font-bold text-outline uppercase tracking-widest mb-2">Getting Started</p>
+<div class="bg-primary-container text-on-primary-container font-semibold rounded-xl mx-4 my-1 flex items-center px-4 py-3 cursor-pointer">
+<span class="material-symbols-outlined mr-3">dashboard</span>
+<span>Dashboard</span>
+</div>
+<div class="text-on-surface-variant hover:bg-surface-container-high rounded-xl mx-4 my-1 flex items-center px-4 py-3 cursor-pointer transition-all">
+<span class="material-symbols-outlined mr-3">key</span>
+<span>Authentication</span>
+</div>
+<p class="px-8 text-[11px] font-bold text-outline uppercase tracking-widest mt-6 mb-2">APIs</p>
+<div class="text-on-surface-variant hover:bg-surface-container-high rounded-xl mx-4 my-1 flex items-center px-4 py-3 cursor-pointer transition-all">
+<span class="material-symbols-outlined mr-3">smartphone</span>
+<span>Airtime</span>
+</div>
+<div class="text-on-surface-variant hover:bg-surface-container-high rounded-xl mx-4 my-1 flex items-center px-4 py-3 cursor-pointer transition-all">
+<span class="material-symbols-outlined mr-3">signal_cellular_alt</span>
+<span>Data</span>
+</div>
+<div class="text-on-surface-variant hover:bg-surface-container-high rounded-xl mx-4 my-1 flex items-center px-4 py-3 cursor-pointer transition-all">
+<span class="material-symbols-outlined mr-3">electric_bolt</span>
+<span>Electricity</span>
+</div>
+<div class="text-on-surface-variant hover:bg-surface-container-high rounded-xl mx-4 my-1 flex items-center px-4 py-3 cursor-pointer transition-all">
+<span class="material-symbols-outlined mr-3">tv</span>
+<span>Cable TV</span>
+</div>
+<p class="px-8 text-[11px] font-bold text-outline uppercase tracking-widest mt-6 mb-2">System</p>
+<div class="text-on-surface-variant hover:bg-surface-container-high rounded-xl mx-4 my-1 flex items-center px-4 py-3 cursor-pointer transition-all">
+<span class="material-symbols-outlined mr-3">settings</span>
+<span>Settings</span>
+</div>
+</nav>
+<div class="px-4 mt-auto">
+<div class="text-on-surface-variant hover:bg-surface-container-high rounded-xl flex items-center px-4 py-3 cursor-pointer transition-all">
+<span class="material-symbols-outlined mr-3">logout</span>
+<span>Logout</span>
+</div>
+</div>
+</aside>
+<!-- Main Content Canvas -->
+<main class="lg:ml-[280px] pt-24 pb-12 px-container-padding max-w-5xl mx-auto">
+<div class="space-y-16">
+<!-- Hero Section -->
+<section class="space-y-6" id="introduction">
+<div class="space-y-2">
+<span class="text-primary font-bold uppercase tracking-widest text-xs">Developer Portal</span>
+<h1 class="font-headline-lg text-headline-lg lg:text-[48px] lg:leading-[56px] text-on-surface">PayHub API v2.0</h1>
+<p class="text-on-surface-variant text-body-lg max-w-2xl">
+                        Integrate PayHub's robust financial engine into your application. Our APIs provide instantaneous VTU services, utility bill payments, and secure wallet management for resellers across the globe.
+                    </p>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-card-gap mt-8">
+<div class="bg-surface-container-low border border-outline-variant/30 p-6 rounded-2xl shadow-sm hover:shadow-md transition-shadow">
+<span class="material-symbols-outlined text-primary mb-4 block text-3xl">bolt</span>
+<h3 class="font-headline-md mb-2">Real-time Processing</h3>
+<p class="text-body-sm text-on-surface-variant leading-relaxed">Transactions are settled within seconds using our proprietary distributed ledger system.</p>
+</div>
+<div class="bg-surface-container-low border border-outline-variant/30 p-6 rounded-2xl shadow-sm hover:shadow-md transition-shadow">
+<span class="material-symbols-outlined text-secondary mb-4 block text-3xl">shield_locked</span>
+<h3 class="font-headline-md mb-2">Enterprise Security</h3>
+<p class="text-body-sm text-on-surface-variant leading-relaxed">Bank-grade encryption and mandatory multi-factor authentication for all API operations.</p>
+</div>
+</div>
+</section>
+<!-- Domain Whitelisting Section (CRITICAL) -->
+<section class="bg-primary-container text-on-primary-container p-8 rounded-3xl overflow-hidden relative shadow-xl" id="whitelisting">
+<div class="relative z-10 max-w-2xl">
+<h2 class="font-headline-lg text-headline-md-mobile lg:text-headline-lg mb-4">Mandatory Domain Whitelisting</h2>
+<p class="text-body-lg opacity-90 mb-6">
+                        For institutional resellers, PayHub enforces a strict **Domain Whitelisting** policy. All API requests must originate from registered and verified server IP addresses or top-level domains.
+                    </p>
+<ul class="space-y-4 mb-8">
+<li class="flex items-start gap-3">
+<span class="material-symbols-outlined bg-on-primary-container/20 p-1 rounded-full text-sm">check</span>
+<span>Prevent unauthorized wallet drainage from leaked API keys.</span>
+</li>
+<li class="flex items-start gap-3">
+<span class="material-symbols-outlined bg-on-primary-container/20 p-1 rounded-full text-sm">check</span>
+<span>Enable granular access control for multi-environment deployments (Staging vs. Production).</span>
+</li>
+</ul>
+<div class="flex flex-wrap gap-4">
+<button class="bg-white text-primary px-6 py-3 rounded-full font-bold hover:bg-opacity-90 transition-all">Register IP Range</button>
+<button class="border border-white/30 text-white px-6 py-3 rounded-full font-bold hover:bg-white/10 transition-all">Compliance Guide</button>
+</div>
+</div>
+<!-- Abstract visual element -->
+<div class="absolute -right-20 -bottom-20 w-80 h-80 bg-on-primary-fixed-variant/20 rounded-full blur-[80px]"></div>
+</section>
+<!-- Authentication Documentation -->
+<section class="space-y-8" id="auth">
+<div class="border-l-4 border-primary pl-6">
+<h2 class="font-headline-lg text-headline-md">Authentication</h2>
+<p class="text-on-surface-variant mt-2">All API requests require a Bearer Token passed in the header. Tokens can be generated from your developer dashboard.</p>
+</div>
+<div class="space-y-4">
+<p class="font-bold text-on-surface-variant flex items-center gap-2">
+<span class="px-2 py-0.5 bg-surface-container-highest text-xs rounded">POST</span>
+<span class="font-tabular-label">https://api.payhub.com/v2/auth/login</span>
+</p>
+<div class="code-block p-6 text-sm overflow-x-auto shadow-2xl border border-white/5">
+<pre><code><span class="text-secondary">curl</span> --location --request POST <span class="text-on-primary-container">'https://api.payhub.com/v2/auth/login'</span> \
+--header <span class="text-on-primary-container">'Content-Type: application/json'</span> \
+--data-raw <span class="text-on-primary-container">'{
+    "public_key": "pk_live_xxxxxxxxxxxxxxxx",
+    "secret_key": "sk_live_xxxxxxxxxxxxxxxx"
+}'</span></code></pre>
+</div>
+</div>
+<div class="bg-surface-container border border-outline-variant/30 p-6 rounded-2xl">
+<h4 class="font-bold mb-4 flex items-center gap-2">
+<span class="material-symbols-outlined text-primary">info</span>
+                        Token Lifespan
+                    </h4>
+<p class="text-body-sm text-on-surface-variant">Bearer tokens expire every 12 hours. We recommend implementing a refresh logic to avoid transaction failures during long-running sessions.</p>
+</div>
+</section>
+<!-- Airtime API Section -->
+<section class="space-y-8" id="airtime">
+<div class="border-l-4 border-secondary pl-6">
+<h2 class="font-headline-lg text-headline-md">Airtime Purchase</h2>
+<p class="text-on-surface-variant mt-2">Purchase airtime for any network globally. Response is immediate.</p>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-card-gap">
+<div class="md:col-span-1 space-y-4">
+<h3 class="font-bold text-on-surface">Request Parameters</h3>
+<div class="space-y-4">
+<div class="border-b border-outline-variant/30 pb-2">
+<p class="font-tabular-label text-xs font-bold text-primary">network_id</p>
+<p class="text-xs text-on-surface-variant">Unique ID for the telco provider.</p>
+</div>
+<div class="border-b border-outline-variant/30 pb-2">
+<p class="font-tabular-label text-xs font-bold text-primary">amount</p>
+<p class="text-xs text-on-surface-variant">Value in local currency (NGN).</p>
+</div>
+<div class="border-b border-outline-variant/30 pb-2">
+<p class="font-tabular-label text-xs font-bold text-primary">phone_number</p>
+<p class="text-xs text-on-surface-variant">MSISDN in international format.</p>
+</div>
+</div>
+</div>
+<div class="md:col-span-2">
+<div class="code-block p-6 text-sm overflow-x-auto shadow-lg border border-white/5">
+<div class="flex justify-between items-center mb-4 text-xs opacity-60">
+<span>RESPONSE (200 OK)</span>
+<span>JSON</span>
+</div>
+<pre><code>{
+    <span class="text-primary-fixed-dim">"status"</span>: <span class="text-on-primary-container">"success"</span>,
+    <span class="text-primary-fixed-dim">"message"</span>: <span class="text-on-primary-container">"Airtime purchase successful"</span>,
+    <span class="text-primary-fixed-dim">"data"</span>: {
+        <span class="text-primary-fixed-dim">"reference"</span>: <span class="text-on-primary-container">"PH_ART_2938475"</span>,
+        <span class="text-primary-fixed-dim">"amount"</span>: <span class="text-on-primary-container">5000.00</span>,
+        <span class="text-primary-fixed-dim">"network"</span>: <span class="text-on-primary-container">"MTN"</span>,
+        <span class="text-primary-fixed-dim">"timestamp"</span>: <span class="text-on-primary-container">"2024-10-24T14:20:00Z"</span>
+    }
+}</code></pre>
+</div>
+</div>
+</div>
+</section>
+<!-- Visual Break / Image Section -->
+<section class="py-12">
+<div class="relative rounded-[2rem] overflow-hidden h-[400px] shadow-2xl">
+<img alt="Coding Interface" class="w-full h-full object-cover" data-alt="A clean and modern high-angle shot of a developer's workspace at night. The focus is a sleek mechanical keyboard and a high-resolution monitor displaying complex code in a dark-themed editor. Subtle ambient lighting in primary purple and magenta tones casts a sophisticated glow across the desk. The atmosphere is professional, tech-focused, and serene, using a color palette of deep grays, vibrant purples, and crisp white accents." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAZgMDDZhMMrzZp4iSA7EF2Geftc_m4nvMZDKNSFVW_np2RLKD9LJTxhdRTqNNcHUepSTaclX7FvoPBSFgKhpDCR2KFzvBR2aGUGmlA-RkZsVkrKhWV5C5GfK36jCxvvo0gyzYBmQ6hqK86xDP1lE5-v17gPxHiI7yh8apvpwthmhQsRu9TyQ7aJ5oQY4TffCQnN64ZE_ypB_XpEsOR7_vJOrvxrHlQwVYyOh4KbZ935iu2bjnKlqJSH2VaVU7RavykrO5wVzBoUko"/>
+<div class="absolute inset-0 bg-gradient-to-t from-primary/80 via-transparent to-transparent flex items-end p-12">
+<div class="max-w-xl text-white">
+<h2 class="font-headline-lg mb-4">Built for Scale</h2>
+<p class="text-lg opacity-90">Our infrastructure handles over 500,000 transactions daily with 99.9% uptime, ensuring your users never experience a service outage.</p>
+</div>
+</div>
+</div>
+</section>
+<!-- Error Handling Section -->
+<section class="space-y-8" id="errors">
+<div class="border-l-4 border-error pl-6">
+<h2 class="font-headline-lg text-headline-md">Error Codes</h2>
+<p class="text-on-surface-variant mt-2">PayHub uses standard HTTP response codes to indicate the success or failure of an API request.</p>
+</div>
+<div class="overflow-hidden rounded-2xl border border-outline-variant/30">
+<table class="w-full text-left border-collapse">
+<thead class="bg-surface-container-high">
+<tr>
+<th class="p-4 font-bold text-sm">CODE</th>
+<th class="p-4 font-bold text-sm">DESCRIPTION</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-outline-variant/20">
+<tr>
+<td class="p-4 font-tabular-label text-sm text-primary">401 Unauthorized</td>
+<td class="p-4 text-sm text-on-surface-variant">Invalid or expired API key.</td>
+</tr>
+<tr>
+<td class="p-4 font-tabular-label text-sm text-primary">403 Forbidden</td>
+<td class="p-4 text-sm text-on-surface-variant">Request originated from a non-whitelisted domain/IP.</td>
+</tr>
+<tr>
+<td class="p-4 font-tabular-label text-sm text-primary">422 Unprocessable</td>
+<td class="p-4 text-sm text-on-surface-variant">Insufficient wallet balance to complete transaction.</td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+</div>
+</main>
+<!-- Footer -->
+<footer class="bg-surface-container-highest dark:bg-inverse-surface w-full py-12 border-t border-outline-variant mt-24">
+<div class="flex flex-col md:flex-row justify-between items-center px-container-padding max-w-7xl mx-auto gap-gutter">
+<div class="flex flex-col items-center md:items-start gap-4">
+<span class="font-headline-md text-headline-md font-bold text-primary">PayHub</span>
+<p class="font-body-sm text-on-surface-variant text-center md:text-left max-w-xs">© 2024 PayHub Technologies. Licensed by the Central Bank of Nigeria.</p>
+</div>
+<div class="flex flex-wrap justify-center gap-8">
+<a class="text-on-surface-variant font-body-sm hover:text-primary transition-colors" href="#">Terms of Service</a>
+<a class="text-on-surface-variant font-body-sm hover:text-primary transition-colors" href="#">Privacy Policy</a>
+<a class="text-on-surface-variant font-body-sm hover:text-primary transition-colors" href="#">Compliance</a>
+<a class="text-on-surface-variant font-body-sm hover:text-primary transition-colors" href="#">Help Center</a>
+</div>
+<div class="flex gap-4">
+<span class="material-symbols-outlined text-on-surface-variant cursor-pointer hover:text-primary">language</span>
+<span class="material-symbols-outlined text-on-surface-variant cursor-pointer hover:text-primary">shield</span>
+<span class="material-symbols-outlined text-on-surface-variant cursor-pointer hover:text-primary">verified_user</span>
+</div>
+</div>
+</footer>
+<!-- Interactive Layer: Smooth Scroll Script -->
+<script>
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    window.scrollTo({
+                        top: target.offsetTop - 100,
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+
+        // Floating Action Button (Suppressed on details pages as per rules, but showing on home-like docs)
+        // No FAB requested for this specific task.
+    </script>
+</body></html>

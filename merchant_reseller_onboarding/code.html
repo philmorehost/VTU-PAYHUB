@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Merchant Onboarding | PayHub Enterprise</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&amp;family=JetBrains+Mono:wght@500;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<style>
+        body { font-family: 'Inter', sans-serif; }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .glass-effect {
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+        }
+        .step-transition {
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+    </style>
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                      "inverse-on-surface": "#f3f0ef",
+                      "error": "#ba1a1a",
+                      "surface-tint": "#6d23f9",
+                      "on-tertiary": "#ffffff",
+                      "on-secondary-container": "#fffbff",
+                      "inverse-primary": "#cfbdff",
+                      "on-tertiary-fixed-variant": "#802a00",
+                      "on-tertiary-fixed": "#380d00",
+                      "on-primary": "#ffffff",
+                      "on-background": "#1c1b1b",
+                      "surface-container-highest": "#e5e2e1",
+                      "background": "#fcf9f8",
+                      "primary-fixed-dim": "#cfbdff",
+                      "surface-container-high": "#ebe7e7",
+                      "secondary": "#b80049",
+                      "error-container": "#ffdad6",
+                      "on-surface-variant": "#494456",
+                      "on-primary-fixed-variant": "#5300cd",
+                      "on-secondary-fixed-variant": "#900038",
+                      "on-secondary": "#ffffff",
+                      "tertiary-fixed": "#ffdbcf",
+                      "secondary-fixed": "#ffd9de",
+                      "inverse-surface": "#313030",
+                      "tertiary-container": "#963200",
+                      "on-surface": "#1c1b1b",
+                      "secondary-container": "#e2165f",
+                      "tertiary-fixed-dim": "#ffb59a",
+                      "surface": "#fcf9f8",
+                      "surface-container-low": "#f6f3f2",
+                      "on-secondary-fixed": "#400014",
+                      "primary-container": "#6200ee",
+                      "primary-fixed": "#e8ddff",
+                      "outline-variant": "#cbc3d9",
+                      "tertiary": "#6f2300",
+                      "on-primary-container": "#d0beff",
+                      "secondary-fixed-dim": "#ffb2be",
+                      "surface-container-lowest": "#ffffff",
+                      "surface-bright": "#fcf9f8",
+                      "primary": "#4800b2",
+                      "surface-variant": "#e5e2e1",
+                      "on-error-container": "#93000a",
+                      "surface-dim": "#dcd9d9",
+                      "outline": "#7a7488",
+                      "on-tertiary-container": "#ffb79d",
+                      "surface-container": "#f0edec",
+                      "on-error": "#ffffff",
+                      "on-primary-fixed": "#22005d"
+              },
+              "borderRadius": {
+                      "DEFAULT": "0.25rem",
+                      "lg": "0.5rem",
+                      "xl": "0.75rem",
+                      "full": "9999px"
+              },
+              "spacing": {
+                      "container-padding": "24px",
+                      "base": "8px",
+                      "card-gap": "20px",
+                      "gutter": "16px"
+              },
+              "fontFamily": {
+                      "display-currency": ["JetBrains Mono"],
+                      "body-sm": ["Inter"],
+                      "headline-lg-mobile": ["Inter"],
+                      "body-lg": ["Inter"],
+                      "tabular-label": ["JetBrains Mono"],
+                      "headline-lg": ["Inter"],
+                      "headline-md": ["Inter"]
+              },
+              "fontSize": {
+                      "display-currency": ["40px", {"lineHeight": "48px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                      "body-sm": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                      "headline-lg-mobile": ["24px", {"lineHeight": "32px", "fontWeight": "700"}],
+                      "body-lg": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                      "tabular-label": ["12px", {"lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "500"}],
+                      "headline-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "700"}],
+                      "headline-md": ["20px", {"lineHeight": "28px", "fontWeight": "600"}]
+              }
+            },
+          },
+        }
+      </script>
+</head>
+<body class="bg-background text-on-surface min-h-screen flex flex-col">
+<main class="flex-grow flex flex-col md:flex-row overflow-hidden">
+<!-- Hero Section (Left) -->
+<section class="hidden md:flex md:w-5/12 lg:w-4/12 bg-primary-container p-12 flex-col justify-between relative overflow-hidden">
+<!-- Background Decorative Element -->
+<div class="absolute top-0 right-0 -mr-20 -mt-20 w-80 h-80 bg-primary opacity-20 rounded-full blur-3xl"></div>
+<div class="absolute bottom-0 left-0 -ml-20 -mb-20 w-80 h-80 bg-secondary opacity-20 rounded-full blur-3xl"></div>
+<div class="relative z-10">
+<div class="mb-12">
+<h1 class="font-headline-lg text-headline-lg text-on-primary-container font-black tracking-tight">PayHub</h1>
+<p class="font-body-sm text-body-sm text-on-primary-container/80 mt-2 uppercase tracking-widest font-bold">Enterprise Solutions</p>
+</div>
+<div class="space-y-10">
+<h2 class="font-headline-lg text-headline-lg text-on-primary-container leading-tight">Scale your business with institutional grade tech.</h2>
+<ul class="space-y-6">
+<li class="flex items-start gap-4">
+<div class="bg-white/10 p-2 rounded-lg backdrop-blur-md">
+<span class="material-symbols-outlined text-on-primary-container">api</span>
+</div>
+<div>
+<h3 class="font-headline-md text-headline-md text-on-primary-container">Lowest API Rates</h3>
+<p class="font-body-sm text-body-sm text-on-primary-container/70">Competitive volume-based pricing for enterprises.</p>
+</div>
+</li>
+<li class="flex items-start gap-4">
+<div class="bg-white/10 p-2 rounded-lg backdrop-blur-md">
+<span class="material-symbols-outlined text-on-primary-container" style="font-variation-settings: 'FILL' 1;">payments</span>
+</div>
+<div>
+<h3 class="font-headline-md text-headline-md text-on-primary-container">Instant 2% Cashback</h3>
+<p class="font-body-sm text-body-sm text-on-primary-container/70">Earn on every single transaction processed via VTU.</p>
+</div>
+</li>
+<li class="flex items-start gap-4">
+<div class="bg-white/10 p-2 rounded-lg backdrop-blur-md">
+<span class="material-symbols-outlined text-on-primary-container">support_agent</span>
+</div>
+<div>
+<h3 class="font-headline-md text-headline-md text-on-primary-container">24/7 AI Support</h3>
+<p class="font-body-sm text-body-sm text-on-primary-container/70">Real-time issue resolution with smart automation.</p>
+</div>
+</li>
+</ul>
+</div>
+</div>
+<div class="relative z-10 bg-white/5 border border-white/10 rounded-2xl p-6 backdrop-blur-sm">
+<p class="font-body-sm text-body-sm text-on-primary-container italic">"PayHub transformed our reseller model overnight. The API reliability is unmatched in the West African market."</p>
+<div class="mt-4 flex items-center gap-3">
+<div class="w-10 h-10 rounded-full overflow-hidden bg-surface-variant">
+<img alt="Merchant Testimonial" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDpkDr-MQSum-3vvyosYlmF67PWehYGTLivuv-jo3Jg6WlR2_JdYMUbW1MAMCORM4ts6MPM1gMlw4OmIc_yWaG1_L2ihk6qtioQY487Hp2cNsauyknpbPuiNq7ql32a-dumNfrH1SdKI8jMFVwW3C899ryNTnDFBzuCE7aG-1efSx-Tg0YZcuWfB37tGm4PC_nASJ5E3AZd5WahGeflPOr--PjlTWyWavMIp2ElpoVMTfm2rm3garJ8jeT9PHuEgZzfoTmDacVz2Aw"/>
+</div>
+<div>
+<p class="font-body-sm text-body-sm font-bold text-on-primary-container">Adewale K.</p>
+<p class="text-[10px] uppercase tracking-tighter text-on-primary-container/60 font-bold">CEO, FastLoad VTU</p>
+</div>
+</div>
+</div>
+</section>
+<!-- Onboarding Form Section (Right) -->
+<section class="flex-grow flex flex-col items-center justify-center p-6 md:p-container-padding bg-surface">
+<div class="w-full max-w-2xl">
+<!-- Progress Tracker -->
+<div class="mb-12">
+<div class="flex justify-between items-center mb-4 px-2">
+<div class="flex flex-col items-center gap-2 group">
+<div class="w-10 h-10 rounded-full flex items-center justify-center bg-primary text-white font-bold ring-4 ring-primary/10 transition-all duration-300" id="step-1-indicator">1</div>
+<span class="font-tabular-label text-tabular-label text-primary font-bold">Profile</span>
+</div>
+<div class="flex-grow h-[2px] mx-4 bg-primary-fixed-dim relative">
+<div class="absolute top-0 left-0 h-full bg-primary w-0 transition-all duration-500" id="progress-line-1"></div>
+</div>
+<div class="flex flex-col items-center gap-2">
+<div class="w-10 h-10 rounded-full flex items-center justify-center bg-surface-container-high text-outline font-bold transition-all duration-300" id="step-2-indicator">2</div>
+<span class="font-tabular-label text-tabular-label text-outline font-bold">Identity</span>
+</div>
+<div class="flex-grow h-[2px] mx-4 bg-primary-fixed-dim"></div>
+<div class="flex flex-col items-center gap-2">
+<div class="w-10 h-10 rounded-full flex items-center justify-center bg-surface-container-high text-outline font-bold transition-all duration-300" id="step-3-indicator">3</div>
+<span class="font-tabular-label text-tabular-label text-outline font-bold">Wallet</span>
+</div>
+</div>
+</div>
+<!-- Form Card -->
+<div class="bg-surface-container-lowest border border-outline-variant/30 shadow-lg rounded-2xl p-8 md:p-10 step-transition">
+<header class="mb-8">
+<h2 class="font-headline-lg text-headline-lg text-on-surface mb-2" id="step-title">Create Business Profile</h2>
+<p class="font-body-lg text-body-lg text-on-surface-variant" id="step-description">Tell us a bit about your enterprise to customize your dashboard.</p>
+</header>
+<form class="space-y-6" id="onboarding-form">
+<!-- Step 1 Content -->
+<div class="space-y-6" id="step-1-content">
+<div class="space-y-2">
+<label class="font-body-sm text-body-sm font-bold text-on-surface-variant block" for="business_name">Registered Business Name</label>
+<div class="relative group">
+<span class="material-symbols-outlined absolute left-4 top-1/2 -translate-y-1/2 text-outline group-focus-within:text-primary transition-colors">business</span>
+<input class="w-full h-14 pl-12 pr-4 bg-surface rounded-xl border border-outline-variant focus:border-primary focus:ring-1 focus:ring-primary font-body-lg text-body-lg transition-all outline-none" id="business_name" placeholder="e.g. Globex Solutions Ltd" type="text"/>
+</div>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+<div class="space-y-2">
+<label class="font-body-sm text-body-sm font-bold text-on-surface-variant block" for="industry">Industry</label>
+<select class="w-full h-14 px-4 bg-surface rounded-xl border border-outline-variant focus:border-primary focus:ring-1 focus:ring-primary font-body-lg text-body-lg transition-all outline-none appearance-none" id="industry">
+<option value="">Select Industry</option>
+<option value="fintech">Fintech / VTU</option>
+<option value="retail">Retail / E-commerce</option>
+<option value="logistics">Logistics</option>
+<option value="other">Other</option>
+</select>
+</div>
+<div class="space-y-2">
+<label class="font-body-sm text-body-sm font-bold text-on-surface-variant block" for="volume">Expected Monthly Volume</label>
+<select class="w-full h-14 px-4 bg-surface rounded-xl border border-outline-variant focus:border-primary focus:ring-1 focus:ring-primary font-body-lg text-body-lg transition-all outline-none appearance-none" id="volume">
+<option value="">Select Volume</option>
+<option value="tier1">₦0 - ₦5M</option>
+<option value="tier2">₦5M - ₦20M</option>
+<option value="tier3">₦20M - ₦100M</option>
+<option value="tier4">₦100M+</option>
+</select>
+</div>
+</div>
+<div class="p-4 bg-primary-fixed border border-primary-fixed-dim/50 rounded-xl flex items-start gap-4">
+<span class="material-symbols-outlined text-primary" style="font-variation-settings: 'FILL' 1;">info</span>
+<p class="font-body-sm text-body-sm text-on-primary-fixed-variant">Resellers with volumes above ₦20M are eligible for a dedicated account manager and specialized API endpoints.</p>
+</div>
+</div>
+<!-- Step 2 & 3 are hidden initially (Placeholder for progressive disclosure logic) -->
+<div class="hidden space-y-6" id="step-2-content">
+<div class="space-y-2">
+<label class="font-body-sm text-body-sm font-bold text-on-surface-variant block">ID Verification (NIN / BVN)</label>
+<input class="w-full h-14 px-4 bg-surface rounded-xl border border-outline-variant focus:border-primary focus:ring-1 focus:ring-primary font-body-lg text-body-lg transition-all outline-none" placeholder="Enter identification number" type="text"/>
+</div>
+<div class="p-8 border-2 border-dashed border-outline-variant rounded-2xl flex flex-col items-center justify-center text-center cursor-pointer hover:bg-surface-container transition-colors">
+<span class="material-symbols-outlined text-4xl text-outline mb-2">upload_file</span>
+<p class="font-body-lg text-body-lg text-on-surface">Upload Business Registration Certificate</p>
+<p class="font-body-sm text-body-sm text-outline">PDF or PNG up to 10MB</p>
+</div>
+</div>
+<!-- Navigation Buttons -->
+<div class="pt-6 flex flex-col md:flex-row gap-4">
+<button class="hidden order-2 md:order-1 flex-1 h-14 rounded-xl border-2 border-primary text-primary font-bold hover:bg-primary-fixed transition-all active:scale-95" id="prev-btn" type="button">
+                                Back
+                            </button>
+<button class="order-1 md:order-2 flex-[2] h-14 rounded-xl bg-primary text-white font-bold shadow-lg shadow-primary/20 hover:bg-primary-container hover:shadow-xl transition-all active:scale-95 flex items-center justify-center gap-2" id="next-btn" type="button">
+<span id="next-text">Continue to Identity</span>
+<span class="material-symbols-outlined">arrow_forward</span>
+</button>
+</div>
+</form>
+</div>
+<footer class="mt-8 text-center space-y-4">
+<div class="flex items-center justify-center gap-4 text-outline font-tabular-label">
+<span class="flex items-center gap-1"><span class="material-symbols-outlined text-sm">verified_user</span> NDIC Insured</span>
+<span class="w-1 h-1 rounded-full bg-outline-variant"></span>
+<span class="flex items-center gap-1"><span class="material-symbols-outlined text-sm">lock</span> 256-bit Encryption</span>
+</div>
+<p class="font-body-sm text-body-sm text-outline">Need help? <a class="text-primary font-bold hover:underline" href="#">Contact Support</a></p>
+</footer>
+</div>
+</section>
+</main>
+<script>
+        const nextBtn = document.getElementById('next-btn');
+        const prevBtn = document.getElementById('prev-btn');
+        const nextText = document.getElementById('next-text');
+        const stepTitle = document.getElementById('step-title');
+        const stepDescription = document.getElementById('step-description');
+        const step1Content = document.getElementById('step-1-content');
+        const step2Content = document.getElementById('step-2-content');
+        const step1Indicator = document.getElementById('step-1-indicator');
+        const step2Indicator = document.getElementById('step-2-indicator');
+        const progressLine1 = document.getElementById('progress-line-1');
+
+        let currentStep = 1;
+
+        nextBtn.addEventListener('click', () => {
+            if (currentStep === 1) {
+                // To Step 2
+                currentStep = 2;
+                step1Content.classList.add('hidden');
+                step2Content.classList.remove('hidden');
+                prevBtn.classList.remove('hidden');
+                
+                stepTitle.textContent = "Identity Verification";
+                stepDescription.textContent = "Confirm your business identity to unlock higher transaction limits.";
+                nextText.textContent = "Continue to Wallet Setup";
+
+                // Indicators
+                step1Indicator.innerHTML = '<span class="material-symbols-outlined text-white">check</span>';
+                step2Indicator.classList.remove('bg-surface-container-high', 'text-outline');
+                step2Indicator.classList.add('bg-primary', 'text-white', 'ring-4', 'ring-primary/10');
+                progressLine1.classList.remove('w-0');
+                progressLine1.classList.add('w-full');
+            } else if (currentStep === 2) {
+                // Simulate completion
+                nextBtn.innerHTML = '<span class="material-symbols-outlined animate-spin">sync</span> Validating...';
+                setTimeout(() => {
+                    alert('Profile submitted for review!');
+                }, 1500);
+            }
+        });
+
+        prevBtn.addEventListener('click', () => {
+            if (currentStep === 2) {
+                currentStep = 1;
+                step1Content.classList.remove('hidden');
+                step2Content.classList.add('hidden');
+                prevBtn.classList.add('hidden');
+
+                stepTitle.textContent = "Create Business Profile";
+                stepDescription.textContent = "Tell us a bit about your enterprise to customize your dashboard.";
+                nextText.textContent = "Continue to Identity";
+
+                // Indicators
+                step1Indicator.innerHTML = '1';
+                step2Indicator.classList.add('bg-surface-container-high', 'text-outline');
+                step2Indicator.classList.remove('bg-primary', 'text-white', 'ring-4', 'ring-primary/10');
+                progressLine1.classList.remove('w-full');
+                progressLine1.classList.add('w-0');
+            }
+        });
+    </script>
+</body></html>

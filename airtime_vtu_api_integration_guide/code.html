@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+
+<html class="scroll-smooth" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>PayHub Developer - Airtime VTU API Integration Guide</title>
+<meta content="Official Airtime VTU API documentation for PayHub platform. Scale your fintech services with our lighting-fast REST API." name="description"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&amp;family=JetBrains+Mono:wght@400;500;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-surface": "#1c1b1b",
+                        "secondary": "#b80049",
+                        "on-tertiary": "#ffffff",
+                        "primary-container": "#6200ee",
+                        "on-tertiary-fixed": "#380d00",
+                        "inverse-surface": "#313030",
+                        "secondary-fixed": "#ffd9de",
+                        "tertiary-container": "#963200",
+                        "inverse-primary": "#cfbdff",
+                        "primary": "#4800b2",
+                        "on-secondary-fixed-variant": "#900038",
+                        "tertiary-fixed": "#ffdbcf",
+                        "on-secondary-container": "#fffbff",
+                        "surface-container-high": "#ebe7e7",
+                        "surface-container": "#f0edec",
+                        "surface": "#fcf9f8",
+                        "inverse-on-surface": "#f3f0ef",
+                        "on-secondary": "#ffffff",
+                        "primary-fixed-dim": "#cfbdff",
+                        "on-tertiary-container": "#ffb79d",
+                        "surface-tint": "#6d23f9",
+                        "primary-fixed": "#e8ddff",
+                        "outline": "#7a7488",
+                        "surface-container-lowest": "#ffffff",
+                        "tertiary-fixed-dim": "#ffb59a",
+                        "on-primary-fixed": "#22005d",
+                        "on-background": "#1c1b1b",
+                        "outline-variant": "#cbc3d9",
+                        "on-tertiary-fixed-variant": "#802a00",
+                        "surface-bright": "#fcf9f8",
+                        "on-error": "#ffffff",
+                        "secondary-container": "#e2165f",
+                        "error": "#ba1a1a",
+                        "on-surface-variant": "#494456",
+                        "surface-container-highest": "#e5e2e1",
+                        "tertiary": "#6f2300",
+                        "surface-container-low": "#f6f3f2",
+                        "on-secondary-fixed": "#400014",
+                        "on-primary": "#ffffff",
+                        "on-error-container": "#93000a",
+                        "background": "#fcf9f8",
+                        "secondary-fixed-dim": "#ffb2be",
+                        "surface-dim": "#dcd9d9",
+                        "on-primary-fixed-variant": "#5300cd",
+                        "on-primary-container": "#d0beff",
+                        "surface-variant": "#e5e2e1",
+                        "error-container": "#ffdad6"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "container-padding": "24px",
+                        "base": "8px",
+                        "card-gap": "20px",
+                        "gutter": "16px"
+                    },
+                    "fontFamily": {
+                        "body-sm": ["Inter"],
+                        "body-lg": ["Inter"],
+                        "tabular-label": ["JetBrains Mono"],
+                        "display-currency": ["JetBrains Mono"],
+                        "headline-md": ["Inter"],
+                        "headline-lg-mobile": ["Inter"],
+                        "headline-lg": ["Inter"]
+                    },
+                    "fontSize": {
+                        "body-sm": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                        "body-lg": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                        "tabular-label": ["12px", {"lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "500"}],
+                        "display-currency": ["40px", {"lineHeight": "48px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                        "headline-md": ["20px", {"lineHeight": "28px", "fontWeight": "600"}],
+                        "headline-lg-mobile": ["24px", {"lineHeight": "32px", "fontWeight": "700"}],
+                        "headline-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "700"}]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+            display: inline-block;
+            vertical-align: middle;
+        }
+        .glass-card {
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+        }
+        .custom-scrollbar::-webkit-scrollbar { width: 4px; }
+        .custom-scrollbar::-webkit-scrollbar-track { background: transparent; }
+        .custom-scrollbar::-webkit-scrollbar-thumb { background: #cbc3d9; border-radius: 10px; }
+        .token-keyword { color: #b80049; }
+        .token-string { color: #4800b2; }
+    </style>
+</head>
+<body class="bg-background text-on-surface font-body-lg overflow-x-hidden selection:bg-primary-container selection:text-white">
+<!-- TopNavBar -->
+<header class="fixed top-0 w-full z-50 bg-surface border-b border-outline-variant flex justify-between items-center px-container-padding h-16 w-full">
+<div class="flex items-center gap-8">
+<span class="font-headline-md text-headline-md font-bold text-primary">PayHub Developer</span>
+<nav class="hidden md:flex gap-6">
+<a class="font-body-lg text-body-lg text-primary font-bold border-b-2 border-primary cursor-pointer active:opacity-80 transition-colors" href="#">Docs</a>
+<a class="font-body-lg text-body-lg text-on-surface-variant hover:text-primary cursor-pointer active:opacity-80 transition-colors" href="#">API Reference</a>
+<a class="font-body-lg text-body-lg text-on-surface-variant hover:text-primary cursor-pointer active:opacity-80 transition-colors" href="#">Status</a>
+<a class="font-body-lg text-body-lg text-on-surface-variant hover:text-primary cursor-pointer active:opacity-80 transition-colors" href="#">Support</a>
+</nav>
+</div>
+<div class="flex items-center gap-4">
+<div class="relative hidden sm:block">
+<input class="bg-surface-container-low border-none rounded-full px-4 py-1.5 text-body-sm w-64 focus:ring-2 focus:ring-primary" placeholder="Search documentation..." type="text"/>
+</div>
+<span class="material-symbols-outlined text-on-surface-variant cursor-pointer" data-icon="help_outline">help_outline</span>
+<span class="material-symbols-outlined text-on-surface-variant cursor-pointer" data-icon="notifications">notifications</span>
+<button class="bg-primary text-on-primary px-4 py-1.5 rounded-full font-body-sm hover:opacity-90 transition-all">Account</button>
+</div>
+</header>
+<!-- Sidebar -->
+<aside class="fixed left-0 top-16 h-[calc(100vh-64px)] w-72 bg-surface-container-low border-r border-outline-variant flex flex-col p-4 gap-2 overflow-y-auto hidden md:flex custom-scrollbar">
+<div class="px-2 py-4">
+<h3 class="text-primary font-bold font-headline-md text-sm uppercase tracking-widest mb-1">API SERVICES</h3>
+<p class="text-on-surface-variant font-tabular-label text-[10px]">v2.4.0-stable</p>
+</div>
+<nav class="flex flex-col gap-1">
+<a class="flex items-center gap-3 p-3 text-on-surface-variant hover:bg-surface-container-high rounded-lg transition-all group" href="#">
+<span class="material-symbols-outlined group-hover:text-primary" data-icon="info">info</span>
+<span class="font-body-sm">Introduction</span>
+</a>
+<a class="flex items-center gap-3 p-3 text-primary font-semibold bg-primary-container/10 rounded-lg transition-all" href="#">
+<span class="material-symbols-outlined" data-icon="phone_android">phone_android</span>
+<span class="font-body-sm">Airtime API</span>
+</a>
+<a class="flex items-center gap-3 p-3 text-on-surface-variant hover:bg-surface-container-high rounded-lg transition-all group" href="#">
+<span class="material-symbols-outlined group-hover:text-primary" data-icon="signal_cellular_alt">signal_cellular_alt</span>
+<span class="font-body-sm">Data Bundle API</span>
+</a>
+<a class="flex items-center gap-3 p-3 text-on-surface-variant hover:bg-surface-container-high rounded-lg transition-all group" href="#">
+<span class="material-symbols-outlined group-hover:text-primary" data-icon="account_balance">account_balance</span>
+<span class="font-body-sm">Utility Bills</span>
+</a>
+<a class="flex items-center gap-3 p-3 text-on-surface-variant hover:bg-surface-container-high rounded-lg transition-all group" href="#">
+<span class="material-symbols-outlined group-hover:text-primary" data-icon="tv">tv</span>
+<span class="font-body-sm">Cable TV</span>
+</a>
+<a class="flex items-center gap-3 p-3 text-on-surface-variant hover:bg-surface-container-high rounded-lg transition-all group" href="#">
+<span class="material-symbols-outlined group-hover:text-primary" data-icon="lock">lock</span>
+<span class="font-body-sm">Authentication</span>
+</a>
+</nav>
+<div class="mt-8 pt-4 border-t border-outline-variant">
+<a class="flex items-center gap-3 p-3 text-on-surface-variant hover:bg-surface-container-high rounded-lg transition-all group" href="#">
+<span class="material-symbols-outlined group-hover:text-primary" data-icon="code">code</span>
+<span class="font-body-sm">SDKs</span>
+</a>
+<a class="flex items-center gap-3 p-3 text-on-surface-variant hover:bg-surface-container-high rounded-lg transition-all group" href="#">
+<span class="material-symbols-outlined group-hover:text-primary" data-icon="sync_alt">sync_alt</span>
+<span class="font-body-sm">Webhooks</span>
+</a>
+</div>
+</aside>
+<!-- Main Content -->
+<main class="md:ml-72 pt-24 pb-16 px-6 lg:px-12 max-w-7xl mx-auto">
+<!-- Hero Section -->
+<section class="mb-12">
+<div class="flex items-center gap-2 text-primary font-bold mb-4">
+<span class="material-symbols-outlined" data-icon="bolt">bolt</span>
+<span class="uppercase tracking-widest text-xs font-tabular-label">Integration Guide</span>
+</div>
+<h1 class="font-headline-lg text-headline-lg text-primary mb-4">Airtime VTU API Integration Guide</h1>
+<p class="text-on-surface-variant max-w-3xl font-body-lg">Scale your business with our lightning-fast VTU &amp; Bill Payment REST API. Seamlessly vend airtime for MTN, Airtel, Glo, and 9mobile through a single high-performance endpoint.</p>
+</section>
+<!-- Bento Grid Content -->
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+<!-- Left Column (Docs) -->
+<div class="lg:col-span-8 space-y-8">
+<!-- Authentication Card -->
+<div class="glass-card rounded-[24px] p-8 shadow-sm">
+<div class="flex items-center gap-3 mb-6">
+<div class="w-10 h-10 rounded-xl bg-primary/10 flex items-center justify-center">
+<span class="material-symbols-outlined text-primary" data-icon="key">key</span>
+</div>
+<h2 class="font-headline-md text-headline-md">Authentication</h2>
+</div>
+<p class="mb-4 text-on-surface-variant">To access our endpoints, every request must include your <code class="bg-primary/5 text-primary px-2 py-0.5 rounded font-tabular-label">api_key</code>. This key acts as your identity and authorization token.</p>
+<div class="bg-secondary/5 border-l-4 border-secondary p-4 rounded-r-lg mb-6">
+<p class="text-secondary font-body-sm flex items-center gap-2">
+<span class="material-symbols-outlined text-sm" data-icon="warning">warning</span>
+                            Never share your API Key in public repositories or client-side code.
+                        </p>
+</div>
+<div class="flex gap-3">
+<button class="bg-primary text-on-primary px-6 py-2 rounded-full font-body-sm hover:shadow-lg hover:shadow-primary/20 transition-all">Get API Key</button>
+<button class="border border-outline text-on-surface-variant px-6 py-2 rounded-full font-body-sm hover:bg-surface-variant transition-all">Documentation</button>
+</div>
+</div>
+<!-- Endpoint Card -->
+<div class="glass-card rounded-[24px] p-8 shadow-sm">
+<div class="flex items-center gap-3 mb-6">
+<div class="w-10 h-10 rounded-xl bg-secondary/10 flex items-center justify-center">
+<span class="material-symbols-outlined text-secondary" data-icon="api">api</span>
+</div>
+<h2 class="font-headline-md text-headline-md">Endpoint</h2>
+</div>
+<div class="bg-on-surface text-surface rounded-xl p-4 flex items-center justify-between group overflow-x-auto">
+<div class="flex items-center gap-3">
+<span class="bg-secondary px-3 py-1 rounded text-[10px] font-bold uppercase tracking-wider">GET</span>
+<code class="font-tabular-label text-sm whitespace-nowrap">https://v6.datagifting.com.ng/web/api/airtime.php</code>
+</div>
+<span class="material-symbols-outlined text-surface/50 hover:text-surface cursor-pointer ml-4" data-icon="content_copy" onclick="alert('Copied to clipboard!')">content_copy</span>
+</div>
+</div>
+<!-- Parameters Table -->
+<div class="glass-card rounded-[24px] p-8 shadow-sm">
+<h2 class="font-headline-md text-headline-md mb-6">Parameters</h2>
+<div class="overflow-hidden border border-outline-variant rounded-xl">
+<table class="w-full text-left border-collapse">
+<thead class="bg-surface-container">
+<tr>
+<th class="p-4 font-bold text-sm">Parameter</th>
+<th class="p-4 font-bold text-sm">Required</th>
+<th class="p-4 font-bold text-sm">Description</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-outline-variant">
+<tr>
+<td class="p-4"><code class="text-primary font-tabular-label">api_key</code></td>
+<td class="p-4"><span class="bg-error/10 text-error text-[10px] px-2 py-0.5 rounded-full font-bold uppercase">Required</span></td>
+<td class="p-4 text-on-surface-variant text-sm">Your unique account authentication key.</td>
+</tr>
+<tr>
+<td class="p-4"><code class="text-primary font-tabular-label">network</code></td>
+<td class="p-4"><span class="bg-error/10 text-error text-[10px] px-2 py-0.5 rounded-full font-bold uppercase">Required</span></td>
+<td class="p-4 text-on-surface-variant text-sm">Valid options: <code class="text-secondary">mtn</code>, <code class="text-secondary">airtel</code>, <code class="text-secondary">glo</code>, <code class="text-secondary">9mobile</code></td>
+</tr>
+<tr>
+<td class="p-4"><code class="text-primary font-tabular-label">amount</code></td>
+<td class="p-4"><span class="bg-error/10 text-error text-[10px] px-2 py-0.5 rounded-full font-bold uppercase">Required</span></td>
+<td class="p-4 text-on-surface-variant text-sm">Numeric value. Minimum amount: 100.</td>
+</tr>
+<tr>
+<td class="p-4"><code class="text-primary font-tabular-label">phone_no</code></td>
+<td class="p-4"><span class="bg-error/10 text-error text-[10px] px-2 py-0.5 rounded-full font-bold uppercase">Required</span></td>
+<td class="p-4 text-on-surface-variant text-sm">Recipient's 11-digit mobile number.</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<!-- Response Codes -->
+<div class="glass-card rounded-[24px] p-8 shadow-sm">
+<h2 class="font-headline-md text-headline-md mb-6">Standard Response Codes</h2>
+<div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+<div class="p-4 rounded-2xl bg-primary/5 border border-primary/10">
+<div class="flex items-center gap-2 mb-2 text-primary font-bold">
+<span class="material-symbols-outlined text-sm" data-icon="check_circle">check_circle</span>
+<span class="text-sm">success</span>
+</div>
+<p class="text-xs text-on-surface-variant">Operation completed successfully. Wallet debited.</p>
+</div>
+<div class="p-4 rounded-2xl bg-secondary/5 border border-secondary/10">
+<div class="flex items-center gap-2 mb-2 text-secondary font-bold">
+<span class="material-symbols-outlined text-sm" data-icon="schedule">schedule</span>
+<span class="text-sm">pending</span>
+</div>
+<p class="text-xs text-on-surface-variant">Processing. Requery the status after 30 seconds.</p>
+</div>
+<div class="p-4 rounded-2xl bg-error/5 border border-error/10">
+<div class="flex items-center gap-2 mb-2 text-error font-bold">
+<span class="material-symbols-outlined text-sm" data-icon="cancel">cancel</span>
+<span class="text-sm">failed</span>
+</div>
+<p class="text-xs text-on-surface-variant">Request failed. Check the description for details.</p>
+</div>
+</div>
+</div>
+</div>
+<!-- Right Column (Code & Visuals) -->
+<div class="lg:col-span-4 space-y-6 lg:sticky lg:top-24">
+<!-- Code Samples Container -->
+<div class="bg-[#1c1b1b] rounded-[24px] overflow-hidden shadow-2xl">
+<div class="flex items-center justify-between px-6 py-4 bg-[#2a2929]">
+<div class="flex gap-1.5">
+<div class="w-3 h-3 rounded-full bg-[#ff5f56]"></div>
+<div class="w-3 h-3 rounded-full bg-[#ffbd2e]"></div>
+<div class="w-3 h-3 rounded-full bg-[#27c93f]"></div>
+</div>
+<div class="flex gap-4">
+<button class="text-[10px] font-bold uppercase tracking-widest text-primary-fixed-dim" id="tab-curl" onclick="toggleCode('curl')">cURL</button>
+<button class="text-[10px] font-bold uppercase tracking-widest text-white/40 hover:text-white transition-colors" id="tab-json" onclick="toggleCode('json')">JSON</button>
+</div>
+</div>
+<div class="p-6 font-tabular-label text-sm text-surface-container overflow-x-auto min-h-[320px]">
+<div class="block" id="code-curl">
+<pre class="leading-relaxed"><span class="text-[#27c93f]">curl</span> --location --request <span class="text-[#ffbd2e]">GET</span> <span class="text-white">'https://v6.datagifting.com.ng/web/api/airtime.php?api_key=YOUR_KEY&amp;network=mtn&amp;amount=500☎_no=08012345678'</span> \
+--header <span class="text-white">'Accept: application/json'</span></pre>
+</div>
+<div class="hidden" id="code-json">
+<pre class="leading-relaxed">{
+  <span class="text-primary-fixed-dim">"status"</span>: <span class="text-secondary-fixed-dim">"success"</span>,
+  <span class="text-primary-fixed-dim">"ref"</span>: <span class="text-secondary-fixed-dim">"TRX_87654321"</span>,
+  <span class="text-primary-fixed-dim">"desc"</span>: <span class="text-secondary-fixed-dim">"Transaction Successful"</span>,
+  <span class="text-primary-fixed-dim">"amount"</span>: <span class="text-secondary-fixed-dim">"500.00"</span>,
+  <span class="text-primary-fixed-dim">"balance_after"</span>: <span class="text-secondary-fixed-dim">"4500.00"</span>
+}</pre>
+</div>
+</div>
+<div class="bg-[#2a2929] px-6 py-3 flex justify-between items-center">
+<span class="text-[10px] text-white/30 uppercase tracking-widest">application/json</span>
+<button class="text-white/60 hover:text-white flex items-center gap-2 text-xs">
+<span class="material-symbols-outlined text-sm" data-icon="content_copy">content_copy</span>
+                            Copy
+                        </button>
+</div>
+</div>
+<!-- Action Card -->
+<div class="bg-primary rounded-[24px] p-6 text-on-primary relative overflow-hidden group">
+<div class="absolute -right-4 -top-4 w-32 h-32 bg-white/10 rounded-full blur-3xl group-hover:bg-white/20 transition-all duration-700"></div>
+<h3 class="font-headline-md text-lg mb-2 relative z-10">Join our Community</h3>
+<p class="text-on-primary/80 text-sm mb-6 relative z-10">Connect with 5,000+ developers scaling their fintech apps on PayHub. Get instant support and updates.</p>
+<div class="flex flex-col gap-2 relative z-10">
+<button class="bg-on-primary text-primary font-bold py-2.5 rounded-xl hover:bg-secondary-fixed transition-all">Create Account</button>
+<button class="bg-primary-container/20 border border-on-primary/20 text-on-primary py-2.5 rounded-xl hover:bg-white/10 transition-all">Developer Slack</button>
+</div>
+</div>
+<!-- Visual Asset -->
+<div class="rounded-[24px] overflow-hidden shadow-lg aspect-square">
+<img alt="Financial Data Dashboard" class="w-full h-full object-cover" data-alt="A futuristic, high-tech fintech dashboard interface displayed on a sleek glass tablet. The screen glows with vibrant purple and magenta neon accents against a deep midnight blue background. Digital graphs and real-time transaction nodes are rendered in a modern glassmorphism style with soft blurs and crisp typography. The lighting is low-key and atmospheric, creating a sense of secure, high-speed financial processing. Elegant institutional-grade security markers are subtly integrated into the UI." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDzdwbsP7GqEfIkRC1jRXXWSxNsO0aezjGb_jLYuUSmOvzTUYyJ-QRQfl5F50wxcgZpnvbwVoast02SWpT8MbZYyASIYgT75BLPu4eWAXdfGIO8Mh5HLualfpsO7Dl9XN-b3GRMNix5N_SZ9KfW4nX5j86l6u7XKuFRUqdb59XZ625wlkcPQPQhhdutT4gtYcqCKwPB19xcZEvc8v9ONNJrpEpAl4VsktvbqZAtZx5ieYWTVcYvqqAifTpaml-twE7xiCjqKvBd90I"/>
+</div>
+</div>
+</div>
+</main>
+<!-- Footer -->
+<footer class="w-full bg-surface-container-lowest border-t border-outline-variant py-8 md:ml-72 flex flex-col md:flex-row justify-between items-center px-container-padding">
+<div class="flex flex-col gap-2 mb-6 md:mb-0">
+<span class="font-headline-md text-headline-md font-bold text-primary">PayHub</span>
+<p class="text-on-surface-variant font-tabular-label text-xs">© 2024 PayHub Technologies. NDIC Insured.</p>
+</div>
+<div class="flex flex-wrap justify-center gap-6">
+<a class="text-on-surface-variant font-tabular-label text-xs hover:text-secondary transition-colors" href="#">Terms of Service</a>
+<a class="text-on-surface-variant font-tabular-label text-xs hover:text-secondary transition-colors" href="#">Privacy Policy</a>
+<a class="text-on-surface-variant font-tabular-label text-xs hover:text-secondary transition-colors" href="#">Security</a>
+<a class="text-on-surface-variant font-tabular-label text-xs hover:text-secondary transition-colors" href="#">Contact Developer Support</a>
+</div>
+</footer>
+<script>
+        function toggleCode(type) {
+            const curlBlock = document.getElementById('code-curl');
+            const jsonBlock = document.getElementById('code-json');
+            const tabCurl = document.getElementById('tab-curl');
+            const tabJson = document.getElementById('tab-json');
+
+            if (type === 'curl') {
+                curlBlock.classList.remove('hidden');
+                jsonBlock.classList.add('hidden');
+                tabCurl.classList.add('text-primary-fixed-dim');
+                tabCurl.classList.remove('text-white/40');
+                tabJson.classList.add('text-white/40');
+                tabJson.classList.remove('text-primary-fixed-dim');
+            } else {
+                jsonBlock.classList.remove('hidden');
+                curlBlock.classList.add('hidden');
+                tabJson.classList.add('text-primary-fixed-dim');
+                tabJson.classList.remove('text-white/40');
+                tabCurl.classList.add('text-white/40');
+                tabCurl.classList.remove('text-primary-fixed-dim');
+            }
+        }
+
+        // Add smooth interaction for cards
+        document.querySelectorAll('.glass-card').forEach(card => {
+            card.addEventListener('mouseenter', () => {
+                card.style.transform = 'translateY(-4px)';
+                card.style.transition = 'all 0.3s ease';
+            });
+            card.addEventListener('mouseleave', () => {
+                card.style.transform = 'translateY(0)';
+            });
+        });
+    </script>
+</body></html>

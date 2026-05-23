@@ -1,0 +1,466 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Data Bundle API Guide | PayHub Developer</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@500;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<style>
+        .glass-card {
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(203, 195, 217, 0.3);
+        }
+        .code-gradient {
+            background: linear-gradient(135deg, #1c1b1b 0%, #313030 100%);
+        }
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #cbc3d9;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #7a7488;
+        }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+            vertical-align: middle;
+        }
+    </style>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-tertiary": "#ffffff",
+                        "on-surface-variant": "#494456",
+                        "outline-variant": "#cbc3d9",
+                        "on-primary-fixed": "#22005d",
+                        "on-secondary-fixed": "#400014",
+                        "on-secondary-container": "#fffbff",
+                        "error": "#ba1a1a",
+                        "primary-fixed": "#e8ddff",
+                        "inverse-on-surface": "#f3f0ef",
+                        "surface-dim": "#dcd9d9",
+                        "surface-bright": "#fcf9f8",
+                        "on-secondary": "#ffffff",
+                        "on-tertiary-fixed": "#380d00",
+                        "surface-container-low": "#f6f3f2",
+                        "secondary": "#b80049",
+                        "primary-fixed-dim": "#cfbdff",
+                        "tertiary": "#6f2300",
+                        "on-primary-container": "#d0beff",
+                        "inverse-primary": "#cfbdff",
+                        "surface-container-lowest": "#ffffff",
+                        "tertiary-fixed-dim": "#ffb59a",
+                        "surface-container": "#f0edec",
+                        "on-primary": "#ffffff",
+                        "secondary-fixed": "#ffd9de",
+                        "surface-container-high": "#ebe7e7",
+                        "on-surface": "#1c1b1b",
+                        "surface-container-highest": "#e5e2e1",
+                        "on-error-container": "#93000a",
+                        "on-error": "#ffffff",
+                        "on-tertiary-container": "#ffb79d",
+                        "error-container": "#ffdad6",
+                        "secondary-container": "#e2165f",
+                        "surface": "#fcf9f8",
+                        "primary-container": "#6200ee",
+                        "on-tertiary-fixed-variant": "#802a00",
+                        "on-primary-fixed-variant": "#5300cd",
+                        "inverse-surface": "#313030",
+                        "outline": "#7a7488",
+                        "on-background": "#1c1b1b",
+                        "on-secondary-fixed-variant": "#900038",
+                        "tertiary-container": "#963200",
+                        "primary": "#4800b2",
+                        "surface-tint": "#6d23f9",
+                        "secondary-fixed-dim": "#ffb2be",
+                        "surface-variant": "#e5e2e1",
+                        "tertiary-fixed": "#ffdbcf",
+                        "background": "#fcf9f8"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "gutter": "16px",
+                        "card-gap": "20px",
+                        "container-padding": "24px",
+                        "base": "8px"
+                    },
+                    "fontFamily": {
+                        "body-lg": ["Inter"],
+                        "headline-lg": ["Inter"],
+                        "display-currency": ["JetBrains Mono"],
+                        "tabular-label": ["JetBrains Mono"],
+                        "body-sm": ["Inter"],
+                        "headline-md": ["Inter"]
+                    },
+                    "fontSize": {
+                        "body-lg": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                        "headline-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "700"}],
+                        "display-currency": ["40px", {"lineHeight": "48px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                        "tabular-label": ["12px", {"lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "500"}],
+                        "body-sm": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                        "headline-md": ["20px", {"lineHeight": "28px", "fontWeight": "600"}]
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-surface font-body-lg text-on-surface">
+<!-- TopNavBar -->
+<header class="fixed top-0 w-full z-50 bg-surface flex justify-between items-center px-container-padding h-16 w-full border-b border-outline-variant">
+<div class="flex items-center gap-base">
+<span class="font-headline-md text-headline-md font-bold text-primary">PayHub Developer</span>
+</div>
+<nav class="hidden md:flex items-center gap-8">
+<a class="text-on-surface-variant hover:text-primary transition-colors font-body-lg text-body-lg" href="#">Docs</a>
+<a class="text-primary font-bold border-b-2 border-primary font-body-lg text-body-lg" href="#">API Reference</a>
+<a class="text-on-surface-variant hover:text-primary transition-colors font-body-lg text-body-lg" href="#">Status</a>
+<a class="text-on-surface-variant hover:text-primary transition-colors font-body-lg text-body-lg" href="#">Support</a>
+</nav>
+<div class="flex items-center gap-4">
+<div class="hidden lg:flex items-center bg-surface-container-high rounded-full px-4 py-1.5 border border-outline-variant">
+<span class="material-symbols-outlined text-on-surface-variant text-[20px] mr-2">search</span>
+<input class="bg-transparent border-none focus:ring-0 text-body-sm w-48" placeholder="Search API docs..." type="text"/>
+</div>
+<button class="material-symbols-outlined text-on-surface-variant hover:text-primary cursor-pointer">notifications</button>
+<button class="material-symbols-outlined text-on-surface-variant hover:text-primary cursor-pointer">help_outline</button>
+<button class="bg-primary text-on-primary px-4 py-2 rounded-lg font-semibold cursor-pointer active:opacity-80 transition-all">Account</button>
+</div>
+</header>
+<!-- SideNavBar -->
+<aside class="fixed left-0 top-16 h-[calc(100vh-64px)] w-72 bg-surface-container-low border-r border-outline-variant flex flex-col p-4 gap-2 overflow-y-auto">
+<div class="mb-6 px-2">
+<h3 class="font-tabular-label text-tabular-label text-outline tracking-widest uppercase">API SERVICES</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant opacity-70">v2.4.0-stable</p>
+</div>
+<nav class="flex-1 space-y-1">
+<div class="flex items-center gap-3 px-3 py-2.5 text-on-surface-variant hover:bg-surface-container-high rounded-lg transition-all cursor-pointer">
+<span class="material-symbols-outlined">info</span>
+<span class="font-body-sm text-body-sm">Introduction</span>
+</div>
+<div class="flex items-center gap-3 px-3 py-2.5 text-on-surface-variant hover:bg-surface-container-high rounded-lg transition-all cursor-pointer">
+<span class="material-symbols-outlined">phone_android</span>
+<span class="font-body-sm text-body-sm">Airtime API</span>
+</div>
+<div class="flex items-center gap-3 px-3 py-2.5 text-primary font-semibold bg-primary-container/10 rounded-lg transition-all cursor-pointer">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">signal_cellular_alt</span>
+<span class="font-body-sm text-body-sm">Data Bundle API</span>
+</div>
+<div class="flex items-center gap-3 px-3 py-2.5 text-on-surface-variant hover:bg-surface-container-high rounded-lg transition-all cursor-pointer">
+<span class="material-symbols-outlined">account_balance</span>
+<span class="font-body-sm text-body-sm">Utility Bills</span>
+</div>
+<div class="flex items-center gap-3 px-3 py-2.5 text-on-surface-variant hover:bg-surface-container-high rounded-lg transition-all cursor-pointer">
+<span class="material-symbols-outlined">tv</span>
+<span class="font-body-sm text-body-sm">Cable TV</span>
+</div>
+<div class="flex items-center gap-3 px-3 py-2.5 text-on-surface-variant hover:bg-surface-container-high rounded-lg transition-all cursor-pointer">
+<span class="material-symbols-outlined">lock</span>
+<span class="font-body-sm text-body-sm">Authentication</span>
+</div>
+</nav>
+<div class="border-t border-outline-variant pt-4 space-y-1">
+<div class="flex items-center gap-3 px-3 py-2.5 text-on-surface-variant hover:bg-surface-container-high rounded-lg cursor-pointer">
+<span class="material-symbols-outlined">code</span>
+<span class="font-body-sm text-body-sm">SDKs</span>
+</div>
+<div class="flex items-center gap-3 px-3 py-2.5 text-on-surface-variant hover:bg-surface-container-high rounded-lg cursor-pointer">
+<span class="material-symbols-outlined">sync_alt</span>
+<span class="font-body-sm text-body-sm">Webhooks</span>
+</div>
+</div>
+</aside>
+<!-- Main Content -->
+<main class="ml-72 pt-16 min-h-screen">
+<div class="max-w-6xl mx-auto px-container-padding py-12">
+<!-- Hero Header -->
+<div class="relative overflow-hidden rounded-3xl p-12 mb-12 bg-primary-container text-on-primary-container shadow-xl">
+<div class="absolute -right-20 -top-20 w-96 h-96 bg-secondary-container rounded-full mix-blend-screen filter blur-3xl opacity-30"></div>
+<div class="absolute -left-20 -bottom-20 w-80 h-80 bg-primary-fixed-dim rounded-full mix-blend-screen filter blur-3xl opacity-20"></div>
+<div class="relative z-10 max-w-2xl">
+<div class="flex items-center gap-2 mb-4 bg-white/10 backdrop-blur-md px-3 py-1 rounded-full w-fit">
+<span class="flex h-2 w-2 rounded-full bg-green-400"></span>
+<span class="text-tabular-label uppercase tracking-widest font-bold">API Documentation</span>
+</div>
+<h1 class="font-headline-lg text-headline-lg mb-4">Data Bundle API Integration</h1>
+<p class="text-body-lg opacity-90 leading-relaxed mb-6">
+                        Automate data top-ups across all major Nigerian networks. This endpoint allows for real-time delivery of SME, Gifting, and Corporate Gifting data bundles.
+                    </p>
+<div class="flex gap-4">
+<div class="flex items-center gap-2 bg-white/20 backdrop-blur-lg px-4 py-2 rounded-xl border border-white/30">
+<span class="material-symbols-outlined text-[18px]">bolt</span>
+<span class="font-tabular-label">Ultra-low Latency</span>
+</div>
+<div class="flex items-center gap-2 bg-white/20 backdrop-blur-lg px-4 py-2 rounded-xl border border-white/30">
+<span class="material-symbols-outlined text-[18px]">verified_user</span>
+<span class="font-tabular-label">99.9% Success Rate</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Bento Grid Content -->
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-card-gap">
+<!-- Endpoint Info -->
+<section class="lg:col-span-12 glass-card rounded-2xl p-8 transition-transform hover:scale-[1.005] duration-300">
+<div class="flex flex-col md:flex-row md:items-center justify-between gap-6">
+<div>
+<div class="flex items-center gap-2 mb-2">
+<span class="bg-primary text-white px-3 py-0.5 rounded-lg font-bold text-tabular-label">GET</span>
+<h3 class="font-headline-md text-headline-md">Base Endpoint</h3>
+</div>
+<code class="font-display-currency text-primary break-all">https://v6.datagifting.com.ng/web/api/data.php</code>
+</div>
+<button class="flex items-center gap-2 text-secondary font-semibold hover:bg-secondary-fixed/30 px-4 py-2 rounded-lg transition-colors" onclick="navigator.clipboard.writeText('https://v6.datagifting.com.ng/web/api/data.php')">
+<span class="material-symbols-outlined">content_copy</span>
+<span>Copy URL</span>
+</button>
+</div>
+</section>
+<!-- Parameter Table -->
+<section class="lg:col-span-8 glass-card rounded-2xl overflow-hidden border border-outline-variant">
+<div class="p-6 border-b border-outline-variant bg-surface-container-low">
+<h3 class="font-headline-md text-headline-md">Request Parameters</h3>
+</div>
+<div class="overflow-x-auto">
+<table class="w-full text-left">
+<thead class="bg-surface-container">
+<tr>
+<th class="px-6 py-4 font-tabular-label text-outline">PARAMETER</th>
+<th class="px-6 py-4 font-tabular-label text-outline">TYPE</th>
+<th class="px-6 py-4 font-tabular-label text-outline">REQUIRED</th>
+<th class="px-6 py-4 font-tabular-label text-outline">DESCRIPTION</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-outline-variant/50">
+<tr class="hover:bg-primary-container/5 transition-colors">
+<td class="px-6 py-4 font-tabular-label font-bold text-primary">api_key</td>
+<td class="px-6 py-4 text-body-sm">String</td>
+<td class="px-6 py-4"><span class="text-error font-bold">YES</span></td>
+<td class="px-6 py-4 text-body-sm">Your unique developer API key found in dashboard.</td>
+</tr>
+<tr class="hover:bg-primary-container/5 transition-colors">
+<td class="px-6 py-4 font-tabular-label font-bold text-primary">network</td>
+<td class="px-6 py-4 text-body-sm">Integer</td>
+<td class="px-6 py-4"><span class="text-error font-bold">YES</span></td>
+<td class="px-6 py-4 text-body-sm">Network ID (1: MTN, 2: GLO, 3: 9Mobile, 4: Airtel)</td>
+</tr>
+<tr class="hover:bg-primary-container/5 transition-colors">
+<td class="px-6 py-4 font-tabular-label font-bold text-primary">type</td>
+<td class="px-6 py-4 text-body-sm">String</td>
+<td class="px-6 py-4"><span class="text-error font-bold">YES</span></td>
+<td class="px-6 py-4 text-body-sm">Bundle type: SME, GIFTING, CG, or DIRECT.</td>
+</tr>
+<tr class="hover:bg-primary-container/5 transition-colors">
+<td class="px-6 py-4 font-tabular-label font-bold text-primary">quantity</td>
+<td class="px-6 py-4 text-body-sm">Integer</td>
+<td class="px-6 py-4"><span class="text-error font-bold">YES</span></td>
+<td class="px-6 py-4 text-body-sm">The specific plan ID for the data bundle.</td>
+</tr>
+<tr class="hover:bg-primary-container/5 transition-colors">
+<td class="px-6 py-4 font-tabular-label font-bold text-primary">phone_no</td>
+<td class="px-6 py-4 text-body-sm">String</td>
+<td class="px-6 py-4"><span class="text-error font-bold">YES</span></td>
+<td class="px-6 py-4 text-body-sm">The 11-digit recipient phone number.</td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+<!-- Data Type Legend -->
+<section class="lg:col-span-4 flex flex-col gap-card-gap">
+<div class="glass-card rounded-2xl p-6 border-l-4 border-secondary shadow-lg">
+<div class="flex items-center gap-3 mb-4">
+<div class="w-10 h-10 rounded-full bg-secondary-fixed flex items-center justify-center">
+<span class="material-symbols-outlined text-secondary">database</span>
+</div>
+<h3 class="font-headline-md text-headline-md">Bundle Types</h3>
+</div>
+<ul class="space-y-4">
+<li class="flex items-start gap-3">
+<span class="font-bold text-secondary font-tabular-label mt-1">SME</span>
+<p class="text-body-sm text-on-surface-variant">Best for high-volume, cost-effective resellers. High stability.</p>
+</li>
+<li class="flex items-start gap-3">
+<span class="font-bold text-secondary font-tabular-label mt-1">GIFTING</span>
+<p class="text-body-sm text-on-surface-variant">Direct network gifting. Standard market rates.</p>
+</li>
+<li class="flex items-start gap-3">
+<span class="font-bold text-secondary font-tabular-label mt-1">CG</span>
+<p class="text-body-sm text-on-surface-variant">Corporate Gifting. Premium delivery speeds for corporate clients.</p>
+</li>
+<li class="flex items-start gap-3">
+<span class="font-bold text-secondary font-tabular-label mt-1">DIRECT</span>
+<p class="text-body-sm text-on-surface-variant">Legacy direct-topup bundles with varied validity.</p>
+</li>
+</ul>
+</div>
+<div class="bg-inverse-surface rounded-2xl p-6 text-inverse-on-surface shadow-xl">
+<div class="flex items-center gap-2 mb-4">
+<span class="material-symbols-outlined text-primary-fixed-dim">speed</span>
+<span class="font-tabular-label tracking-widest uppercase">Performance Monitor</span>
+</div>
+<div class="space-y-3">
+<div>
+<div class="flex justify-between text-tabular-label mb-1">
+<span>MTN Delivery</span>
+<span>0.4s</span>
+</div>
+<div class="h-1 w-full bg-white/10 rounded-full">
+<div class="h-full bg-green-400 rounded-full w-[98%]"></div>
+</div>
+</div>
+<div>
+<div class="flex justify-between text-tabular-label mb-1">
+<span>Airtel Delivery</span>
+<span>1.2s</span>
+</div>
+<div class="h-1 w-full bg-white/10 rounded-full">
+<div class="h-full bg-yellow-400 rounded-full w-[85%]"></div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Code Playground -->
+<section class="lg:col-span-12 glass-card rounded-2xl overflow-hidden shadow-2xl">
+<div class="flex items-center justify-between px-6 py-4 bg-surface-container-highest border-b border-outline-variant">
+<div class="flex gap-4">
+<button class="font-tabular-label text-primary font-bold border-b-2 border-primary pb-1">cURL Example</button>
+<button class="font-tabular-label text-on-surface-variant hover:text-primary transition-colors pb-1">Node.js</button>
+<button class="font-tabular-label text-on-surface-variant hover:text-primary transition-colors pb-1">PHP</button>
+</div>
+<div class="flex items-center gap-2">
+<span class="w-3 h-3 rounded-full bg-error opacity-40"></span>
+<span class="w-3 h-3 rounded-full bg-yellow-500 opacity-40"></span>
+<span class="w-3 h-3 rounded-full bg-green-500 opacity-40"></span>
+</div>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2">
+<!-- Request -->
+<div class="code-gradient p-8 text-white font-tabular-label overflow-x-auto border-r border-white/5">
+<div class="flex justify-between items-center mb-4">
+<span class="text-white/40 uppercase text-[10px] tracking-widest">Request Sample</span>
+<span class="material-symbols-outlined text-white/30 text-sm">terminal</span>
+</div>
+<pre class="text-green-400">curl <span class="text-primary-fixed-dim">-X GET</span> "https://v6.datagifting.com.ng/api/data.php? \
+  api_key=your_api_token_here&amp; \
+  network=1&amp; \
+  type=SME&amp; \
+  quantity=500&amp; \
+  phone_no=08100000000"</pre>
+</div>
+<!-- Response -->
+<div class="bg-[#121212] p-8 text-white font-tabular-label overflow-x-auto">
+<div class="flex justify-between items-center mb-4">
+<span class="text-white/40 uppercase text-[10px] tracking-widest">Response Object</span>
+<span class="material-symbols-outlined text-white/30 text-sm">data_object</span>
+</div>
+<pre class="text-on-primary-container">{
+  <span class="text-secondary-fixed-dim">"status"</span>: <span class="text-green-400">"success"</span>,
+  <span class="text-secondary-fixed-dim">"request_id"</span>: <span class="text-primary-fixed-dim">"REQ_67829103"</span>,
+  <span class="text-secondary-fixed-dim">"data"</span>: {
+    <span class="text-secondary-fixed-dim">"network"</span>: <span class="text-primary-fixed-dim">"MTN"</span>,
+    <span class="text-secondary-fixed-dim">"bundle"</span>: <span class="text-primary-fixed-dim">"1.0GB SME"</span>,
+    <span class="text-secondary-fixed-dim">"old_balance"</span>: <span class="text-primary-fixed-dim">"₦14,500.00"</span>,
+    <span class="text-secondary-fixed-dim">"new_balance"</span>: <span class="text-primary-fixed-dim">"₦14,280.00"</span>
+  }
+}</pre>
+</div>
+</div>
+</section>
+<!-- Status Codes -->
+<section class="lg:col-span-12 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+<div class="glass-card p-6 rounded-2xl flex items-center gap-4">
+<div class="flex-shrink-0 w-12 h-12 bg-green-100 rounded-full flex items-center justify-center font-display-currency text-green-700 text-xl">200</div>
+<div>
+<h4 class="font-bold">Success</h4>
+<p class="text-body-sm opacity-70">Transaction processed.</p>
+</div>
+</div>
+<div class="glass-card p-6 rounded-2xl flex items-center gap-4">
+<div class="flex-shrink-0 w-12 h-12 bg-red-100 rounded-full flex items-center justify-center font-display-currency text-error text-xl">401</div>
+<div>
+<h4 class="font-bold">Unauthorized</h4>
+<p class="text-body-sm opacity-70">Invalid API Key.</p>
+</div>
+</div>
+<div class="glass-card p-6 rounded-2xl flex items-center gap-4">
+<div class="flex-shrink-0 w-12 h-12 bg-orange-100 rounded-full flex items-center justify-center font-display-currency text-orange-700 text-xl">402</div>
+<div>
+<h4 class="font-bold">Low Balance</h4>
+<p class="text-body-sm opacity-70">Top up your wallet.</p>
+</div>
+</div>
+<div class="glass-card p-6 rounded-2xl flex items-center gap-4">
+<div class="flex-shrink-0 w-12 h-12 bg-purple-100 rounded-full flex items-center justify-center font-display-currency text-primary text-xl">404</div>
+<div>
+<h4 class="font-bold">Not Found</h4>
+<p class="text-body-sm opacity-70">Invalid Plan ID.</p>
+</div>
+</div>
+</section>
+</div>
+</div>
+<!-- Footer -->
+<footer class="w-full mt-auto border-t border-outline-variant bg-surface-container-lowest flex flex-col md:flex-row justify-between items-center px-container-padding py-8 ml-0 md:ml-0">
+<div class="flex flex-col items-center md:items-start gap-2 mb-6 md:mb-0">
+<span class="font-headline-md text-headline-md font-bold text-primary">PayHub</span>
+<p class="font-tabular-label text-tabular-label text-on-surface-variant">© 2024 PayHub Technologies. NDIC Insured.</p>
+</div>
+<div class="flex flex-wrap justify-center gap-6">
+<a class="font-tabular-label text-tabular-label text-on-surface-variant hover:text-secondary transition-colors" href="#">Terms of Service</a>
+<a class="font-tabular-label text-tabular-label text-on-surface-variant hover:text-secondary transition-colors" href="#">Privacy Policy</a>
+<a class="font-tabular-label text-tabular-label text-on-surface-variant hover:text-secondary transition-colors" href="#">Security</a>
+<a class="font-tabular-label text-tabular-label text-on-surface-variant hover:text-secondary transition-colors" href="#">Contact Developer Support</a>
+</div>
+</footer>
+</main>
+<script>
+        // Micro-interaction for code copying
+        function copyToClipboard(text) {
+            navigator.clipboard.writeText(text);
+            const feedback = document.createElement('div');
+            feedback.className = 'fixed bottom-8 right-8 bg-inverse-surface text-inverse-on-surface px-6 py-3 rounded-full shadow-2xl font-bold animate-bounce z-[60]';
+            feedback.innerText = '✓ Copied to clipboard';
+            document.body.appendChild(feedback);
+            setTimeout(() => feedback.remove(), 2000);
+        }
+
+        // Search bar interaction
+        const searchInput = document.querySelector('input[placeholder="Search API docs..."]');
+        searchInput.addEventListener('focus', () => {
+            searchInput.parentElement.classList.add('ring-2', 'ring-primary/20', 'border-primary');
+        });
+        searchInput.addEventListener('blur', () => {
+            searchInput.parentElement.classList.remove('ring-2', 'ring-primary/20', 'border-primary');
+        });
+
+        // Add glass effect on scroll
+        window.addEventListener('scroll', () => {
+            const header = document.querySelector('header');
+            if (window.scrollY > 10) {
+                header.classList.add('bg-white/80', 'backdrop-blur-md', 'shadow-sm');
+            } else {
+                header.classList.remove('bg-white/80', 'backdrop-blur-md', 'shadow-sm');
+            }
+        });
+    </script>
+</body></html>

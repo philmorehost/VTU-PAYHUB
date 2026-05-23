@@ -1,0 +1,536 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>PayHub Admin - Chargeback Management</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&amp;family=JetBrains+Mono:wght@500;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+            vertical-align: middle;
+        }
+        .glass-card {
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+        }
+        .custom-scrollbar::-webkit-scrollbar {
+            width: 4px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb {
+            background: #cbc3d9;
+            border-radius: 10px;
+        }
+    </style>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-secondary": "#ffffff",
+                        "tertiary-container": "#963200",
+                        "surface-container-highest": "#e5e2e1",
+                        "primary-fixed": "#e8ddff",
+                        "on-background": "#1c1b1b",
+                        "on-primary-fixed-variant": "#5300cd",
+                        "on-error-container": "#93000a",
+                        "tertiary-fixed-dim": "#ffb59a",
+                        "surface-dim": "#dcd9d9",
+                        "secondary": "#b80049",
+                        "tertiary-fixed": "#ffdbcf",
+                        "background": "#fcf9f8",
+                        "primary": "#4800b2",
+                        "outline-variant": "#cbc3d9",
+                        "on-surface-variant": "#494456",
+                        "on-tertiary": "#ffffff",
+                        "surface-tint": "#6d23f9",
+                        "on-secondary-fixed": "#400014",
+                        "error-container": "#ffdad6",
+                        "on-primary-container": "#d0beff",
+                        "surface-variant": "#e5e2e1",
+                        "primary-fixed-dim": "#cfbdff",
+                        "secondary-fixed-dim": "#ffb2be",
+                        "surface": "#fcf9f8",
+                        "secondary-container": "#e2165f",
+                        "on-secondary-container": "#fffbff",
+                        "on-primary-fixed": "#22005d",
+                        "secondary-fixed": "#ffd9de",
+                        "surface-container-high": "#ebe7e7",
+                        "on-secondary-fixed-variant": "#900038",
+                        "surface-bright": "#fcf9f8",
+                        "outline": "#7a7488",
+                        "on-surface": "#1c1b1b",
+                        "surface-container-low": "#f6f3f2",
+                        "surface-container-lowest": "#ffffff",
+                        "on-tertiary-fixed": "#380d00",
+                        "tertiary": "#6f2300",
+                        "inverse-on-surface": "#f3f0ef",
+                        "primary-container": "#6200ee",
+                        "on-tertiary-container": "#ffb79d",
+                        "inverse-surface": "#313030",
+                        "on-error": "#ffffff",
+                        "inverse-primary": "#cfbdff",
+                        "on-tertiary-fixed-variant": "#802a00",
+                        "on-primary": "#ffffff",
+                        "error": "#ba1a1a",
+                        "surface-container": "#f0edec"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "card-gap": "20px",
+                        "base": "8px",
+                        "gutter": "16px",
+                        "container-padding": "24px"
+                    },
+                    "fontFamily": {
+                        "headline-md": ["Inter"],
+                        "body-lg": ["Inter"],
+                        "tabular-label": ["JetBrains Mono"],
+                        "headline-lg": ["Inter"],
+                        "display-currency": ["JetBrains Mono"],
+                        "body-sm": ["Inter"]
+                    },
+                    "fontSize": {
+                        "headline-md": ["20px", {"lineHeight": "28px", "fontWeight": "600"}],
+                        "body-lg": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                        "tabular-label": ["12px", {"lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "500"}],
+                        "headline-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "700"}],
+                        "display-currency": ["40px", {"lineHeight": "48px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                        "body-sm": ["14px", {"lineHeight": "20px", "fontWeight": "400"}]
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-background text-on-background font-body-lg min-h-screen overflow-x-hidden">
+<!-- Side Navigation Shell -->
+<aside class="fixed left-0 top-0 h-screen w-[280px] bg-surface-container dark:bg-inverse-surface bg-surface-container/80 backdrop-blur-xl shadow-sm flex flex-col py-base px-gutter z-50">
+<div class="mb-10 px-2 pt-4">
+<h1 class="font-headline-md text-headline-md font-bold text-primary dark:text-primary-fixed">PayHub Admin</h1>
+<p class="text-body-sm text-on-surface-variant font-medium opacity-70">Control Center</p>
+</div>
+<nav class="flex-1 space-y-1">
+<!-- Dashboard Tab -->
+<a class="flex items-center gap-3 px-4 py-3 rounded-xl transition-colors hover:bg-primary-container/10 text-on-surface-variant" href="#">
+<span class="material-symbols-outlined" data-icon="dashboard">dashboard</span>
+<span class="font-body-lg">Dashboard</span>
+</a>
+<!-- Transactions -->
+<a class="flex items-center gap-3 px-4 py-3 rounded-xl transition-colors hover:bg-primary-container/10 text-on-surface-variant" href="#">
+<span class="material-symbols-outlined" data-icon="receipt_long">receipt_long</span>
+<span class="font-body-lg">Transactions</span>
+</a>
+<!-- Users -->
+<a class="flex items-center gap-3 px-4 py-3 rounded-xl transition-colors hover:bg-primary-container/10 text-on-surface-variant" href="#">
+<span class="material-symbols-outlined" data-icon="group">group</span>
+<span class="font-body-lg">Users</span>
+</a>
+<!-- Services (Settlements in logic) -->
+<a class="flex items-center gap-3 px-4 py-3 rounded-xl transition-colors hover:bg-primary-container/10 text-on-surface-variant" href="#">
+<span class="material-symbols-outlined" data-icon="settings_input_component">settings_input_component</span>
+<span class="font-body-lg">Services</span>
+</a>
+<!-- Chargebacks (Active State) -->
+<a class="flex items-center gap-3 px-4 py-3 rounded-xl bg-primary-container/10 text-primary dark:text-primary-fixed-dim font-bold transition-transform scale-95 active:scale-90" href="#">
+<span class="material-symbols-outlined" data-icon="security" style="font-variation-settings: 'FILL' 1;">security</span>
+<span class="font-body-lg">Security</span>
+</a>
+<!-- App Settings -->
+<a class="flex items-center gap-3 px-4 py-3 rounded-xl transition-colors hover:bg-primary-container/10 text-on-surface-variant" href="#">
+<span class="material-symbols-outlined" data-icon="settings">settings</span>
+<span class="font-body-lg">App Settings</span>
+</a>
+</nav>
+<div class="mt-auto p-4">
+<button class="w-full bg-primary text-on-primary py-3 px-4 rounded-xl font-bold flex items-center justify-center gap-2 shadow-lg shadow-primary/20 active:scale-95 transition-all">
+<span class="material-symbols-outlined" data-icon="support">support_agent</span>
+                Support Ticket
+            </button>
+</div>
+</aside>
+<!-- Top Navigation -->
+<header class="fixed top-0 right-0 w-[calc(100%-280px)] h-16 bg-surface/80 backdrop-blur-md z-40 flex justify-between items-center px-container-padding shadow-sm shadow-primary/10">
+<div class="flex items-center gap-4 flex-1">
+<div class="relative w-full max-w-md">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-outline" data-icon="search">search</span>
+<input class="w-full bg-surface-container-low border-none rounded-full pl-10 pr-4 py-2 text-body-sm focus:ring-2 focus:ring-primary/20" placeholder="Search transactions, IDs or merchants..." type="text"/>
+</div>
+</div>
+<div class="flex items-center gap-6">
+<button class="text-on-surface-variant hover:text-primary transition-all relative">
+<span class="material-symbols-outlined" data-icon="notifications">notifications</span>
+<span class="absolute top-0 right-0 w-2 h-2 bg-secondary rounded-full border-2 border-surface"></span>
+</button>
+<button class="text-on-surface-variant hover:text-primary transition-all">
+<span class="material-symbols-outlined" data-icon="account_balance_wallet">account_balance_wallet</span>
+</button>
+<div class="flex items-center gap-3 pl-4 border-l border-outline-variant">
+<div class="text-right hidden sm:block">
+<p class="text-body-sm font-bold leading-none">Admin User</p>
+<p class="text-[10px] uppercase tracking-wider text-outline">Super Admin</p>
+</div>
+<img alt="Admin Profile" class="w-10 h-10 rounded-full border-2 border-primary-fixed shadow-sm" data-alt="A high-quality studio portrait of a professional corporate administrator with a confident expression. The lighting is soft and high-key, emphasizing a clean and modern professional aesthetic. The background is a blurred office setting with subtle purple and white tones consistent with a fintech brand identity." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDXT7tiDp5FwMVp1o8chbKX5Kl909CF1yI8YPdL7g3OaxgZmzbyDPabTKf37d-c7dN_0kR3SItoXYXav-8evADtPqFo_v51Dk9MLdCayDtkMKSBseQ2TTJhvrq34J_voo51Fn8dSK5PrZFeYhi-_9Q_PfUjLOGWD-hEW1-ODOpDmEFiKDXEFco2vdFIgU3kVMY7cUapGzgFOHTYOC_e-Hr5vjuPDjDDRH0NYMXDu7NM_wTlL2hTVKhqZYoJEQ7XqUU-vQjUgrUv9ZI"/>
+</div>
+</div>
+</header>
+<!-- Main Content Canvas -->
+<main class="ml-[280px] pt-24 px-container-padding pb-12">
+<!-- Header Section -->
+<section class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8">
+<div>
+<h2 class="font-headline-lg text-headline-lg text-primary">Automated Chargeback Management</h2>
+<p class="text-on-surface-variant max-w-2xl mt-1">Real-time dispute monitoring and AI-powered defense automation for all merchant accounts.</p>
+</div>
+<div class="flex gap-3">
+<button class="px-6 py-3 border border-secondary text-secondary rounded-xl font-bold flex items-center gap-2 hover:bg-secondary/5 transition-all">
+<span class="material-symbols-outlined" data-icon="file_upload">file_upload</span>
+                    Upload Evidence
+                </button>
+<button class="px-6 py-3 bg-primary text-on-primary rounded-xl font-bold flex items-center gap-2 shadow-xl shadow-primary/25 hover:opacity-90 active:scale-95 transition-all">
+<span class="material-symbols-outlined" data-icon="smart_toy">smart_toy</span>
+                    Start AI Defense
+                </button>
+</div>
+</section>
+<!-- Summary Widgets (Bento Style) -->
+<div class="grid grid-cols-1 md:grid-cols-4 gap-card-gap mb-card-gap">
+<!-- Total Volume -->
+<div class="glass-card p-6 rounded-2xl shadow-sm border-l-4 border-primary">
+<p class="text-body-sm font-bold text-on-surface-variant uppercase tracking-widest mb-1">Chargeback Volume</p>
+<h3 class="font-display-currency text-display-currency text-primary">$142,850.00</h3>
+<div class="flex items-center gap-2 mt-2 text-error font-bold">
+<span class="material-symbols-outlined text-[18px]" data-icon="trending_up">trending_up</span>
+<span class="text-body-sm">12% vs last month</span>
+</div>
+</div>
+<!-- Active Disputes -->
+<div class="glass-card p-6 rounded-2xl shadow-sm border-l-4 border-secondary">
+<p class="text-body-sm font-bold text-on-surface-variant uppercase tracking-widest mb-1">Active Disputes</p>
+<h3 class="font-display-currency text-display-currency text-secondary">284</h3>
+<div class="flex items-center gap-2 mt-2 text-on-surface-variant/60 font-medium">
+<span class="material-symbols-outlined text-[18px]" data-icon="timer">timer</span>
+<span class="text-body-sm">Avg. 14 days left</span>
+</div>
+</div>
+<!-- Success Rate -->
+<div class="glass-card p-6 rounded-2xl shadow-sm border-l-4 border-on-tertiary-fixed-variant">
+<p class="text-body-sm font-bold text-on-surface-variant uppercase tracking-widest mb-1">Win Success Rate</p>
+<h3 class="font-display-currency text-display-currency text-on-tertiary-fixed-variant">84.2%</h3>
+<div class="flex items-center gap-2 mt-2 text-primary font-bold">
+<span class="material-symbols-outlined text-[18px]" data-icon="auto_awesome">auto_awesome</span>
+<span class="text-body-sm">+5.4% efficiency</span>
+</div>
+</div>
+<!-- AI Savings -->
+<div class="glass-card p-6 rounded-2xl shadow-sm bg-gradient-to-br from-primary to-primary-container text-on-primary">
+<p class="text-body-sm font-bold text-on-primary/70 uppercase tracking-widest mb-1">Revenue Recovered</p>
+<h3 class="font-display-currency text-display-currency">$92,400</h3>
+<div class="flex items-center gap-2 mt-2 font-bold">
+<span class="material-symbols-outlined text-[18px]" data-icon="verified">verified</span>
+<span class="text-body-sm">Protected by AI</span>
+</div>
+</div>
+</div>
+<!-- Main Dashboard Layout -->
+<div class="grid grid-cols-1 xl:grid-cols-3 gap-card-gap">
+<!-- Dispute Queue Table -->
+<div class="xl:col-span-2 glass-card rounded-2xl overflow-hidden flex flex-col min-h-[500px]">
+<div class="p-6 border-b border-outline-variant/30 flex justify-between items-center">
+<h4 class="font-headline-md text-headline-md flex items-center gap-2">
+<span class="material-symbols-outlined text-primary" data-icon="list_alt">list_alt</span>
+                        Priority Dispute Queue
+                    </h4>
+<div class="flex items-center gap-2">
+<button class="p-2 hover:bg-surface-container rounded-lg transition-colors">
+<span class="material-symbols-outlined" data-icon="filter_list">filter_list</span>
+</button>
+</div>
+</div>
+<div class="overflow-x-auto flex-1">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="bg-surface-container-low text-on-surface-variant text-[12px] uppercase tracking-wider font-bold">
+<th class="px-6 py-4">Merchant &amp; ID</th>
+<th class="px-6 py-4">Reason</th>
+<th class="px-6 py-4">Deadline</th>
+<th class="px-6 py-4">Status</th>
+<th class="px-6 py-4 text-right">Action</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-outline-variant/20">
+<!-- Row 1 -->
+<tr class="hover:bg-primary-container/5 transition-colors">
+<td class="px-6 py-4">
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 rounded bg-primary/10 flex items-center justify-center text-primary font-bold">L</div>
+<div>
+<p class="font-bold text-body-sm">Luxe Retailers</p>
+<p class="font-tabular-label text-[10px] text-outline">TXN-89230491</p>
+</div>
+</div>
+</td>
+<td class="px-6 py-4">
+<span class="text-body-sm font-medium">Unauthorized Charge</span>
+</td>
+<td class="px-6 py-4">
+<p class="text-body-sm font-tabular-label">Nov 24, 2023</p>
+<p class="text-[10px] text-error font-bold">3 days left</p>
+</td>
+<td class="px-6 py-4">
+<span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-secondary-container/20 text-secondary text-[11px] font-bold">
+<span class="w-1.5 h-1.5 rounded-full bg-secondary animate-pulse"></span>
+                                        AI-DEFENDING
+                                    </span>
+</td>
+<td class="px-6 py-4 text-right">
+<button class="p-2 text-outline hover:text-primary transition-colors">
+<span class="material-symbols-outlined" data-icon="visibility">visibility</span>
+</button>
+</td>
+</tr>
+<!-- Row 2 -->
+<tr class="hover:bg-primary-container/5 transition-colors">
+<td class="px-6 py-4">
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 rounded bg-primary/10 flex items-center justify-center text-primary font-bold">S</div>
+<div>
+<p class="font-bold text-body-sm">Swift Delivery Co.</p>
+<p class="font-tabular-label text-[10px] text-outline">TXN-77402120</p>
+</div>
+</div>
+</td>
+<td class="px-6 py-4">
+<span class="text-body-sm font-medium">Service Not Received</span>
+</td>
+<td class="px-6 py-4">
+<p class="text-body-sm font-tabular-label">Nov 28, 2023</p>
+<p class="text-[10px] text-on-surface-variant font-medium">7 days left</p>
+</td>
+<td class="px-6 py-4">
+<span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-primary-container/20 text-primary text-[11px] font-bold">
+                                        UNDER REVIEW
+                                    </span>
+</td>
+<td class="px-6 py-4 text-right">
+<button class="p-2 text-outline hover:text-primary transition-colors">
+<span class="material-symbols-outlined" data-icon="visibility">visibility</span>
+</button>
+</td>
+</tr>
+<!-- Row 3 -->
+<tr class="hover:bg-primary-container/5 transition-colors">
+<td class="px-6 py-4">
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 rounded bg-primary/10 flex items-center justify-center text-primary font-bold">G</div>
+<div>
+<p class="font-bold text-body-sm">Global Gadgets</p>
+<p class="font-tabular-label text-[10px] text-outline">TXN-55102933</p>
+</div>
+</div>
+</td>
+<td class="px-6 py-4">
+<span class="text-body-sm font-medium">Duplicate Charge</span>
+</td>
+<td class="px-6 py-4">
+<p class="text-body-sm font-tabular-label">Nov 15, 2023</p>
+<p class="text-[10px] text-primary font-bold">Resolved</p>
+</td>
+<td class="px-6 py-4">
+<span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-surface-container-highest text-on-surface-variant text-[11px] font-bold">
+                                        WON
+                                    </span>
+</td>
+<td class="px-6 py-4 text-right">
+<button class="p-2 text-outline hover:text-primary transition-colors">
+<span class="material-symbols-outlined" data-icon="visibility">visibility</span>
+</button>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="p-4 border-t border-outline-variant/30 flex justify-center">
+<button class="text-primary font-bold text-body-sm hover:underline">View All Disputes</button>
+</div>
+</div>
+<!-- AI Chargeback Defender Widget -->
+<div class="flex flex-col gap-card-gap">
+<div class="glass-card rounded-2xl p-6 relative overflow-hidden shadow-xl border-t-4 border-primary">
+<div class="flex items-center justify-between mb-6">
+<h4 class="font-headline-md text-headline-md flex items-center gap-2">
+<span class="material-symbols-outlined text-primary" data-icon="psychology">psychology</span>
+                            AI Defender
+                        </h4>
+<span class="px-2 py-1 bg-primary text-on-primary text-[10px] rounded font-black tracking-widest uppercase animate-pulse">Live</span>
+</div>
+<div class="space-y-6">
+<!-- Step 1 -->
+<div class="flex items-start gap-4">
+<div class="relative">
+<div class="w-8 h-8 rounded-full bg-primary flex items-center justify-center text-on-primary shrink-0 z-10 relative">
+<span class="material-symbols-outlined text-[18px]" data-icon="check">check</span>
+</div>
+<div class="absolute top-8 left-1/2 -translate-x-1/2 w-0.5 h-6 bg-primary"></div>
+</div>
+<div>
+<p class="text-body-sm font-bold">Evidence Gathering</p>
+<p class="text-[12px] text-on-surface-variant">Merchant logs &amp; API metadata retrieved.</p>
+</div>
+</div>
+<!-- Step 2 -->
+<div class="flex items-start gap-4">
+<div class="relative">
+<div class="w-8 h-8 rounded-full bg-primary flex items-center justify-center text-on-primary shrink-0 z-10 relative">
+<span class="material-symbols-outlined text-[18px]" data-icon="check">check</span>
+</div>
+<div class="absolute top-8 left-1/2 -translate-x-1/2 w-0.5 h-6 bg-primary"></div>
+</div>
+<div>
+<p class="text-body-sm font-bold">IP &amp; Device Matching</p>
+<p class="text-[12px] text-on-surface-variant">Confirmed historical login consistency.</p>
+</div>
+</div>
+<!-- Step 3 -->
+<div class="flex items-start gap-4">
+<div class="relative">
+<div class="w-8 h-8 rounded-full border-2 border-primary bg-surface flex items-center justify-center text-primary shrink-0 z-10 relative">
+<span class="w-1.5 h-1.5 rounded-full bg-primary animate-ping"></span>
+</div>
+<div class="absolute top-8 left-1/2 -translate-x-1/2 w-0.5 h-6 bg-outline-variant"></div>
+</div>
+<div>
+<p class="text-body-sm font-bold">KYC Data Validation</p>
+<p class="text-[12px] text-on-surface-variant">Extracting user identification records...</p>
+<div class="w-full bg-surface-container mt-2 h-1.5 rounded-full overflow-hidden">
+<div class="bg-primary h-full w-2/3"></div>
+</div>
+</div>
+</div>
+<!-- Step 4 -->
+<div class="flex items-start gap-4 opacity-50">
+<div class="w-8 h-8 rounded-full border-2 border-outline text-outline bg-surface flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-[18px]" data-icon="file_present">file_present</span>
+</div>
+<div>
+<p class="text-body-sm font-bold">Evidence Packaging</p>
+<p class="text-[12px] text-on-surface-variant">Pending completion of KYC step.</p>
+</div>
+</div>
+</div>
+<div class="mt-8 pt-6 border-t border-outline-variant/30 grid grid-cols-2 gap-3">
+<button class="py-3 px-4 bg-surface-container rounded-xl text-on-surface text-body-sm font-bold hover:bg-surface-container-high transition-all active:scale-95">
+                            Request Manual
+                        </button>
+<button class="py-3 px-4 bg-secondary text-on-secondary rounded-xl text-body-sm font-bold shadow-lg shadow-secondary/20 hover:opacity-90 transition-all active:scale-95">
+                            Accept Charge
+                        </button>
+</div>
+</div>
+<!-- Small Info Card -->
+<div class="glass-card rounded-2xl p-6 bg-gradient-to-tr from-surface to-primary-fixed/30">
+<h5 class="font-bold text-body-sm mb-2 text-primary">Trust &amp; Reliability</h5>
+<p class="text-[12px] text-on-surface-variant leading-relaxed">Our automated system currently has a 99.8% precision rate in evidence generation, backed by NDIC insured security standards.</p>
+<div class="flex gap-2 mt-4">
+<span class="px-2 py-1 bg-white/50 text-[10px] font-bold rounded-lg border border-primary/20">NDIC Insured</span>
+<span class="px-2 py-1 bg-white/50 text-[10px] font-bold rounded-lg border border-primary/20">PCI-DSS Level 1</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Real-time Activity Logs (Bottom Section) -->
+<section class="mt-card-gap glass-card rounded-2xl p-6">
+<div class="flex items-center justify-between mb-4">
+<h4 class="font-headline-md text-headline-md flex items-center gap-2">
+<span class="material-symbols-outlined text-secondary" data-icon="history">history</span>
+                    Recent Activity Logs
+                </h4>
+<button class="text-body-sm font-bold text-primary">Download Report</button>
+</div>
+<div class="space-y-4">
+<div class="flex items-center justify-between p-3 rounded-xl bg-surface-container-low border border-outline-variant/10">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-primary" data-icon="bolt">bolt</span>
+<div>
+<p class="text-body-sm font-medium"><span class="font-bold">System</span> automatically uploaded evidence for <span class="font-bold">TX-89230</span></p>
+<p class="text-[10px] text-outline">2 minutes ago • Automated Process</p>
+</div>
+</div>
+<span class="font-tabular-label text-primary font-bold text-[12px]">SUCCESS</span>
+</div>
+<div class="flex items-center justify-between p-3 rounded-xl bg-surface-container-low border border-outline-variant/10">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-secondary" data-icon="person">person</span>
+<div>
+<p class="text-body-sm font-medium"><span class="font-bold">Admin Sarah</span> requested manual review for merchant <span class="font-bold">Alpha Tech</span></p>
+<p class="text-[10px] text-outline">1 hour ago • User Action</p>
+</div>
+</div>
+<span class="font-tabular-label text-secondary font-bold text-[12px]">PENDING</span>
+</div>
+<div class="flex items-center justify-between p-3 rounded-xl bg-surface-container-low border border-outline-variant/10">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-on-tertiary-fixed-variant" data-icon="verified_user">verified_user</span>
+<div>
+<p class="text-body-sm font-medium"><span class="font-bold">Global Gadgets</span> won dispute against Bank of Commerce</p>
+<p class="text-[10px] text-outline">4 hours ago • Financial Outcome</p>
+</div>
+</div>
+<span class="font-tabular-label text-on-tertiary-fixed-variant font-bold text-[12px]">RESOLVED</span>
+</div>
+</div>
+</section>
+</main>
+<!-- Success Message Interaction (Toast) -->
+<div class="fixed bottom-10 right-10 translate-y-20 opacity-0 transition-all duration-500 z-[100]" id="toast">
+<div class="bg-inverse-surface text-inverse-on-surface px-6 py-4 rounded-2xl shadow-2xl flex items-center gap-3">
+<span class="material-symbols-outlined text-primary-fixed" data-icon="done_all">done_all</span>
+<div>
+<p class="font-bold text-body-sm">AI Defense Initiated</p>
+<p class="text-[11px] opacity-70">Processing 12 new high-priority cases.</p>
+</div>
+</div>
+</div>
+<script>
+        // Simple Interaction logic
+        const toast = document.getElementById('toast');
+        const startAiBtn = document.querySelector('button:has(span[data-icon="smart_toy"])');
+        
+        startAiBtn.addEventListener('click', () => {
+            toast.classList.remove('translate-y-20', 'opacity-0');
+            toast.classList.add('translate-y-0', 'opacity-100');
+            
+            setTimeout(() => {
+                toast.classList.add('translate-y-20', 'opacity-0');
+                toast.classList.remove('translate-y-0', 'opacity-100');
+            }, 3000);
+        });
+
+        // Dashboard Animation Effect
+        document.addEventListener('DOMContentLoaded', () => {
+            const cards = document.querySelectorAll('.glass-card');
+            cards.forEach((card, index) => {
+                card.style.opacity = '0';
+                card.style.transform = 'translateY(20px)';
+                setTimeout(() => {
+                    card.style.transition = 'all 0.6s cubic-bezier(0.16, 1, 0.3, 1)';
+                    card.style.opacity = '1';
+                    card.style.transform = 'translateY(0)';
+                }, 100 * index);
+            });
+        });
+    </script>
+</body></html>

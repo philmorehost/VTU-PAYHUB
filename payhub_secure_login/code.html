@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>PayHub | Secure Login</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@500;700&amp;family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                      "on-primary-fixed": "#22005d",
+                      "on-primary": "#ffffff",
+                      "on-primary-container": "#d0beff",
+                      "error": "#ba1a1a",
+                      "tertiary-container": "#963200",
+                      "surface-container-highest": "#e5e2e1",
+                      "on-surface-variant": "#494456",
+                      "on-background": "#1c1b1b",
+                      "on-tertiary": "#ffffff",
+                      "surface-variant": "#e5e2e1",
+                      "surface-bright": "#fcf9f8",
+                      "error-container": "#ffdad6",
+                      "on-tertiary-container": "#ffb79d",
+                      "on-secondary-container": "#fffbff",
+                      "surface-container-low": "#f6f3f2",
+                      "tertiary-fixed-dim": "#ffb59a",
+                      "surface-tint": "#6d23f9",
+                      "surface-container": "#f0edec",
+                      "on-error": "#ffffff",
+                      "primary": "#4800b2",
+                      "inverse-on-surface": "#f3f0ef",
+                      "primary-fixed-dim": "#cfbdff",
+                      "on-error-container": "#93000a",
+                      "surface": "#fcf9f8",
+                      "outline": "#7a7488",
+                      "secondary-container": "#e2165f",
+                      "surface-container-high": "#ebe7e7",
+                      "inverse-surface": "#313030",
+                      "on-tertiary-fixed-variant": "#802a00",
+                      "secondary-fixed": "#ffd9de",
+                      "inverse-primary": "#cfbdff",
+                      "tertiary-fixed": "#ffdbcf",
+                      "on-secondary-fixed-variant": "#900038",
+                      "on-secondary-fixed": "#400014",
+                      "on-primary-fixed-variant": "#5300cd",
+                      "surface-container-lowest": "#ffffff",
+                      "tertiary": "#6f2300",
+                      "on-tertiary-fixed": "#380d00",
+                      "primary-fixed": "#e8ddff",
+                      "outline-variant": "#cbc3d9",
+                      "secondary": "#b80049",
+                      "on-secondary": "#ffffff",
+                      "on-surface": "#1c1b1b",
+                      "background": "#fcf9f8",
+                      "secondary-fixed-dim": "#ffb2be",
+                      "primary-container": "#6200ee",
+                      "surface-dim": "#dcd9d9"
+              },
+              "borderRadius": {
+                      "DEFAULT": "0.25rem",
+                      "lg": "0.5rem",
+                      "xl": "0.75rem",
+                      "full": "9999px"
+              },
+              "spacing": {
+                      "container-padding": "24px",
+                      "base": "8px",
+                      "gutter": "16px",
+                      "card-gap": "20px"
+              },
+              "fontFamily": {
+                      "body-sm": ["Inter"],
+                      "tabular-label": ["JetBrains Mono"],
+                      "headline-lg": ["Inter"],
+                      "headline-lg-mobile": ["Inter"],
+                      "display-currency": ["JetBrains Mono"],
+                      "body-lg": ["Inter"],
+                      "headline-md": ["Inter"]
+              },
+              "fontSize": {
+                      "body-sm": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                      "tabular-label": ["12px", {"lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "500"}],
+                      "headline-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "700"}],
+                      "headline-lg-mobile": ["24px", {"lineHeight": "32px", "fontWeight": "700"}],
+                      "display-currency": ["40px", {"lineHeight": "48px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                      "body-lg": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                      "headline-md": ["20px", {"lineHeight": "28px", "fontWeight": "600"}]
+              }
+            },
+          },
+        }
+    </script>
+<style>
+        .glass-card {
+            background: rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            box-shadow: 0 8px 32px 0 rgba(98, 0, 238, 0.08);
+        }
+        .bg-mesh {
+            background-color: #fcf9f8;
+            background-image: 
+                radial-gradient(at 0% 0%, rgba(68, 0, 178, 0.05) 0px, transparent 50%),
+                radial-gradient(at 100% 100%, rgba(184, 0, 73, 0.05) 0px, transparent 50%);
+        }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+            vertical-align: middle;
+        }
+        .animate-float {
+            animation: float 6s ease-in-out infinite;
+        }
+        @keyframes float {
+            0% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+            100% { transform: translateY(0px); }
+        }
+    </style>
+</head>
+<body class="bg-mesh font-body-lg text-on-surface min-h-screen flex items-center justify-center p-4">
+<!-- Background Decoration Elements -->
+<div class="fixed top-[-10%] left-[-10%] w-[40%] h-[40%] bg-primary/10 blur-[120px] rounded-full pointer-events-none"></div>
+<div class="fixed bottom-[-10%] right-[-10%] w-[40%] h-[40%] bg-secondary/10 blur-[120px] rounded-full pointer-events-none"></div>
+<main class="w-full max-w-6xl grid grid-cols-1 lg:grid-cols-2 gap-12 items-center relative z-10">
+<!-- Left Side: Visual/Brand Content -->
+<section class="hidden lg:flex flex-col justify-center space-y-8 p-container-padding">
+<div class="space-y-4">
+<div class="inline-flex items-center space-x-2 px-4 py-2 bg-primary-fixed text-on-primary-fixed rounded-full font-tabular-label text-tabular-label">
+<span class="material-symbols-outlined scale-75">verified_user</span>
+<span>INSTITUTIONAL-GRADE SECURITY</span>
+</div>
+<h1 class="font-headline-lg text-headline-lg text-on-background leading-tight">
+                    The Future of <span class="text-primary">Financial Velocity</span> is Here.
+                </h1>
+<p class="text-on-surface-variant font-body-lg max-w-md">
+                    Access your global PayHub dashboard. Secure, instant transactions for the modern super-app ecosystem.
+                </p>
+</div>
+<!-- Feature Showcase Card -->
+<div class="glass-card p-6 rounded-xl animate-float max-w-sm">
+<div class="flex items-center space-x-4 mb-4">
+<div class="w-12 h-12 bg-secondary-container rounded-lg flex items-center justify-center text-on-secondary-container">
+<span class="material-symbols-outlined">payments</span>
+</div>
+<div>
+<p class="font-headline-md text-headline-md">Instant VTU</p>
+<p class="text-body-sm text-on-surface-variant">Top-up and Bills in &lt; 3s</p>
+</div>
+</div>
+<div class="h-2 w-full bg-surface-container rounded-full overflow-hidden">
+<div class="h-full bg-secondary w-3/4"></div>
+</div>
+</div>
+<!-- Trust Markers Footer -->
+<div class="flex items-center space-x-8 pt-8 opacity-60">
+<div class="flex items-center space-x-2">
+<img alt="NDIC Logo" class="h-8 grayscale hover:grayscale-0 transition-all cursor-pointer" data-alt="A professional, crisp high-resolution logo of the Nigeria Deposit Insurance Corporation displayed against a clean white background. The logo features a sophisticated crest with traditional Nigerian motifs in shades of deep green and gold. The lighting is bright and corporate, emphasizing institutional trust and financial security within a modern digital interface." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAi64xiRKSdL0ubrPfgZEOVV2LTV_vbandQN647Eiz_Sj-N2uyeLs5nNJd1yzVqYz-9eVdChq5kvbinAD2GFH2vY8IYYmjA29NSR9_kUSrhrUD_Z6J66pi8UtzSVhuCi4W6gYUNan7nQTU-krYHMZs2_aCdi3pdf9A0TTHlNgb2RF5w8tp8dgT21ljBkNu3Hkmgo06iZ6z4eCrDuKw1DN_zp9AYj2tRHrlw5ShYHYMpAElbfTbYAPR-iVakl63AhD63nkoxBSIyh5I"/>
+<span class="text-body-sm font-body-sm text-outline">NDIC Insured</span>
+</div>
+<div class="flex items-center space-x-2">
+<span class="material-symbols-outlined text-primary">lock</span>
+<span class="text-body-sm font-body-sm text-outline">AES-256 Encrypted</span>
+</div>
+</div>
+</section>
+<!-- Right Side: Login Form -->
+<section class="w-full max-w-md mx-auto lg:mx-0">
+<div class="glass-card p-8 md:p-10 rounded-xl space-y-8">
+<!-- Branding Mobile -->
+<div class="flex flex-col items-center lg:items-start space-y-2">
+<div class="flex items-center space-x-2">
+<div class="w-10 h-10 bg-primary-container rounded-lg flex items-center justify-center">
+<span class="material-symbols-outlined text-white" style="font-variation-settings: 'FILL' 1;">bolt</span>
+</div>
+<span class="font-headline-md text-headline-md text-primary tracking-tight">PayHub</span>
+</div>
+<h2 class="font-headline-lg-mobile text-headline-lg-mobile text-on-surface mt-4">Welcome back</h2>
+<p class="text-body-sm font-body-sm text-on-surface-variant">Enter your credentials to access your account</p>
+</div>
+<!-- Social Sign In -->
+<button class="w-full flex items-center justify-center space-x-3 py-4 border border-outline-variant rounded-lg hover:bg-surface-container-low transition-all active:scale-95 duration-200">
+<img alt="Google Logo" class="w-6 h-6" data-alt="The official Google multicolored 'G' logo presented in a crisp, high-resolution vector style. The icon is centered on a clean white circular background with subtle shadows to create a modern 3D effect. The lighting is balanced and professional, perfectly suited for a high-fidelity login interface designed for a global fintech application." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAzEXtWymqSAAVq76UynV3ianhvsuirEbBpS96lNgeCsVkwbrP2UfM7VAthecT-U3kU5GLq8x6oGy0Ux-zVqexhE0nv_Nk15bj6e5OD8NaqaWRv1KPP-IoEXci8RGthjyd0JPQBpbSSg_SElOA6HmgLMLlTrMHXPokUD-57zAL4SfUgjLOlaxVZKslOLyVkrGbtveo1U70kyiEcrqkYEaqcS6K2-w85b6fI9DrquIpINgBi1vgeW6IrQhgDoEsG4NnPpa-roHYYi40"/>
+<span class="font-body-lg text-body-lg font-semibold">Sign in with Google</span>
+</button>
+<div class="relative flex items-center">
+<div class="flex-grow border-t border-outline-variant"></div>
+<span class="flex-shrink mx-4 text-tabular-label font-tabular-label text-outline uppercase">or continue with email</span>
+<div class="flex-grow border-t border-outline-variant"></div>
+</div>
+<!-- Form -->
+<form class="space-y-6" onsubmit="return false;">
+<div class="space-y-2">
+<label class="text-body-sm font-body-sm text-on-surface-variant ml-1" for="email">Email Address</label>
+<div class="relative group">
+<span class="material-symbols-outlined absolute left-4 top-1/2 -translate-y-1/2 text-outline group-focus-within:text-primary transition-colors">mail</span>
+<input class="w-full pl-12 pr-4 py-4 bg-surface-container-lowest border-outline-variant rounded-lg focus:ring-2 focus:ring-primary focus:border-primary transition-all font-body-lg outline-none" id="email" placeholder="name@company.com" required="" type="email"/>
+</div>
+</div>
+<div class="space-y-2">
+<div class="flex justify-between items-center">
+<label class="text-body-sm font-body-sm text-on-surface-variant ml-1" for="password">Password</label>
+<a class="text-body-sm font-body-sm text-primary hover:underline font-semibold" href="#">Forgot Password?</a>
+</div>
+<div class="relative group">
+<span class="material-symbols-outlined absolute left-4 top-1/2 -translate-y-1/2 text-outline group-focus-within:text-primary transition-colors">lock</span>
+<input class="w-full pl-12 pr-12 py-4 bg-surface-container-lowest border-outline-variant rounded-lg focus:ring-2 focus:ring-primary focus:border-primary transition-all font-body-lg outline-none" id="password" placeholder="••••••••" required="" type="password"/>
+<button class="absolute right-4 top-1/2 -translate-y-1/2 text-outline hover:text-on-surface-variant" onclick="togglePassword()" type="button">
+<span class="material-symbols-outlined" id="eye-icon">visibility</span>
+</button>
+</div>
+</div>
+<button class="w-full py-4 bg-primary-container text-on-primary font-headline-md text-headline-md rounded-lg shadow-lg shadow-primary/20 hover:shadow-primary/40 hover:scale-[1.02] active:scale-95 transition-all relative overflow-hidden group">
+<span class="relative z-10">Login to Dashboard</span>
+<div class="absolute inset-0 bg-gradient-to-r from-primary to-secondary opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
+</button>
+</form>
+<div class="text-center pt-2">
+<p class="text-body-lg font-body-lg text-on-surface-variant">
+                        Don't have an account? 
+                        <a class="text-secondary font-bold hover:text-on-secondary-fixed-variant transition-colors underline-offset-4 hover:underline" href="#">Create an account</a>
+</p>
+</div>
+<!-- Footer Mobile Trust -->
+<div class="lg:hidden flex flex-col items-center space-y-4 pt-4 border-t border-outline-variant/30">
+<p class="text-body-sm font-body-sm text-outline italic text-center">Secured by institutional-grade encryption</p>
+<img alt="NDIC Shield" class="h-6 grayscale opacity-50" data-alt="A detailed digital rendering of the Nigeria Deposit Insurance Corporation emblem, signifying national financial stability. The crest features intricate heraldic designs with vibrant green and gold accents, conveying a sense of authoritative security. The image is clean and professionally lit, styled to integrate seamlessly into a premium fintech login page as a marker of trust and reliability." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAdBCDHHcVF2jlGRxtjgcy6j31qeS0Lv9M1C-_1O-S56mKGbGOZhkBuh1_6PPETLYEp9tkywoPM79_DeYDsGjP7aIVDuyzFtijsb39Uki02IAz7iuea2ip4bT4OMSn61L2_-R1SPhDOv5pQNnaZZMFe-ifOYM0BsAl3QskmSXMv9vsKxRgk82WswSnz3UmeFowMo5KuTgf7tmnpUsk-G8C_1CcFjBd9hn2To0jslTKIQMISlORssSYrBqV6wN3wHPAwuOVGZrVNraQ"/>
+</div>
+</div>
+</section>
+</main>
+<script>
+        function togglePassword() {
+            const input = document.getElementById('password');
+            const icon = document.getElementById('eye-icon');
+            if (input.type === 'password') {
+                input.type = 'text';
+                icon.innerText = 'visibility_off';
+            } else {
+                input.type = 'password';
+                icon.innerText = 'visibility';
+            }
+        }
+
+        // Add a simple subtle mouse tracking effect to the glass card
+        const card = document.querySelector('.glass-card');
+        document.addEventListener('mousemove', (e) => {
+            if (window.innerWidth > 1024) {
+                const rect = card.getBoundingClientRect();
+                const x = e.clientX - rect.left;
+                const y = e.clientY - rect.top;
+                
+                const centerX = rect.width / 2;
+                const centerY = rect.height / 2;
+                
+                const rotateX = (y - centerY) / 50;
+                const rotateY = (centerX - x) / 50;
+                
+                card.style.transform = `perspective(1000px) rotateX(${rotateX}deg) rotateY(${rotateY}deg)`;
+            }
+        });
+
+        document.addEventListener('mouseleave', () => {
+            card.style.transform = `perspective(1000px) rotateX(0deg) rotateY(0deg)`;
+        });
+    </script>
+</body></html>

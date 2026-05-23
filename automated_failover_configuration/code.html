@@ -1,0 +1,420 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Automated Failover Triggers | PayHub Admin</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&amp;family=JetBrains+Mono:wght@500;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<style>
+        body { font-family: 'Inter', sans-serif; -webkit-font-smoothing: antialiased; }
+        .glass { backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); }
+        .material-symbols-outlined { font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24; }
+        .mono { font-family: 'JetBrains Mono', monospace; }
+        .glow-primary { box-shadow: 0 0 20px -5px rgba(98, 0, 238, 0.3); }
+    </style>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                "on-surface-variant": "#494456",
+                "surface-container-highest": "#e5e2e1",
+                "on-secondary": "#ffffff",
+                "surface-dim": "#dcd9d9",
+                "secondary": "#b80049",
+                "on-error-container": "#93000a",
+                "surface-container": "#f0edec",
+                "on-tertiary": "#ffffff",
+                "on-primary-container": "#d0beff",
+                "on-tertiary-fixed-variant": "#802a00",
+                "outline-variant": "#cbc3d9",
+                "on-tertiary-fixed": "#380d00",
+                "surface-container-low": "#f6f3f2",
+                "on-background": "#1c1b1b",
+                "on-tertiary-container": "#ffb79d",
+                "error-container": "#ffdad6",
+                "primary-container": "#6200ee",
+                "on-secondary-container": "#fffbff",
+                "on-primary-fixed": "#22005d",
+                "surface-variant": "#e5e2e1",
+                "on-primary-fixed-variant": "#5300cd",
+                "secondary-container": "#e2165f",
+                "tertiary": "#6f2300",
+                "surface-container-lowest": "#ffffff",
+                "surface-tint": "#6d23f9",
+                "on-secondary-fixed-variant": "#900038",
+                "primary": "#4800b2",
+                "on-surface": "#1c1b1b",
+                "on-secondary-fixed": "#400014",
+                "tertiary-container": "#963200",
+                "surface-bright": "#fcf9f8",
+                "on-primary": "#ffffff",
+                "background": "#fcf9f8",
+                "tertiary-fixed": "#ffdbcf",
+                "inverse-on-surface": "#f3f0ef",
+                "inverse-surface": "#313030",
+                "error": "#ba1a1a",
+                "primary-fixed-dim": "#cfbdff",
+                "tertiary-fixed-dim": "#ffb59a",
+                "surface-container-high": "#ebe7e7",
+                "primary-fixed": "#e8ddff",
+                "outline": "#7a7488",
+                "secondary-fixed": "#ffd9de",
+                "on-error": "#ffffff",
+                "inverse-primary": "#cfbdff",
+                "secondary-fixed-dim": "#ffb2be",
+                "surface": "#fcf9f8"
+            },
+            "borderRadius": {
+                "DEFAULT": "0.25rem",
+                "lg": "0.5rem",
+                "xl": "0.75rem",
+                "full": "9999px"
+            },
+            "spacing": {
+                "card-gap": "20px",
+                "gutter": "16px",
+                "base": "8px",
+                "container-padding": "24px"
+            },
+            "fontFamily": {
+                "tabular-label": ["JetBrains Mono"],
+                "body-lg": ["Inter"],
+                "headline-md": ["Inter"],
+                "body-sm": ["Inter"],
+                "headline-lg": ["Inter"],
+                "display-currency": ["JetBrains Mono"]
+            },
+            "fontSize": {
+                "tabular-label": ["12px", {"lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "500"}],
+                "body-lg": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                "headline-md": ["20px", {"lineHeight": "28px", "fontWeight": "600"}],
+                "body-sm": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                "headline-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "700"}],
+                "display-currency": ["40px", {"lineHeight": "48px", "letterSpacing": "-0.02em", "fontWeight": "700"}]
+            }
+          },
+        },
+      }
+    </script>
+</head>
+<body class="bg-background text-on-background min-h-screen">
+<!-- TopAppBar -->
+<header class="fixed top-0 w-full z-50 bg-surface/80 dark:bg-surface-dim/80 backdrop-blur-xl border-b border-outline-variant/30 shadow-sm flex justify-between items-center px-container-padding h-16">
+<div class="flex items-center gap-4">
+<span class="text-headline-md font-headline-md font-bold text-primary dark:text-primary-fixed">PayHub</span>
+</div>
+<div class="flex items-center gap-6">
+<div class="flex items-center gap-2 bg-surface-container-high px-4 py-1.5 rounded-full">
+<span class="material-symbols-outlined text-primary scale-75" data-icon="account_balance_wallet">account_balance_wallet</span>
+<span class="font-tabular-label text-tabular-label text-primary dark:text-primary-fixed">₦24,500.00</span>
+</div>
+<div class="flex items-center gap-4">
+<button class="material-symbols-outlined p-2 rounded-full hover:bg-surface-container-high transition-colors text-on-surface-variant" data-icon="notifications">notifications</button>
+<button class="material-symbols-outlined p-2 rounded-full hover:bg-surface-container-high transition-colors text-on-surface-variant" data-icon="account_circle">account_circle</button>
+</div>
+</div>
+</header>
+<!-- SideNavBar -->
+<aside class="fixed left-0 top-0 h-full w-[280px] hidden lg:flex flex-col bg-surface-container-low dark:bg-surface-container-lowest border-r border-outline-variant py-8 space-y-2 z-40">
+<div class="px-6 mb-8 mt-12">
+<div class="flex items-center gap-3 p-3 rounded-2xl bg-surface-container-highest/50">
+<img alt="User Profile" class="w-10 h-10 rounded-full bg-primary-container" data-alt="A professional high-fidelity 3D avatar of a young male professional named Alex, with a modern haircut and stylish glasses. The lighting is soft and studio-quality, emphasizing a tech-forward and friendly atmosphere. The background is a subtle gradient of deep purple and magenta, consistent with the PayHub brand identity." src="https://lh3.googleusercontent.com/aida-public/AB6AXuABsru9DGudQYKpFYUBFLGHbj4q-6PKr7dHT5dR4c8T9-Qo8Rhkc2YSEUtMfXRKjYU0iLlg2zsAoxTK4AOKHmsQ7Yn1nvHXr77EyYOT-5AHBPnyEBomk2AWf4M_PnXn3RCdO0d1N812AoUKrApnYB7bMzcYpJEdCD95GTKGef_yc5q6KAwxSrqqGlKOIdpdvczH3IdJJDDh9oEBjeytxq1428BKaLbCCqdHxGjku414TP6OHXAwrWgPXl-JNNsUXxPcZRheMO-HWoU"/>
+<div>
+<h3 class="font-headline-md text-[14px] font-semibold text-on-surface">Alex Johnson</h3>
+<p class="font-body-sm text-[12px] text-on-surface-variant">Verified Account</p>
+</div>
+</div>
+</div>
+<nav class="flex-1 px-2">
+<a class="flex items-center px-4 py-3 text-on-surface-variant hover:bg-surface-container-high rounded-xl mx-4 my-1 cursor-pointer transition-all duration-200" href="#">
+<span class="material-symbols-outlined mr-3" data-icon="dashboard">dashboard</span>
+<span class="font-body-lg text-body-lg">Dashboard</span>
+</a>
+<a class="flex items-center px-4 py-3 text-on-surface-variant hover:bg-surface-container-high rounded-xl mx-4 my-1 cursor-pointer transition-all duration-200" href="#">
+<span class="material-symbols-outlined mr-3" data-icon="smartphone">smartphone</span>
+<span class="font-body-lg text-body-lg">Airtime</span>
+</a>
+<a class="flex items-center px-4 py-3 text-on-surface-variant hover:bg-surface-container-high rounded-xl mx-4 my-1 cursor-pointer transition-all duration-200" href="#">
+<span class="material-symbols-outlined mr-3" data-icon="signal_cellular_alt">signal_cellular_alt</span>
+<span class="font-body-lg text-body-lg">Data</span>
+</a>
+<a class="flex items-center px-4 py-3 text-on-surface-variant hover:bg-surface-container-high rounded-xl mx-4 my-1 cursor-pointer transition-all duration-200" href="#">
+<span class="material-symbols-outlined mr-3" data-icon="electric_bolt">electric_bolt</span>
+<span class="font-body-lg text-body-lg">Electricity</span>
+</a>
+<a class="flex items-center px-4 py-3 text-on-surface-variant hover:bg-surface-container-high rounded-xl mx-4 my-1 cursor-pointer transition-all duration-200" href="#">
+<span class="material-symbols-outlined mr-3" data-icon="tv">tv</span>
+<span class="font-body-lg text-body-lg">Cable TV</span>
+</a>
+<a class="flex items-center px-4 py-3 bg-primary-container text-on-primary-container font-semibold rounded-xl mx-4 my-1 cursor-pointer transition-all duration-200" href="#">
+<span class="material-symbols-outlined mr-3" data-icon="settings">settings</span>
+<span class="font-body-lg text-body-lg">Settings</span>
+</a>
+</nav>
+<div class="px-8 mt-auto">
+<button class="w-full py-3 bg-primary text-on-primary rounded-xl font-semibold shadow-lg hover:bg-primary-container active:scale-95 transition-all">
+                Fund Wallet
+            </button>
+<div class="mt-6 mb-4">
+<a class="flex items-center px-4 py-3 text-on-surface-variant hover:text-error transition-colors" href="#">
+<span class="material-symbols-outlined mr-3" data-icon="logout">logout</span>
+<span class="font-body-lg text-body-lg">Logout</span>
+</a>
+</div>
+</div>
+</aside>
+<!-- Main Canvas -->
+<main class="lg:ml-[280px] pt-24 px-container-padding pb-12 min-h-screen max-w-7xl">
+<!-- Header Section -->
+<div class="flex flex-col md:flex-row md:items-end justify-between mb-10 gap-4">
+<div>
+<nav class="flex items-center gap-2 text-on-surface-variant mb-2">
+<span class="text-body-sm font-body-sm">Settings</span>
+<span class="material-symbols-outlined text-[16px]" data-icon="chevron_right">chevron_right</span>
+<span class="text-body-sm font-body-sm text-primary font-medium">Failover Triggers</span>
+</nav>
+<h1 class="font-headline-lg text-headline-lg text-on-surface">Automated Failover</h1>
+<p class="text-on-surface-variant mt-1">Configure real-time provider switching thresholds for 99.9% uptime.</p>
+</div>
+<!-- Smart Failover Toggle Card -->
+<div class="bg-surface-container-highest/30 glass p-4 rounded-3xl border border-outline-variant flex items-center gap-6">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-full bg-primary-container/10 flex items-center justify-center text-primary">
+<span class="material-symbols-outlined" data-icon="bolt">bolt</span>
+</div>
+<div>
+<p class="font-headline-md text-[14px] leading-tight">Smart Failover</p>
+<p class="text-[12px] text-on-surface-variant">System-wide AI Routing</p>
+</div>
+</div>
+<label class="relative inline-flex items-center cursor-pointer">
+<input checked="" class="sr-only peer" type="checkbox"/>
+<div class="w-14 h-8 bg-surface-container-high peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full rtl:peer-checked:after:-translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[4px] after:start-[4px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-6 after:w-6 after:transition-all peer-checked:bg-primary"></div>
+</label>
+</div>
+</div>
+<!-- Bento Grid Config -->
+<div class="grid grid-cols-1 md:grid-cols-12 gap-card-gap">
+<!-- Threshold Configuration -->
+<div class="md:col-span-8 space-y-card-gap">
+<div class="bg-surface-container-lowest border border-outline-variant/30 rounded-[32px] p-8 shadow-sm">
+<div class="flex items-center justify-between mb-8">
+<h2 class="font-headline-md text-headline-md flex items-center gap-2">
+<span class="material-symbols-outlined text-secondary" data-icon="tune">tune</span>
+                            Trigger Thresholds
+                        </h2>
+<span class="bg-secondary-container/10 text-secondary px-3 py-1 rounded-full text-[12px] font-bold uppercase tracking-wider">High Sensitivity</span>
+</div>
+<div class="grid grid-cols-1 sm:grid-cols-2 gap-8">
+<!-- Latency Trigger -->
+<div class="space-y-4">
+<div class="flex justify-between items-end">
+<div>
+<label class="text-body-sm font-semibold text-on-surface-variant">MAX LATENCY</label>
+<p class="text-[12px] text-on-surface-variant/70">Response time limit before switch</p>
+</div>
+<span class="font-display-currency text-[24px] text-primary">5.0<span class="text-[14px]">s</span></span>
+</div>
+<div class="relative h-2 bg-surface-container rounded-full overflow-hidden">
+<div class="absolute left-0 top-0 h-full bg-primary" style="width: 65%"></div>
+</div>
+<div class="flex justify-between text-[11px] text-on-surface-variant font-medium">
+<span>1s</span>
+<span class="text-primary">Trigger at 5s</span>
+<span>10s</span>
+</div>
+</div>
+<!-- Success Rate Trigger -->
+<div class="space-y-4">
+<div class="flex justify-between items-end">
+<div>
+<label class="text-body-sm font-semibold text-on-surface-variant">MIN SUCCESS RATE</label>
+<p class="text-[12px] text-on-surface-variant/70">Minimum acceptable ratio</p>
+</div>
+<span class="font-display-currency text-[24px] text-secondary">92.5<span class="text-[14px]">%</span></span>
+</div>
+<div class="relative h-2 bg-surface-container rounded-full overflow-hidden">
+<div class="absolute left-0 top-0 h-full bg-secondary" style="width: 80%"></div>
+</div>
+<div class="flex justify-between text-[11px] text-on-surface-variant font-medium">
+<span>100%</span>
+<span class="text-secondary">Trigger at 92.5%</span>
+<span>80%</span>
+</div>
+</div>
+</div>
+<div class="mt-10 pt-8 border-t border-outline-variant/20">
+<div class="flex items-center justify-between mb-4">
+<span class="font-semibold text-on-surface">Auto-Recover Interval</span>
+<span class="mono text-primary font-bold">15 Minutes</span>
+</div>
+<input class="w-full h-1.5 bg-surface-container-high rounded-lg appearance-none cursor-pointer accent-primary" type="range"/>
+<p class="text-[12px] text-on-surface-variant mt-3 italic">Time to wait before attempting to switch back to the primary provider after a failure event.</p>
+</div>
+</div>
+<!-- Active Trigger List -->
+<div class="bg-surface-container-lowest border border-outline-variant/30 rounded-[32px] p-8 shadow-sm">
+<h2 class="font-headline-md text-headline-md mb-6 flex items-center gap-2">
+<span class="material-symbols-outlined text-primary" data-icon="list_alt">list_alt</span>
+                        Active Trigger Log
+                    </h2>
+<div class="space-y-3">
+<!-- Trigger Item 1 -->
+<div class="group flex items-center justify-between p-4 rounded-2xl hover:bg-surface-container transition-all border border-transparent hover:border-outline-variant/20">
+<div class="flex items-center gap-4">
+<div class="w-10 h-10 rounded-xl bg-error-container/10 flex items-center justify-center text-error">
+<span class="material-symbols-outlined" data-icon="warning" style="font-variation-settings: 'FILL' 1;">warning</span>
+</div>
+<div>
+<h4 class="font-semibold text-on-surface">Provider A: Latency Threshold Met</h4>
+<p class="text-body-sm text-on-surface-variant">Switched to Provider B at 14:02:11</p>
+</div>
+</div>
+<div class="text-right">
+<span class="mono text-[14px] block text-on-surface font-bold">6.42s</span>
+<span class="text-[11px] text-on-surface-variant uppercase tracking-tighter">Peak Latency</span>
+</div>
+</div>
+<!-- Trigger Item 2 -->
+<div class="group flex items-center justify-between p-4 rounded-2xl hover:bg-surface-container transition-all border border-transparent hover:border-outline-variant/20">
+<div class="flex items-center gap-4">
+<div class="w-10 h-10 rounded-xl bg-tertiary-container/10 flex items-center justify-center text-tertiary">
+<span class="material-symbols-outlined" data-icon="check_circle">check_circle</span>
+</div>
+<div>
+<h4 class="font-semibold text-on-surface">Auto-Recovery: Provider A</h4>
+<p class="text-body-sm text-on-surface-variant">Restored primary routing at 13:45:00</p>
+</div>
+</div>
+<div class="text-right">
+<span class="mono text-[14px] block text-tertiary font-bold">STABLE</span>
+<span class="text-[11px] text-on-surface-variant uppercase tracking-tighter">Status</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Simulation & Stats Column -->
+<div class="md:col-span-4 space-y-card-gap">
+<!-- Simulation Tool -->
+<div class="bg-primary p-8 rounded-[32px] text-on-primary shadow-xl glow-primary relative overflow-hidden">
+<div class="absolute -right-10 -top-10 w-40 h-40 bg-white/10 rounded-full blur-3xl"></div>
+<div class="relative z-10">
+<h2 class="font-headline-md text-headline-md mb-6 flex items-center gap-2 text-white">
+<span class="material-symbols-outlined" data-icon="science">science</span>
+                            Simulator
+                        </h2>
+<div class="space-y-6">
+<div class="bg-white/10 p-5 rounded-2xl border border-white/20">
+<p class="text-body-sm text-on-primary/70 mb-4 font-medium uppercase tracking-widest text-[10px]">Test Routing Path</p>
+<div class="flex items-center justify-between mb-4">
+<div class="flex flex-col items-center gap-1">
+<div class="w-10 h-10 rounded-full bg-white/20 flex items-center justify-center text-white font-bold text-[12px]">App</div>
+<span class="text-[10px] text-white/50">Origin</span>
+</div>
+<div class="flex-1 h-[1px] border-t border-dashed border-white/30 mx-2 relative">
+<span class="absolute left-1/2 -translate-x-1/2 -top-2 text-[10px] bg-primary px-2">99ms</span>
+</div>
+<div class="flex flex-col items-center gap-1">
+<div class="w-10 h-10 rounded-full bg-secondary flex items-center justify-center text-white animate-pulse">
+<span class="material-symbols-outlined text-[18px]" data-icon="dns">dns</span>
+</div>
+<span class="text-[10px] text-white/50">Provider B</span>
+</div>
+</div>
+<button class="w-full py-3 bg-white text-primary rounded-xl font-bold hover:bg-surface-bright transition-all active:scale-95">Run Load Test</button>
+</div>
+<div class="grid grid-cols-2 gap-4">
+<div class="bg-white/5 p-4 rounded-xl">
+<span class="text-[10px] text-white/50 uppercase block">Sim Errors</span>
+<span class="font-display-currency text-[20px]">0.04%</span>
+</div>
+<div class="bg-white/5 p-4 rounded-xl">
+<span class="text-[10px] text-white/50 uppercase block">Switch Time</span>
+<span class="font-display-currency text-[20px]">24ms</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Provider Status Card -->
+<div class="bg-surface-container-lowest border border-outline-variant/30 rounded-[32px] p-8 shadow-sm">
+<h3 class="font-semibold text-on-surface-variant mb-6 uppercase tracking-widest text-[12px]">Provider Pulse</h3>
+<div class="space-y-6">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-3">
+<div class="w-2 h-2 rounded-full bg-error animate-ping"></div>
+<span class="font-semibold">MTN VTU</span>
+</div>
+<span class="text-error font-bold text-[12px]">FAILOVER</span>
+</div>
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-3">
+<div class="w-2 h-2 rounded-full bg-tertiary"></div>
+<span class="font-semibold">Airtel Direct</span>
+</div>
+<span class="text-tertiary font-bold text-[12px]">HEALTHY</span>
+</div>
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-3">
+<div class="w-2 h-2 rounded-full bg-tertiary"></div>
+<span class="font-semibold">Glo API</span>
+</div>
+<span class="text-tertiary font-bold text-[12px]">HEALTHY</span>
+</div>
+</div>
+<div class="mt-8">
+<img class="w-full h-24 object-cover rounded-2xl opacity-50 grayscale hover:grayscale-0 transition-all duration-700" data-alt="A clean, minimalist vector data visualization showing a smooth rhythmic waveform pattern in a vibrant purple and magenta color scheme. The visual represents real-time network stability and transaction flow, with a soft glowing aesthetic. The background is a crisp white, ensuring a professional light-mode UI feel that emphasizes speed and reliability." src="https://lh3.googleusercontent.com/aida-public/AB6AXuA7HxVNCe5bG_JUYLrIXXamjzsr8Kd1oPSftlhWRltgQsog4ECWT1GLpUjoPTSLab_k-KMsVUfwNRuNt8EQyhkRVPlt9O6qLwTLGvNsCyxXl5uxF2enLfXGn9mT5gOiAJTrk3OHdPqG5R0F7LvvA87hxjlG-HupayhGszDl-VjiLVWtlIEaNIdK33mBom4A4g3Jr7ZUNLXaSsSQnrWU797T0VhBVAiPlsteQdI7QVo41tVkdlXw6Kgi3-ChHouXzKc5uqmCEVSVusU"/>
+</div>
+</div>
+</div>
+</div>
+</main>
+<!-- Footer -->
+<footer class="w-full py-12 bg-surface-container-highest dark:bg-inverse-surface border-t border-outline-variant">
+<div class="flex flex-col md:flex-row justify-between items-center px-container-padding max-w-7xl mx-auto gap-gutter">
+<div class="flex flex-col items-center md:items-start gap-2">
+<span class="font-headline-md text-headline-md font-bold text-on-surface">PayHub</span>
+<p class="font-body-sm text-body-sm text-on-surface-variant">© 2024 PayHub Technologies. Licensed by the Central Bank of Nigeria.</p>
+</div>
+<div class="flex gap-6 mt-6 md:mt-0">
+<a class="font-body-sm text-body-sm text-on-surface-variant hover:text-primary transition-colors" href="#">Terms of Service</a>
+<a class="font-body-sm text-body-sm text-on-surface-variant hover:text-primary transition-colors" href="#">Privacy Policy</a>
+<a class="font-body-sm text-body-sm text-on-surface-variant hover:text-primary transition-colors" href="#">Compliance</a>
+<a class="font-body-sm text-body-sm text-on-surface-variant hover:text-primary transition-colors" href="#">Help Center</a>
+</div>
+</div>
+</footer>
+<script>
+        // Simple interactive demo for range slider updates
+        const range = document.querySelector('input[type="range"]');
+        const intervalText = document.querySelector('.mono.text-primary.font-bold');
+        
+        if(range && intervalText) {
+            range.addEventListener('input', (e) => {
+                const val = e.target.value;
+                const minutes = Math.floor(val / 2) + 1;
+                intervalText.textContent = `${minutes} Minutes`;
+            });
+        }
+
+        // Toggle animation for the simulator
+        const simBtn = document.querySelector('button:contains("Run Load Test")') || document.querySelectorAll('button')[2];
+        if(simBtn) {
+            simBtn.onclick = () => {
+                simBtn.textContent = 'Analyzing...';
+                simBtn.classList.add('opacity-50');
+                setTimeout(() => {
+                    simBtn.textContent = 'Test Complete: Pass';
+                    simBtn.classList.remove('opacity-50');
+                    setTimeout(() => simBtn.textContent = 'Run Load Test', 2000);
+                }, 1500);
+            };
+        }
+    </script>
+</body></html>

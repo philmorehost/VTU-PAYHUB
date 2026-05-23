@@ -1,0 +1,470 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>PayHub AI Assistant Studio</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&amp;family=JetBrains+Mono:wght@500;700&amp;family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "secondary-container": "#e2165f",
+                        "surface-variant": "#e5e2e1",
+                        "surface-dim": "#dcd9d9",
+                        "error": "#ba1a1a",
+                        "surface-container-lowest": "#ffffff",
+                        "primary": "#4800b2",
+                        "on-primary-fixed": "#22005d",
+                        "on-tertiary-fixed-variant": "#802a00",
+                        "inverse-primary": "#cfbdff",
+                        "background": "#fcf9f8",
+                        "tertiary": "#6f2300",
+                        "outline": "#7a7488",
+                        "on-surface": "#1c1b1b",
+                        "on-primary-fixed-variant": "#5300cd",
+                        "on-secondary": "#ffffff",
+                        "secondary": "#b80049",
+                        "tertiary-fixed": "#ffdbcf",
+                        "error-container": "#ffdad6",
+                        "outline-variant": "#cbc3d9",
+                        "on-tertiary-fixed": "#380d00",
+                        "inverse-on-surface": "#f3f0ef",
+                        "secondary-fixed": "#ffd9de",
+                        "on-primary-container": "#d0beff",
+                        "on-error": "#ffffff",
+                        "on-background": "#1c1b1b",
+                        "surface-container-low": "#f6f3f2",
+                        "primary-container": "#6200ee",
+                        "surface-container-highest": "#e5e2e1",
+                        "on-error-container": "#93000a",
+                        "secondary-fixed-dim": "#ffb2be",
+                        "on-tertiary": "#ffffff",
+                        "on-surface-variant": "#494456",
+                        "surface-tint": "#6d23f9",
+                        "surface-container-high": "#ebe7e7",
+                        "tertiary-container": "#963200",
+                        "surface-container": "#f0edec",
+                        "primary-fixed": "#e8ddff",
+                        "on-primary": "#ffffff",
+                        "tertiary-fixed-dim": "#ffb59a",
+                        "on-secondary-container": "#fffbff",
+                        "primary-fixed-dim": "#cfbdff",
+                        "surface": "#fcf9f8",
+                        "inverse-surface": "#313030",
+                        "surface-bright": "#fcf9f8",
+                        "on-tertiary-container": "#ffb79d",
+                        "on-secondary-fixed-variant": "#900038",
+                        "on-secondary-fixed": "#400014"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "2xl": "1.5rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "gutter": "16px",
+                        "base": "8px",
+                        "container-padding": "24px",
+                        "card-gap": "20px"
+                    },
+                    "fontFamily": {
+                        "tabular-label": ["JetBrains Mono"],
+                        "headline-lg-mobile": ["Inter"],
+                        "display-currency": ["JetBrains Mono"],
+                        "headline-md": ["Inter"],
+                        "body-lg": ["Inter"],
+                        "headline-lg": ["Inter"],
+                        "body-sm": ["Inter"]
+                    },
+                    "fontSize": {
+                        "tabular-label": ["12px", {"lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "500"}],
+                        "headline-lg-mobile": ["24px", {"lineHeight": "32px", "fontWeight": "700"}],
+                        "display-currency": ["40px", {"lineHeight": "48px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                        "headline-md": ["20px", {"lineHeight": "28px", "fontWeight": "600"}],
+                        "body-lg": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                        "headline-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "700"}],
+                        "body-sm": ["14px", {"lineHeight": "20px", "fontWeight": "400"}]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        .glass-card {
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.4);
+            box-shadow: 0 8px 32px 0 rgba(98, 0, 238, 0.08);
+        }
+        .custom-scrollbar::-webkit-scrollbar {
+            width: 4px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb {
+            background: #cbc3d9;
+            border-radius: 10px;
+        }
+        input[type="range"] {
+            -webkit-appearance: none;
+            height: 6px;
+            background: #cbc3d9;
+            border-radius: 5px;
+            outline: none;
+        }
+        input[type="range"]::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            width: 18px;
+            height: 18px;
+            background: #6200ee;
+            border-radius: 50%;
+            cursor: pointer;
+            border: 2px solid white;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.2);
+        }
+    </style>
+</head>
+<body class="bg-background text-on-surface font-body-lg min-h-screen">
+<!-- TopNavBar -->
+<header class="flex justify-between items-center w-full px-container-padding h-16 sticky top-0 z-40 bg-surface-container-low shadow-sm border-b border-outline-variant">
+<div class="flex items-center gap-4">
+<span class="text-headline-md font-headline-md font-bold text-primary">PayHub</span>
+<div class="h-6 w-[1px] bg-outline-variant mx-2"></div>
+<h1 class="text-headline-md font-headline-md font-bold text-on-surface">AI Assistant Studio</h1>
+</div>
+<div class="flex items-center gap-container-padding">
+<div class="flex gap-4">
+<button class="material-symbols-outlined text-on-surface-variant hover:bg-surface-container-highest transition-colors duration-200 p-2 rounded-full" data-icon="notifications">notifications</button>
+<button class="material-symbols-outlined text-on-surface-variant hover:bg-surface-container-highest transition-colors duration-200 p-2 rounded-full" data-icon="help_outline">help_outline</button>
+</div>
+<img alt="Administrator Profile" class="w-10 h-10 rounded-full border-2 border-primary" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAYjdwrT4s48D3MbePgRYlR6tiXwlycW8LlsXyHwEChPEX3WhGZ7FPmqxj4yen1UFYpe3_i_OG_eahQYjPYmq8iy83jAoj4_qzq72CcoanavPFgs8O07-acGHwUmYTPK8ggyE0mE2d2kM7gKGKd37wRGXQAoyu-VwAfPKsqUIE_SAUoaaUcKxnShltlwVWCJ9YaqGMCdBwln38dB9xM4d6fWrQHRGP1GbMaUK6m_2mGxv1iCT-c8oHD-RW7KS35mmBIGT5E6mifnjA"/>
+</div>
+</header>
+<div class="flex h-[calc(100vh-64px)] overflow-hidden">
+<!-- SideNavBar -->
+<nav class="hidden md:flex flex-col h-full py-base px-4 gap-2 fixed left-0 h-screen w-72 bg-surface border-r border-outline-variant shadow-md">
+<div class="px-2 py-4 mb-4">
+<div class="flex items-center gap-3">
+<div class="bg-primary-container p-2 rounded-xl">
+<span class="material-symbols-outlined text-on-primary-container" data-icon="smart_toy">smart_toy</span>
+</div>
+<div>
+<p class="font-headline-md text-primary font-black">PayHub Console</p>
+<p class="text-body-sm text-on-surface-variant">Enterprise Admin</p>
+</div>
+</div>
+</div>
+<!-- Main Nav Items -->
+<a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant hover:bg-surface-container-high transition-all rounded-xl" href="#">
+<span class="material-symbols-outlined" data-icon="dashboard">dashboard</span>
+<span class="font-body-sm">Dashboard</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant hover:bg-surface-container-high transition-all rounded-xl" href="#">
+<span class="material-symbols-outlined" data-icon="receipt_long">receipt_long</span>
+<span class="font-body-sm">Transactions</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 bg-primary-container text-on-primary-container font-bold rounded-xl scale-95 transition-transform duration-150" href="#">
+<span class="material-symbols-outlined" data-icon="smart_toy" style="font-variation-settings: 'FILL' 1;">smart_toy</span>
+<span class="font-body-sm">AI Assistant</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant hover:bg-surface-container-high transition-all rounded-xl" href="#">
+<span class="material-symbols-outlined" data-icon="group">group</span>
+<span class="font-body-sm">Users</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant hover:bg-surface-container-high transition-all rounded-xl" href="#">
+<span class="material-symbols-outlined" data-icon="settings_input_component">settings_input_component</span>
+<span class="font-body-sm">Services</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant hover:bg-surface-container-high transition-all rounded-xl" href="#">
+<span class="material-symbols-outlined" data-icon="shield">shield</span>
+<span class="font-body-sm">Security</span>
+</a>
+<div class="mt-auto pt-4 border-t border-outline-variant flex flex-col gap-2">
+<button class="bg-secondary-container text-on-secondary px-4 py-3 rounded-xl font-bold flex items-center justify-center gap-2 hover:opacity-90 transition-all">
+<span class="material-symbols-outlined" data-icon="bolt">bolt</span>
+                    Upgrade Support Plan
+                </button>
+<a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant hover:bg-surface-container-high transition-all rounded-xl" href="#">
+<span class="material-symbols-outlined" data-icon="settings">settings</span>
+<span class="font-body-sm">Settings</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant hover:bg-surface-container-high transition-all rounded-xl" href="#">
+<span class="material-symbols-outlined" data-icon="logout">logout</span>
+<span class="font-body-sm">Logout</span>
+</a>
+</div>
+</nav>
+<!-- Main Content Area -->
+<main class="flex-1 md:ml-72 flex flex-col lg:flex-row h-full overflow-hidden">
+<!-- Config & Dashboard Scrollable -->
+<div class="flex-1 overflow-y-auto p-container-padding custom-scrollbar">
+<header class="mb-8">
+<h2 class="font-headline-lg text-headline-lg text-on-surface mb-1">AI Assistant Studio</h2>
+<p class="text-body-lg text-on-surface-variant">Train, configure, and monitor your intelligent support agent.</p>
+</header>
+<div class="grid grid-cols-1 xl:grid-cols-2 gap-card-gap mb-card-gap">
+<!-- Sentiment Analytics -->
+<div class="glass-card p-6 rounded-2xl flex items-center justify-between col-span-full">
+<div class="flex gap-8">
+<div>
+<p class="text-body-sm text-on-surface-variant mb-1">User Satisfaction</p>
+<div class="flex items-end gap-2">
+<span class="font-display-currency text-display-currency text-primary">92%</span>
+<span class="text-secondary font-bold mb-2 flex items-center"><span class="material-symbols-outlined text-sm" data-icon="trending_up">trending_up</span> +2.4%</span>
+</div>
+</div>
+<div class="w-[1px] bg-outline-variant"></div>
+<div>
+<p class="text-body-sm text-on-surface-variant mb-1">Resolution Rate</p>
+<div class="flex items-end gap-2">
+<span class="font-display-currency text-display-currency text-on-surface">87.5%</span>
+<span class="text-on-surface-variant text-tabular-label mb-2">34.2k tickets</span>
+</div>
+</div>
+</div>
+<div class="hidden sm:block h-16 w-32 bg-primary/10 rounded-xl relative overflow-hidden">
+<!-- SVG Placeholder for mini chart -->
+<div class="absolute bottom-0 left-0 w-full h-8 bg-gradient-to-t from-primary/20 to-transparent"></div>
+<div class="flex items-end h-full w-full gap-1 p-2">
+<div class="w-2 h-[40%] bg-primary rounded-t"></div>
+<div class="w-2 h-[60%] bg-primary rounded-t"></div>
+<div class="w-2 h-[55%] bg-primary rounded-t"></div>
+<div class="w-2 h-[80%] bg-primary rounded-t"></div>
+<div class="w-2 h-[75%] bg-primary rounded-t"></div>
+<div class="w-2 h-[95%] bg-primary rounded-t"></div>
+</div>
+</div>
+</div>
+<!-- AI Model Config -->
+<div class="glass-card p-6 rounded-2xl">
+<div class="flex items-center gap-3 mb-6">
+<span class="material-symbols-outlined text-primary" data-icon="tune">tune</span>
+<h3 class="font-headline-md text-headline-md">AI Model Config</h3>
+</div>
+<div class="space-y-6">
+<div>
+<label class="text-body-sm font-bold text-on-surface-variant mb-3 block">Base Model Architecture</label>
+<div class="flex p-1 bg-surface-container rounded-xl border border-outline-variant">
+<button class="flex-1 py-2 px-4 rounded-lg bg-white shadow-sm font-bold text-primary transition-all">DeepSeek-V3</button>
+<button class="flex-1 py-2 px-4 rounded-lg text-on-surface-variant hover:bg-white/50 transition-all">PayHub-Custom-LLM</button>
+</div>
+</div>
+<div>
+<div class="flex justify-between mb-2">
+<label class="text-body-sm font-bold text-on-surface-variant">Temperature (Creative vs Precise)</label>
+<span class="font-tabular-label text-primary">0.7</span>
+</div>
+<input class="w-full" max="1" min="0" step="0.1" type="range" value="0.7"/>
+<div class="flex justify-between mt-1 text-[10px] text-on-surface-variant uppercase tracking-wider">
+<span>Precise</span>
+<span>Creative</span>
+</div>
+</div>
+<div>
+<div class="flex justify-between mb-2">
+<label class="text-body-sm font-bold text-on-surface-variant">Top-P Sampling</label>
+<span class="font-tabular-label text-primary">0.9</span>
+</div>
+<input class="w-full" max="1" min="0" step="0.05" type="range" value="0.9"/>
+</div>
+</div>
+</div>
+<!-- Core Logic & Intent -->
+<div class="glass-card p-6 rounded-2xl">
+<div class="flex items-center justify-between mb-6">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-primary" data-icon="schema">schema</span>
+<h3 class="font-headline-md text-headline-md">Core Logic &amp; Intents</h3>
+</div>
+<button class="text-primary hover:bg-primary/5 p-2 rounded-full material-symbols-outlined" data-icon="add_circle">add_circle</button>
+</div>
+<div class="space-y-3">
+<div class="flex items-center justify-between p-3 bg-surface-container-lowest border border-outline-variant rounded-xl hover:border-primary transition-colors cursor-pointer">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-secondary" data-icon="account_balance_wallet">account_balance_wallet</span>
+<span class="font-body-sm font-bold">Check Wallet Balance</span>
+</div>
+<span class="material-symbols-outlined text-on-surface-variant" data-icon="chevron_right">chevron_right</span>
+</div>
+<div class="flex items-center justify-between p-3 bg-surface-container-lowest border border-outline-variant rounded-xl hover:border-primary transition-colors cursor-pointer">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-error" data-icon="report_problem">report_problem</span>
+<span class="font-body-sm font-bold">Resolve Failed TXN</span>
+</div>
+<span class="material-symbols-outlined text-on-surface-variant" data-icon="chevron_right">chevron_right</span>
+</div>
+<div class="flex items-center justify-between p-3 bg-surface-container-lowest border border-outline-variant rounded-xl hover:border-primary transition-colors cursor-pointer">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-primary" data-icon="phone_android">phone_android</span>
+<span class="font-body-sm font-bold">Buy Airtime Prompt</span>
+</div>
+<span class="material-symbols-outlined text-on-surface-variant" data-icon="chevron_right">chevron_right</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Knowledge Base Integration -->
+<section class="glass-card p-6 rounded-2xl mb-8">
+<div class="flex items-center justify-between mb-6">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-primary" data-icon="database">database</span>
+<h3 class="font-headline-md text-headline-md">Knowledge Base Integration</h3>
+</div>
+<button class="bg-primary text-white px-4 py-2 rounded-lg text-body-sm font-bold flex items-center gap-2">
+<span class="material-symbols-outlined text-sm" data-icon="sync">sync</span>
+                            Sync All Sources
+                        </button>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4">
+<!-- Data Source 1 -->
+<div class="p-4 rounded-xl border border-outline-variant bg-surface-container-lowest flex flex-col gap-3 relative overflow-hidden group">
+<div class="absolute top-0 right-0 p-2 opacity-20 group-hover:opacity-100 transition-opacity">
+<span class="material-symbols-outlined text-primary" data-icon="settings">settings</span>
+</div>
+<div class="flex items-start gap-3">
+<div class="w-10 h-10 rounded-lg bg-tertiary-fixed flex items-center justify-center">
+<span class="material-symbols-outlined text-tertiary" data-icon="api">api</span>
+</div>
+<div>
+<p class="font-bold text-body-sm">DataGifting API Specs</p>
+<p class="text-tabular-label text-on-surface-variant uppercase">REST API • JSON</p>
+</div>
+</div>
+<div class="mt-auto flex items-center justify-between">
+<div class="flex items-center gap-1.5 text-secondary">
+<span class="w-2 h-2 rounded-full bg-secondary"></span>
+<span class="text-tabular-label font-bold">Synced 2m ago</span>
+</div>
+<span class="text-tabular-label text-on-surface-variant">4.2MB</span>
+</div>
+</div>
+<!-- Data Source 2 -->
+<div class="p-4 rounded-xl border border-outline-variant bg-surface-container-lowest flex flex-col gap-3 group">
+<div class="flex items-start gap-3">
+<div class="w-10 h-10 rounded-lg bg-primary-fixed flex items-center justify-center">
+<span class="material-symbols-outlined text-primary" data-icon="description">description</span>
+</div>
+<div>
+<p class="font-bold text-body-sm">VTPass User Guide</p>
+<p class="text-tabular-label text-on-surface-variant uppercase">Documentation • PDF</p>
+</div>
+</div>
+<div class="mt-auto flex items-center justify-between">
+<div class="flex items-center gap-1.5 text-secondary">
+<span class="w-2 h-2 rounded-full bg-secondary"></span>
+<span class="text-tabular-label font-bold">Synced 1h ago</span>
+</div>
+<span class="text-tabular-label text-on-surface-variant">12.8MB</span>
+</div>
+</div>
+<!-- Data Source 3 -->
+<div class="p-4 rounded-xl border border-outline-variant bg-surface-container-lowest flex flex-col gap-3 group">
+<div class="flex items-start gap-3">
+<div class="w-10 h-10 rounded-lg bg-secondary-fixed flex items-center justify-center">
+<span class="material-symbols-outlined text-secondary" data-icon="question_answer">question_answer</span>
+</div>
+<div>
+<p class="font-bold text-body-sm">ClubKonnect FAQs</p>
+<p class="text-tabular-label text-on-surface-variant uppercase">Knowledgebase • Web</p>
+</div>
+</div>
+<div class="mt-auto flex items-center justify-between">
+<div class="flex items-center gap-1.5 text-error">
+<span class="material-symbols-outlined text-sm" data-icon="warning">warning</span>
+<span class="text-tabular-label font-bold">Outdated</span>
+</div>
+<span class="text-tabular-label text-on-surface-variant">215 items</span>
+</div>
+</div>
+</div>
+</section>
+</div>
+<!-- Live Playground (Chat Window) -->
+<aside class="w-full lg:w-[400px] xl:w-[450px] bg-white border-l border-outline-variant flex flex-col shadow-2xl relative z-10">
+<div class="p-container-padding border-b border-outline-variant flex justify-between items-center bg-surface-container-low">
+<div class="flex items-center gap-3">
+<div class="w-3 h-3 rounded-full bg-secondary animate-pulse"></div>
+<h3 class="font-bold text-on-surface">Live Playground</h3>
+</div>
+<div class="flex gap-2">
+<button class="p-2 hover:bg-surface-container-highest rounded-lg material-symbols-outlined text-on-surface-variant" data-icon="restart_alt">restart_alt</button>
+<button class="p-2 hover:bg-surface-container-highest rounded-lg material-symbols-outlined text-on-surface-variant" data-icon="more_vert">more_vert</button>
+</div>
+</div>
+<!-- Chat Body -->
+<div class="flex-1 overflow-y-auto p-container-padding space-y-6 custom-scrollbar bg-surface/30">
+<div class="flex flex-col items-center py-8 text-center">
+<div class="w-16 h-16 bg-primary-container rounded-3xl flex items-center justify-center mb-4">
+<span class="material-symbols-outlined text-3xl text-on-primary-container" data-icon="smart_toy">smart_toy</span>
+</div>
+<p class="font-bold text-on-surface">PayHub AI Assistant</p>
+<p class="text-body-sm text-on-surface-variant max-w-[240px]">Test your training data and core logic in real-time before pushing to production.</p>
+</div>
+<!-- Bot Message -->
+<div class="flex items-start gap-3">
+<div class="w-8 h-8 rounded-full bg-primary flex items-center justify-center flex-shrink-0">
+<span class="material-symbols-outlined text-white text-sm" data-icon="smart_toy">smart_toy</span>
+</div>
+<div class="bg-primary-fixed p-4 rounded-2xl rounded-tl-none shadow-sm max-w-[85%]">
+<p class="text-body-sm text-on-primary-fixed">Hello Admin! I'm currently running on <strong>DeepSeek-V3</strong>. How can I help you test the fintech flows today?</p>
+<span class="text-[10px] text-primary/60 font-bold mt-2 block">LATENCY: 42ms</span>
+</div>
+</div>
+<!-- User Message -->
+<div class="flex items-start gap-3 justify-end">
+<div class="bg-secondary p-4 rounded-2xl rounded-tr-none shadow-sm max-w-[85%]">
+<p class="text-body-sm text-white">How do I resolve a failed cable TV subscription?</p>
+</div>
+<img alt="Admin" class="w-8 h-8 rounded-full flex-shrink-0 border border-secondary" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDk05DR-KNQOfDKhCCyOinvzoA3glk0X8ka3jTmIGlJ4rNrCoMLKavl8eJGVv6zNCNNLdxehR-k9bl2BQy-sD77FcJFDsocCJpTlD40rJzmF282ieLaOPUaA5gaCYBYCzd9rv1Bn83FLir2VKSkDeHb5_cUvw2SBuD9FAJgU7aQ0D1zywKFrfyk43Rd9vPb1QGAgaTXzYLW8FdXnl1RVBnvO__Fxl6nwynpld1eBuUZPgZMjgCPKdpUCMQNYh0geV7zdsa2Ed7NIYE"/>
+</div>
+<!-- Bot Message -->
+<div class="flex items-start gap-3">
+<div class="w-8 h-8 rounded-full bg-primary flex items-center justify-center flex-shrink-0">
+<span class="material-symbols-outlined text-white text-sm" data-icon="smart_toy">smart_toy</span>
+</div>
+<div class="bg-primary-fixed p-4 rounded-2xl rounded-tl-none shadow-sm max-w-[85%]">
+<div class="flex items-center gap-2 mb-2">
+<span class="material-symbols-outlined text-secondary text-xs" data-icon="bolt">bolt</span>
+<span class="text-[10px] font-bold text-secondary uppercase tracking-widest">Intent: Resolve Failed TXN</span>
+</div>
+<p class="text-body-sm text-on-primary-fixed">To resolve a failed Cable TV transaction, please provide the <strong>Transaction ID</strong> or the <strong>Smartcard Number</strong>. I can then verify the status with VTPass and initiate a refund or re-query.</p>
+<div class="mt-3 flex flex-wrap gap-2">
+<button class="px-3 py-1 bg-white/50 border border-primary/20 rounded-full text-[11px] font-bold text-primary hover:bg-white transition-colors">Provide Smartcard</button>
+<button class="px-3 py-1 bg-white/50 border border-primary/20 rounded-full text-[11px] font-bold text-primary hover:bg-white transition-colors">Check History</button>
+</div>
+</div>
+</div>
+</div>
+<!-- Chat Input -->
+<div class="p-container-padding border-t border-outline-variant bg-white">
+<div class="relative">
+<input class="w-full h-14 pl-4 pr-16 rounded-2xl border border-outline-variant focus:border-primary focus:ring-2 focus:ring-primary/20 outline-none transition-all" placeholder="Type a message to test..." type="text"/>
+<div class="absolute right-2 top-2 flex gap-1">
+<button class="w-10 h-10 flex items-center justify-center text-on-surface-variant hover:bg-surface-container rounded-xl transition-all">
+<span class="material-symbols-outlined" data-icon="mic">mic</span>
+</button>
+<button class="w-10 h-10 flex items-center justify-center bg-primary text-white rounded-xl shadow-lg shadow-primary/30 hover:scale-105 transition-all">
+<span class="material-symbols-outlined" data-icon="send">send</span>
+</button>
+</div>
+</div>
+<p class="text-[10px] text-on-surface-variant text-center mt-3 uppercase tracking-tighter opacity-60">Preview Mode: Changes in training data apply immediately here.</p>
+</div>
+</aside>
+</main>
+</div>
+<!-- Floating Quick Actions (Mobile/Contextual) -->
+<div class="fixed bottom-6 right-6 lg:hidden flex flex-col gap-4">
+<button class="w-14 h-14 rounded-full bg-secondary text-white shadow-2xl flex items-center justify-center hover:scale-110 transition-transform">
+<span class="material-symbols-outlined text-3xl" data-icon="chat">chat</span>
+</button>
+</div>
+</body></html>

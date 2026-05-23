@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0, viewport-fit=cover" name="viewport"/>
+<title>Emergency Gateway Control</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@500;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .glass-card {
+            background: rgba(252, 249, 248, 0.8);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+        }
+        .drag-handle {
+            cursor: grab;
+        }
+        .drag-handle:active {
+            cursor: grabbing;
+        }
+        /* Custom Toggle Switch */
+        .toggle-checkbox:checked + .toggle-label {
+            background-color: #4800b2;
+        }
+        .toggle-checkbox:checked + .toggle-label .toggle-dot {
+            transform: translateX(100%);
+        }
+    </style>
+<!-- Tailwind Theme Config -->
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-tertiary-fixed-variant": "#802a00",
+                        "surface-container-highest": "#e5e2e1",
+                        "on-tertiary-fixed": "#380d00",
+                        "on-primary": "#ffffff",
+                        "on-background": "#1c1b1b",
+                        "background": "#fcf9f8",
+                        "primary-fixed-dim": "#cfbdff",
+                        "inverse-on-surface": "#f3f0ef",
+                        "surface-tint": "#6d23f9",
+                        "on-tertiary": "#ffffff",
+                        "error": "#ba1a1a",
+                        "inverse-primary": "#cfbdff",
+                        "on-secondary-container": "#fffbff",
+                        "secondary-fixed": "#ffd9de",
+                        "inverse-surface": "#313030",
+                        "tertiary-fixed": "#ffdbcf",
+                        "tertiary-container": "#963200",
+                        "on-surface": "#1c1b1b",
+                        "tertiary-fixed-dim": "#ffb59a",
+                        "surface": "#fcf9f8",
+                        "secondary-container": "#e2165f",
+                        "surface-container-low": "#f6f3f2",
+                        "error-container": "#ffdad6",
+                        "surface-container-high": "#ebe7e7",
+                        "secondary": "#b80049",
+                        "on-surface-variant": "#494456",
+                        "on-primary-fixed-variant": "#5300cd",
+                        "on-secondary-fixed-variant": "#900038",
+                        "on-secondary": "#ffffff",
+                        "outline-variant": "#cbc3d9",
+                        "on-primary-container": "#d0beff",
+                        "tertiary": "#6f2300",
+                        "secondary-fixed-dim": "#ffb2be",
+                        "on-secondary-fixed": "#400014",
+                        "primary-container": "#6200ee",
+                        "primary-fixed": "#e8ddff",
+                        "surface-dim": "#dcd9d9",
+                        "outline": "#7a7488",
+                        "on-tertiary-container": "#ffb79d",
+                        "on-error-container": "#93000a",
+                        "on-error": "#ffffff",
+                        "surface-container": "#f0edec",
+                        "on-primary-fixed": "#22005d",
+                        "surface-container-lowest": "#ffffff",
+                        "surface-bright": "#fcf9f8",
+                        "primary": "#4800b2",
+                        "surface-variant": "#e5e2e1"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "gutter": "16px",
+                        "card-gap": "20px",
+                        "container-padding": "24px",
+                        "base": "8px"
+                    },
+                    "fontFamily": {
+                        "body-lg": ["Inter"],
+                        "headline-lg-mobile": ["Inter"],
+                        "body-sm": ["Inter"],
+                        "display-currency": ["JetBrains Mono"],
+                        "headline-md": ["Inter"],
+                        "tabular-label": ["JetBrains Mono"],
+                        "headline-lg": ["Inter"]
+                    },
+                    "fontSize": {
+                        "body-lg": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                        "headline-lg-mobile": ["24px", {"lineHeight": "32px", "fontWeight": "700"}],
+                        "body-sm": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                        "display-currency": ["40px", {"lineHeight": "48px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                        "headline-md": ["20px", {"lineHeight": "28px", "fontWeight": "600"}],
+                        "tabular-label": ["12px", {"lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "500"}],
+                        "headline-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "700"}]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background text-on-background font-body-sm overflow-x-hidden pb-24">
+<!-- Top App Bar -->
+<header class="flex justify-between items-center w-full px-gutter h-16 sticky top-0 z-50 bg-surface/80 dark:bg-surface-dim/80 backdrop-blur-md shadow-sm">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-full bg-primary-container flex items-center justify-center overflow-hidden">
+<img alt="Admin" class="w-full h-full object-cover" data-alt="A professional studio portrait of a modern tech administrator with a friendly yet authoritative expression. The background is a soft, blurred office environment with cool blue and purple lighting that matches a premium fintech application aesthetic. The lighting is high-key and professional, emphasizing a clean and high-trust corporate identity." src="https://lh3.googleusercontent.com/aida-public/AB6AXuARtSKsfXwC_RwbYBrj-1vVAn_IbOeYRjulqGnXyFsmmEySb0BV2Uo2k0yUQqOxK8PSMB701AlyG6EZubY7S05pSgWFP3NwpIpZWF78CeUOR_x-Rm56MM8OuhDOkHYoe06_PG_QLKff7iFbyWfVo-nhWOu07Ul6utlHSw8ShXTEmU0h6CWt_AGrEM3paEzd_u8EgVu6aXe8OL8Zez3Qv67LDEVaNsDtMKfu05Yv2mndZ-IUU9_NyUuDhyygI4r-hRD1usRUknI7rXw"/>
+</div>
+<h1 class="font-headline-md text-headline-md font-bold text-primary">PayHub Admin</h1>
+</div>
+<button class="w-10 h-10 flex items-center justify-center rounded-full hover:bg-surface-container-high transition-colors active:scale-95 duration-200">
+<span class="material-symbols-outlined text-primary">settings</span>
+</button>
+</header>
+<main class="px-gutter pt-6 space-y-6 max-w-lg mx-auto">
+<!-- System Status Summary -->
+<section class="grid grid-cols-2 gap-card-gap">
+<div class="bg-surface-container-lowest p-4 rounded-xl shadow-sm border border-outline-variant/30">
+<p class="text-on-surface-variant font-medium text-xs mb-1">Global Health</p>
+<div class="flex items-center gap-2">
+<span class="w-2.5 h-2.5 rounded-full bg-green-500 animate-pulse"></span>
+<span class="font-tabular-label text-tabular-label text-on-surface">99.8% READY</span>
+</div>
+</div>
+<div class="bg-surface-container-lowest p-4 rounded-xl shadow-sm border border-outline-variant/30">
+<p class="text-on-surface-variant font-medium text-xs mb-1">Active Failover</p>
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-secondary text-sm" style="font-variation-settings: 'FILL' 1;">shield</span>
+<span class="font-tabular-label text-tabular-label text-on-surface">AUTO-ON</span>
+</div>
+</div>
+</section>
+<!-- Global Control Card -->
+<section class="bg-primary-container p-5 rounded-2xl shadow-xl text-on-primary">
+<div class="flex justify-between items-center mb-4">
+<div>
+<h2 class="font-headline-md text-headline-md font-bold">Global Failover</h2>
+<p class="text-on-primary-container/80 text-xs">Automatic routing on gateway failure</p>
+</div>
+<div class="relative inline-block w-12 mr-2 align-middle select-none">
+<input checked="" class="toggle-checkbox absolute block w-6 h-6 rounded-full bg-white border-4 appearance-none cursor-pointer transition-transform duration-300 ease-in-out" id="global-failover" name="toggle" type="checkbox"/>
+<label class="toggle-label block overflow-hidden h-6 rounded-full bg-primary-fixed-dim/40 cursor-pointer transition-colors duration-300" for="global-failover"></label>
+</div>
+</div>
+<div class="flex items-center gap-3 bg-white/10 p-3 rounded-lg backdrop-blur-sm">
+<span class="material-symbols-outlined text-on-primary">bolt</span>
+<span class="font-body-sm text-on-primary">System is currently prioritizing <strong>DataGifting</strong></span>
+</div>
+</section>
+<!-- API Provider Routing List -->
+<section class="space-y-4">
+<div class="flex justify-between items-center">
+<h3 class="font-headline-md text-headline-md text-on-surface">API Gateways</h3>
+<span class="text-xs text-outline font-medium px-2 py-1 bg-surface-container-high rounded-full">Drag to Prioritize</span>
+</div>
+<div class="space-y-3" id="gateway-list">
+<!-- Provider 1: DataGifting -->
+<div class="glass-card border border-outline-variant/50 p-4 rounded-2xl flex flex-col gap-3 shadow-sm hover:shadow-md transition-shadow">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-3">
+<div class="drag-handle p-2 text-outline-variant">
+<span class="material-symbols-outlined">drag_indicator</span>
+</div>
+<div>
+<h4 class="font-body-lg text-body-lg font-bold text-on-surface">DataGifting</h4>
+<span class="text-xs text-outline">Primary Routing</span>
+</div>
+</div>
+<div class="relative inline-block w-10 align-middle select-none">
+<input checked="" class="toggle-checkbox absolute block w-5 h-5 rounded-full bg-white border-4 appearance-none cursor-pointer transition-transform" id="dg-toggle" name="dg" type="checkbox"/>
+<label class="toggle-label block overflow-hidden h-5 rounded-full bg-outline-variant cursor-pointer" for="dg-toggle"></label>
+</div>
+</div>
+<div class="flex items-center justify-between px-2 py-1 bg-surface-container-low rounded-lg">
+<div class="flex flex-col">
+<span class="text-[10px] text-outline uppercase tracking-wider font-bold">Latency</span>
+<span class="font-tabular-label text-tabular-label text-green-600">124ms</span>
+</div>
+<div class="flex flex-col items-end">
+<span class="text-[10px] text-outline uppercase tracking-wider font-bold">Success (5m)</span>
+<span class="font-tabular-label text-tabular-label text-on-surface">99.2%</span>
+</div>
+</div>
+</div>
+<!-- Provider 2: VTPass -->
+<div class="glass-card border border-outline-variant/50 p-4 rounded-2xl flex flex-col gap-3 shadow-sm hover:shadow-md transition-shadow">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-3">
+<div class="drag-handle p-2 text-outline-variant">
+<span class="material-symbols-outlined">drag_indicator</span>
+</div>
+<div>
+<h4 class="font-body-lg text-body-lg font-bold text-on-surface">VTPass</h4>
+<span class="text-xs text-outline">Secondary Backup</span>
+</div>
+</div>
+<div class="relative inline-block w-10 align-middle select-none">
+<input checked="" class="toggle-checkbox absolute block w-5 h-5 rounded-full bg-white border-4 appearance-none cursor-pointer transition-transform" id="vt-toggle" name="vt" type="checkbox"/>
+<label class="toggle-label block overflow-hidden h-5 rounded-full bg-outline-variant cursor-pointer" for="vt-toggle"></label>
+</div>
+</div>
+<div class="flex items-center justify-between px-2 py-1 bg-surface-container-low rounded-lg">
+<div class="flex flex-col">
+<span class="text-[10px] text-outline uppercase tracking-wider font-bold">Latency</span>
+<span class="font-tabular-label text-tabular-label text-orange-500">452ms</span>
+</div>
+<div class="flex flex-col items-end">
+<span class="text-[10px] text-outline uppercase tracking-wider font-bold">Success (5m)</span>
+<span class="font-tabular-label text-tabular-label text-on-surface">94.8%</span>
+</div>
+</div>
+</div>
+<!-- Provider 3: ClubKonnect -->
+<div class="glass-card border border-outline-variant/50 p-4 rounded-2xl flex flex-col gap-3 shadow-sm opacity-80 grayscale-[0.2]">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-3">
+<div class="drag-handle p-2 text-outline-variant">
+<span class="material-symbols-outlined">drag_indicator</span>
+</div>
+<div>
+<h4 class="font-body-lg text-body-lg font-bold text-on-surface">ClubKonnect</h4>
+<span class="text-xs text-outline">Standby Mode</span>
+</div>
+</div>
+<div class="relative inline-block w-10 align-middle select-none">
+<input class="toggle-checkbox absolute block w-5 h-5 rounded-full bg-white border-4 appearance-none cursor-pointer transition-transform" id="ck-toggle" name="ck" type="checkbox"/>
+<label class="toggle-label block overflow-hidden h-5 rounded-full bg-outline-variant cursor-pointer" for="ck-toggle"></label>
+</div>
+</div>
+<div class="flex items-center justify-between px-2 py-1 bg-surface-container-low rounded-lg">
+<div class="flex flex-col">
+<span class="text-[10px] text-outline uppercase tracking-wider font-bold">Latency</span>
+<span class="font-tabular-label text-tabular-label text-outline">-- ms</span>
+</div>
+<div class="flex flex-col items-end">
+<span class="text-[10px] text-outline uppercase tracking-wider font-bold">Success (5m)</span>
+<span class="font-tabular-label text-tabular-label text-outline">Inactive</span>
+</div>
+</div>
+</div>
+<!-- Provider 4: Shago -->
+<div class="glass-card border border-outline-variant/50 p-4 rounded-2xl flex flex-col gap-3 shadow-sm hover:shadow-md transition-shadow">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-3">
+<div class="drag-handle p-2 text-outline-variant">
+<span class="material-symbols-outlined">drag_indicator</span>
+</div>
+<div>
+<h4 class="font-body-lg text-body-lg font-bold text-on-surface">Shago</h4>
+<span class="text-xs text-outline">Last Resort</span>
+</div>
+</div>
+<div class="relative inline-block w-10 align-middle select-none">
+<input checked="" class="toggle-checkbox absolute block w-5 h-5 rounded-full bg-white border-4 appearance-none cursor-pointer transition-transform" id="sg-toggle" name="sg" type="checkbox"/>
+<label class="toggle-label block overflow-hidden h-5 rounded-full bg-outline-variant cursor-pointer" for="sg-toggle"></label>
+</div>
+</div>
+<div class="flex items-center justify-between px-2 py-1 bg-surface-container-low rounded-lg">
+<div class="flex flex-col">
+<span class="text-[10px] text-outline uppercase tracking-wider font-bold">Latency</span>
+<span class="font-tabular-label text-tabular-label text-green-600">188ms</span>
+</div>
+<div class="flex flex-col items-end">
+<span class="text-[10px] text-outline uppercase tracking-wider font-bold">Success (5m)</span>
+<span class="font-tabular-label text-tabular-label text-on-surface">98.5%</span>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Danger Zone Prompt -->
+<button class="w-full py-4 px-6 bg-error text-on-error rounded-xl font-headline-md text-headline-md font-bold flex items-center justify-center gap-2 active:scale-95 transition-transform shadow-lg shadow-error/20" onclick="openModal()">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">warning</span>
+            Force Emergency Reset
+        </button>
+</main>
+<!-- Bottom Nav Bar -->
+<nav class="fixed bottom-0 left-0 w-full z-50 flex justify-around items-center px-4 py-2 pb-safe bg-surface/90 dark:bg-surface-container-lowest/90 backdrop-blur-xl border-t border-outline-variant/30 shadow-[0_-4px_12px_rgba(62,0,238,0.08)]">
+<a class="flex flex-col items-center justify-center text-on-surface-variant transition-all hover:bg-surface-container-low p-2 rounded-xl" href="#">
+<span class="material-symbols-outlined">monitoring</span>
+<span class="font-body-sm text-body-sm">Health</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant transition-all hover:bg-surface-container-low p-2 rounded-xl" href="#">
+<span class="material-symbols-outlined">manage_accounts</span>
+<span class="font-body-sm text-body-sm">Users</span>
+</a>
+<a class="flex flex-col items-center justify-center text-secondary bg-secondary-fixed/20 rounded-full px-4 py-1 transition-all" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">receipt_long</span>
+<span class="font-body-sm text-body-sm">Logs</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant transition-all hover:bg-surface-container-low p-2 rounded-xl" href="#">
+<span class="material-symbols-outlined">widgets</span>
+<span class="font-body-sm text-body-sm">More</span>
+</a>
+</nav>
+<!-- Confirmation Modal Overlay -->
+<div class="fixed inset-0 z-[100] hidden bg-black/60 backdrop-blur-sm flex items-end sm:items-center justify-center p-gutter" id="confirmation-modal">
+<div class="bg-surface w-full max-w-md rounded-t-3xl sm:rounded-2xl p-6 shadow-2xl animate-in slide-in-from-bottom duration-300">
+<div class="w-12 h-1.5 bg-outline-variant/30 rounded-full mx-auto mb-6 sm:hidden"></div>
+<div class="mb-6 flex flex-col items-center text-center">
+<div class="w-16 h-16 bg-error-container text-error rounded-full flex items-center justify-center mb-4">
+<span class="material-symbols-outlined text-4xl" style="font-variation-settings: 'FILL' 1;">security</span>
+</div>
+<h3 class="font-headline-lg-mobile text-headline-lg-mobile text-on-surface mb-2">Secure Confirmation</h3>
+<p class="text-on-surface-variant text-body-lg">You are about to modify the global routing sequence. This will affect all live transactions immediately.</p>
+</div>
+<div class="space-y-3">
+<button class="w-full py-4 bg-primary text-on-primary rounded-xl font-bold font-headline-md active:scale-95 transition-transform" onclick="closeModal()">Confirm Changes</button>
+<button class="w-full py-4 bg-surface-container-high text-on-surface rounded-xl font-bold font-headline-md active:scale-95 transition-transform" onclick="closeModal()">Cancel</button>
+</div>
+</div>
+</div>
+<script>
+        function openModal() {
+            const modal = document.getElementById('confirmation-modal');
+            modal.classList.remove('hidden');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeModal() {
+            const modal = document.getElementById('confirmation-modal');
+            modal.classList.add('hidden');
+            document.body.style.overflow = '';
+        }
+
+        // Mock reordering logic for UI feedback
+        const list = document.getElementById('gateway-list');
+        let draggingElement = null;
+
+        list.addEventListener('touchstart', (e) => {
+            if (e.target.closest('.drag-handle')) {
+                draggingElement = e.target.closest('.glass-card');
+                draggingElement.classList.add('opacity-50', 'scale-95');
+            }
+        }, {passive: true});
+
+        list.addEventListener('touchend', (e) => {
+            if (draggingElement) {
+                draggingElement.classList.remove('opacity-50', 'scale-95');
+                draggingElement = null;
+            }
+        });
+
+        // Toggle interactivity for immediate feedback
+        const toggles = document.querySelectorAll('.toggle-checkbox');
+        toggles.forEach(toggle => {
+            toggle.addEventListener('change', () => {
+                const parent = toggle.closest('.glass-card');
+                if (parent && !toggle.checked) {
+                    parent.classList.add('opacity-80', 'grayscale-[0.2]');
+                } else if (parent) {
+                    parent.classList.remove('opacity-80', 'grayscale-[0.2]');
+                }
+            });
+        });
+    </script>
+</body></html>

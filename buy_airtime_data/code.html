@@ -1,0 +1,429 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>PayHub - Buy Airtime &amp; Data</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&amp;family=JetBrains+Mono:wght@500;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .glass-card {
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+        }
+        input:focus ~ label, input:not(:placeholder-shown) ~ label {
+            transform: translateY(-24px) scale(0.85);
+            color: #4800b2;
+        }
+        .tab-transition {
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+    </style>
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                      "outline-variant": "#cbc3d9",
+                      "inverse-on-surface": "#f3f0ef",
+                      "tertiary-fixed-dim": "#ffb59a",
+                      "surface-tint": "#6d23f9",
+                      "tertiary-fixed": "#ffdbcf",
+                      "on-error": "#ffffff",
+                      "on-secondary": "#ffffff",
+                      "surface-container": "#f0edec",
+                      "tertiary-container": "#963200",
+                      "error": "#ba1a1a",
+                      "on-tertiary-fixed": "#380d00",
+                      "primary-fixed-dim": "#cfbdff",
+                      "on-tertiary": "#ffffff",
+                      "on-surface-variant": "#494456",
+                      "on-tertiary-container": "#ffb79d",
+                      "on-primary-fixed": "#22005d",
+                      "primary-fixed": "#e8ddff",
+                      "tertiary": "#6f2300",
+                      "surface-container-lowest": "#ffffff",
+                      "surface-bright": "#fcf9f8",
+                      "on-background": "#1c1b1b",
+                      "surface-container-high": "#ebe7e7",
+                      "outline": "#7a7488",
+                      "secondary": "#b80049",
+                      "primary": "#4800b2",
+                      "on-secondary-container": "#fffbff",
+                      "error-container": "#ffdad6",
+                      "inverse-surface": "#313030",
+                      "on-secondary-fixed-variant": "#900038",
+                      "surface-dim": "#dcd9d9",
+                      "on-primary-fixed-variant": "#5300cd",
+                      "surface-variant": "#e5e2e1",
+                      "surface-container-low": "#f6f3f2",
+                      "inverse-primary": "#cfbdff",
+                      "on-primary-container": "#d0beff",
+                      "on-surface": "#1c1b1b",
+                      "secondary-fixed": "#ffd9de",
+                      "secondary-container": "#e2165f",
+                      "on-secondary-fixed": "#400014",
+                      "on-primary": "#ffffff",
+                      "primary-container": "#6200ee",
+                      "surface-container-highest": "#e5e2e1",
+                      "surface": "#fcf9f8",
+                      "secondary-fixed-dim": "#ffb2be",
+                      "on-error-container": "#93000a",
+                      "background": "#fcf9f8",
+                      "on-tertiary-fixed-variant": "#802a00"
+              },
+              "borderRadius": {
+                      "DEFAULT": "0.25rem",
+                      "lg": "0.5rem",
+                      "xl": "0.75rem",
+                      "full": "9999px"
+              },
+              "spacing": {
+                      "container-padding": "24px",
+                      "gutter": "16px",
+                      "card-gap": "20px",
+                      "base": "8px"
+              },
+              "fontFamily": {
+                      "display-currency": ["JetBrains Mono"],
+                      "tabular-label": ["JetBrains Mono"],
+                      "headline-lg-mobile": ["Inter"],
+                      "headline-lg": ["Inter"],
+                      "body-sm": ["Inter"],
+                      "headline-md": ["Inter"],
+                      "body-lg": ["Inter"]
+              },
+              "fontSize": {
+                      "display-currency": ["40px", {"lineHeight": "48px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                      "tabular-label": ["12px", {"lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "500"}],
+                      "headline-lg-mobile": ["24px", {"lineHeight": "32px", "fontWeight": "700"}],
+                      "headline-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "700"}],
+                      "body-sm": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                      "headline-md": ["20px", {"lineHeight": "28px", "fontWeight": "600"}],
+                      "body-lg": ["16px", {"lineHeight": "24px", "fontWeight": "400"}]
+              }
+            },
+          },
+        }
+    </script>
+</head>
+<body class="bg-background font-body-lg text-on-surface selection:bg-primary-fixed selection:text-on-primary-fixed min-h-screen">
+<!-- TopAppBar -->
+<header class="fixed top-0 w-full z-50 bg-surface/80 dark:bg-surface-dim/80 backdrop-blur-xl border-b border-outline-variant/30 shadow-sm">
+<div class="flex justify-between items-center px-container-padding h-16 w-full max-w-[1440px] mx-auto">
+<div class="flex items-center gap-4">
+<span class="font-headline-md text-headline-md font-bold text-primary">PayHub</span>
+</div>
+<div class="flex items-center gap-6">
+<div class="hidden md:flex items-center bg-surface-container-low px-4 py-2 rounded-full border border-outline-variant/20">
+<span class="material-symbols-outlined text-primary mr-2" style="font-variation-settings: 'FILL' 1;">account_balance_wallet</span>
+<span class="font-tabular-label text-tabular-label font-bold text-primary">₦24,500.00</span>
+</div>
+<div class="flex items-center gap-2">
+<button class="p-2 rounded-full hover:bg-surface-container-high transition-colors active:scale-95">
+<span class="material-symbols-outlined text-on-surface-variant">notifications</span>
+</button>
+<button class="p-2 rounded-full hover:bg-surface-container-high transition-colors active:scale-95">
+<span class="material-symbols-outlined text-on-surface-variant">account_circle</span>
+</button>
+</div>
+</div>
+</div>
+</header>
+<!-- SideNavBar -->
+<aside class="fixed left-0 top-0 h-full w-[280px] hidden lg:flex flex-col bg-surface-container-low border-r border-outline-variant pt-20">
+<div class="px-6 py-4">
+<div class="flex items-center gap-3 p-3 bg-surface-container-highest rounded-2xl mb-6">
+<div class="w-10 h-10 rounded-full bg-primary flex items-center justify-center text-on-primary font-bold">AJ</div>
+<div>
+<p class="font-headline-md text-[14px] leading-tight">Alex Johnson</p>
+<p class="text-body-sm text-on-surface-variant text-[12px]">Verified Account</p>
+</div>
+</div>
+<button class="w-full bg-primary text-on-primary py-3 rounded-xl font-semibold mb-8 active:scale-95 transition-transform">Fund Wallet</button>
+</div>
+<nav class="flex-grow flex flex-col space-y-1">
+<a class="flex items-center gap-4 px-6 py-3 text-on-surface-variant hover:bg-surface-container-high rounded-xl mx-4 transition-all" href="#">
+<span class="material-symbols-outlined">dashboard</span>
+<span class="font-body-lg">Dashboard</span>
+</a>
+<a class="flex items-center gap-4 px-6 py-3 bg-primary-container text-on-primary-container font-semibold rounded-xl mx-4 transition-all" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">smartphone</span>
+<span class="font-body-lg">Airtime</span>
+</a>
+<a class="flex items-center gap-4 px-6 py-3 text-on-surface-variant hover:bg-surface-container-high rounded-xl mx-4 transition-all" href="#">
+<span class="material-symbols-outlined">signal_cellular_alt</span>
+<span class="font-body-lg">Data</span>
+</a>
+<a class="flex items-center gap-4 px-6 py-3 text-on-surface-variant hover:bg-surface-container-high rounded-xl mx-4 transition-all" href="#">
+<span class="material-symbols-outlined">electric_bolt</span>
+<span class="font-body-lg">Electricity</span>
+</a>
+<a class="flex items-center gap-4 px-6 py-3 text-on-surface-variant hover:bg-surface-container-high rounded-xl mx-4 transition-all" href="#">
+<span class="material-symbols-outlined">tv</span>
+<span class="font-body-lg">Cable TV</span>
+</a>
+<a class="flex items-center gap-4 px-6 py-3 text-on-surface-variant hover:bg-surface-container-high rounded-xl mx-4 transition-all mt-auto mb-4" href="#">
+<span class="material-symbols-outlined">settings</span>
+<span class="font-body-lg">Settings</span>
+</a>
+</nav>
+<div class="p-6 border-t border-outline-variant">
+<button class="flex items-center gap-4 text-on-surface-variant hover:text-error transition-colors">
+<span class="material-symbols-outlined">logout</span>
+<span>Logout</span>
+</button>
+</div>
+</aside>
+<!-- Main Content -->
+<main class="lg:pl-[280px] pt-16 min-h-screen">
+<div class="max-w-4xl mx-auto px-container-padding py-8 space-y-8">
+<!-- Page Header -->
+<div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
+<div>
+<h1 class="font-headline-lg text-headline-lg text-primary">Airtime &amp; Data</h1>
+<p class="text-on-surface-variant">Instant top-up for all Nigerian networks with cashback rewards.</p>
+</div>
+<div class="flex p-1 bg-surface-container-high rounded-xl w-fit">
+<button class="px-6 py-2 rounded-lg bg-white shadow-sm font-semibold text-primary tab-transition" id="toggleAirtime">Airtime</button>
+<button class="px-6 py-2 rounded-lg text-on-surface-variant hover:text-primary tab-transition" id="toggleData">Data Bundle</button>
+</div>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-12 gap-8">
+<!-- Left: Form Section -->
+<div class="md:col-span-7 space-y-6">
+<div class="glass-card p-8 rounded-3xl border border-outline-variant/30 shadow-lg">
+<div class="space-y-8">
+<!-- Step 1: Phone Number -->
+<div class="relative group">
+<label class="absolute left-4 top-4 text-on-surface-variant transition-all duration-200 pointer-events-none origin-left" for="phone">Phone Number</label>
+<input class="w-full h-14 pt-4 px-4 bg-white border border-outline-variant rounded-2xl focus:border-primary focus:ring-0 text-headline-md font-tabular-label transition-all" id="phone" maxlength="11" oninput="detectNetwork(this.value)" placeholder=" " type="tel"/>
+<div class="absolute right-4 top-3 flex items-center gap-2 opacity-0 transition-opacity" id="networkBadge">
+<span class="text-xs font-bold px-2 py-1 bg-surface-container-highest rounded-lg uppercase" id="networkName">MTN</span>
+<div class="w-8 h-8 rounded-full bg-yellow-400 flex items-center justify-center overflow-hidden" id="networkLogo">
+<img class="w-6 h-6 object-contain" data-alt="Official MTN Nigeria corporate logo featuring the iconic yellow circle and black M symbol on a crisp white studio background, representing leading telecommunications in Africa with a clean, high-contrast professional design aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBiiiulxCw0YlDNelw0btIN_iQ3bkVjUqcyCHtxb4byJh-_YbZzPcqkIogEVmEHwd6iXjqo6me1-KsSS8oq0q9BJVVNUA_zhFakaQZC3OtIBifYe5EO4Cfu1rrIR-Un3ZAlRKrR1euJ14QcM8F-quSFMreonHQu97CBhxOmIByviuq9pphDu0WpC6TONse1hrMKHzuKiqrIRM1ZF6X7p50QmBfQ3gBw7hh52XPsQUA6jDZLHgcOgr63ly4r_LgHcXiWPtibqJTA2a0"/>
+</div>
+</div>
+</div>
+<!-- Step 2: Amount / Data Plan Selection -->
+<div class="space-y-4" id="amountSection">
+<p class="font-headline-md text-[16px] text-on-surface-variant">Select or Enter Amount</p>
+<div class="grid grid-cols-3 gap-3">
+<button class="amount-btn py-3 border border-outline-variant rounded-xl hover:border-primary hover:bg-primary/5 transition-all font-tabular-label" onclick="setAmount(100)">₦100</button>
+<button class="amount-btn py-3 border border-outline-variant rounded-xl hover:border-primary hover:bg-primary/5 transition-all font-tabular-label" onclick="setAmount(500)">₦500</button>
+<button class="amount-btn py-3 border border-outline-variant rounded-xl hover:border-primary hover:bg-primary/5 transition-all font-tabular-label" onclick="setAmount(1000)">₦1,000</button>
+</div>
+<div class="relative mt-4">
+<span class="absolute left-4 top-1/2 -translate-y-1/2 text-headline-md font-tabular-label">₦</span>
+<input class="w-full h-14 pl-10 px-4 bg-white border border-outline-variant rounded-2xl focus:border-primary focus:ring-0 text-headline-md font-tabular-label transition-all" id="customAmount" oninput="updateSummary()" placeholder="Other Amount" type="number"/>
+</div>
+</div>
+<!-- Real-time Cashback Badge -->
+<div class="bg-secondary-container/10 border border-secondary-container/20 p-4 rounded-2xl flex items-center justify-between">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-full bg-secondary-container flex items-center justify-center text-white">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">stars</span>
+</div>
+<div>
+<p class="text-[12px] font-bold text-on-secondary-fixed-variant uppercase tracking-wider">Cashback Reward</p>
+<p class="text-body-lg font-semibold text-secondary">You save <span class="font-tabular-label" id="cashbackValue">₦0.00</span></p>
+</div>
+</div>
+<span class="material-symbols-outlined text-secondary opacity-50">info</span>
+</div>
+<button class="w-full py-4 bg-primary text-on-primary rounded-2xl font-bold text-headline-md shadow-xl shadow-primary/20 active:scale-[0.98] transition-all flex items-center justify-center gap-2">
+                                Purchase Now
+                                <span class="material-symbols-outlined">bolt</span>
+</button>
+</div>
+</div>
+<!-- Trust Markers -->
+<div class="flex flex-wrap items-center justify-center gap-8 py-4 opacity-70">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-primary">verified_user</span>
+<span class="text-body-sm font-semibold">NDIC Insured</span>
+</div>
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-primary">security</span>
+<span class="text-body-sm font-semibold">SSL Encrypted</span>
+</div>
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-primary">group</span>
+<span class="text-body-sm font-semibold">5M+ Active Users</span>
+</div>
+</div>
+</div>
+<!-- Right: Summary & Dynamic Info -->
+<div class="md:col-span-5 space-y-6">
+<div class="bg-surface-container-highest p-6 rounded-3xl border border-outline-variant/30 sticky top-24">
+<h3 class="font-headline-md text-primary mb-6">Transaction Summary</h3>
+<div class="space-y-4">
+<div class="flex justify-between items-center py-3 border-b border-outline-variant/20">
+<span class="text-on-surface-variant">Service Type</span>
+<span class="font-semibold" id="summaryService">Airtime Top-up</span>
+</div>
+<div class="flex justify-between items-center py-3 border-b border-outline-variant/20">
+<span class="text-on-surface-variant">Phone Number</span>
+<span class="font-tabular-label font-semibold" id="summaryPhone">---</span>
+</div>
+<div class="flex justify-between items-center py-3 border-b border-outline-variant/20">
+<span class="text-on-surface-variant">Network</span>
+<span class="font-semibold" id="summaryNetwork">---</span>
+</div>
+<div class="mt-8 p-4 bg-white rounded-2xl space-y-4">
+<div class="flex justify-between items-center">
+<span class="text-on-surface-variant text-body-sm">Value Received</span>
+<span class="font-display-currency text-[24px] text-on-surface" id="valueReceived">₦0.00</span>
+</div>
+<div class="flex justify-between items-center pt-4 border-t border-outline-variant/20">
+<span class="text-on-surface font-bold">Amount to Pay</span>
+<span class="font-display-currency text-[28px] text-primary" id="amountToPay">₦0.00</span>
+</div>
+</div>
+</div>
+<div class="mt-6 flex gap-2 p-3 bg-primary-fixed/30 rounded-xl">
+<span class="material-symbols-outlined text-primary text-sm">lightbulb</span>
+<p class="text-[12px] leading-tight text-on-primary-fixed-variant">Tip: Use your PayHub wallet for instant processing and maximum cashback.</p>
+</div>
+</div>
+<!-- Data Plans (Initially hidden if airtime is selected) -->
+<div class="hidden space-y-4" id="dataPlansGrid">
+<h3 class="font-headline-md text-on-surface">Popular Plans</h3>
+<div class="grid grid-cols-1 gap-3">
+<div class="bg-white p-4 rounded-2xl border border-outline-variant/40 hover:border-primary transition-all cursor-pointer group">
+<div class="flex justify-between items-start">
+<div>
+<p class="font-bold text-headline-md">1.5GB</p>
+<p class="text-body-sm text-on-surface-variant">Monthly Plan • 30 Days</p>
+</div>
+<span class="font-tabular-label text-primary font-bold">₦1,000</span>
+</div>
+<div class="mt-3 flex justify-between items-center">
+<span class="text-[10px] bg-secondary-container/10 text-secondary px-2 py-0.5 rounded-full font-bold">₦30 CASHBACK</span>
+<span class="material-symbols-outlined text-primary opacity-0 group-hover:opacity-100 transition-opacity">add_circle</span>
+</div>
+</div>
+<div class="bg-white p-4 rounded-2xl border border-outline-variant/40 hover:border-primary transition-all cursor-pointer group">
+<div class="flex justify-between items-start">
+<div>
+<p class="font-bold text-headline-md">5GB</p>
+<p class="text-body-sm text-on-surface-variant">Monthly Plan • 30 Days</p>
+</div>
+<span class="font-tabular-label text-primary font-bold">₦2,500</span>
+</div>
+<div class="mt-3 flex justify-between items-center">
+<span class="text-[10px] bg-secondary-container/10 text-secondary px-2 py-0.5 rounded-full font-bold">₦75 CASHBACK</span>
+<span class="material-symbols-outlined text-primary opacity-0 group-hover:opacity-100 transition-opacity">add_circle</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</main>
+<!-- Footer -->
+<footer class="w-full py-12 bg-surface-container-highest border-t border-outline-variant lg:pl-[280px]">
+<div class="max-w-7xl mx-auto px-container-padding flex flex-col md:flex-row justify-between items-center gap-gutter">
+<div class="space-y-2 text-center md:text-left">
+<p class="font-headline-md text-primary font-bold">PayHub</p>
+<p class="font-body-sm text-on-surface-variant max-w-sm">© 2024 PayHub Technologies. Licensed by the Central Bank of Nigeria. Secure and reliable digital payments.</p>
+</div>
+<div class="flex flex-wrap justify-center gap-6">
+<a class="text-on-surface-variant font-body-sm hover:text-primary transition-colors" href="#">Terms of Service</a>
+<a class="text-on-surface-variant font-body-sm hover:text-primary transition-colors" href="#">Privacy Policy</a>
+<a class="text-on-surface-variant font-body-sm hover:text-primary transition-colors" href="#">Compliance</a>
+<a class="text-on-surface-variant font-body-sm hover:text-primary transition-colors" href="#">Help Center</a>
+</div>
+</div>
+</footer>
+<script>
+        const networks = {
+            '0803': { name: 'MTN', color: 'bg-yellow-400', logo: 'mtn' },
+            '0806': { name: 'MTN', color: 'bg-yellow-400', logo: 'mtn' },
+            '0703': { name: 'MTN', color: 'bg-yellow-400', logo: 'mtn' },
+            '0805': { name: 'GLO', color: 'bg-green-600', logo: 'glo' },
+            '0705': { name: 'GLO', color: 'bg-green-600', logo: 'glo' },
+            '0802': { name: 'AIRTEL', color: 'bg-red-600', logo: 'airtel' },
+            '0902': { name: 'AIRTEL', color: 'bg-red-600', logo: 'airtel' },
+            '0809': { name: '9MOBILE', color: 'bg-emerald-900', logo: '9mobile' }
+        };
+
+        function detectNetwork(val) {
+            const badge = document.getElementById('networkBadge');
+            const summaryPhone = document.getElementById('summaryPhone');
+            const summaryNetwork = document.getElementById('summaryNetwork');
+            const networkName = document.getElementById('networkName');
+            
+            summaryPhone.innerText = val || '---';
+            
+            if (val.length >= 4) {
+                const prefix = val.substring(0, 4);
+                const network = networks[prefix];
+                if (network) {
+                    badge.classList.remove('opacity-0');
+                    badge.classList.add('opacity-100');
+                    networkName.innerText = network.name;
+                    summaryNetwork.innerText = network.name;
+                } else {
+                    badge.classList.add('opacity-0');
+                    summaryNetwork.innerText = '---';
+                }
+            } else {
+                badge.classList.add('opacity-0');
+            }
+            updateSummary();
+        }
+
+        function setAmount(amt) {
+            document.getElementById('customAmount').value = amt;
+            updateSummary();
+        }
+
+        function updateSummary() {
+            const amt = parseFloat(document.getElementById('customAmount').value) || 0;
+            const cashback = amt * 0.03; // 3% cashback example
+            const toPay = amt - cashback;
+
+            document.getElementById('valueReceived').innerText = '₦' + amt.toLocaleString('en-NG', {minimumFractionDigits: 2});
+            document.getElementById('amountToPay').innerText = '₦' + toPay.toLocaleString('en-NG', {minimumFractionDigits: 2});
+            document.getElementById('cashbackValue').innerText = '₦' + cashback.toLocaleString('en-NG', {minimumFractionDigits: 2});
+        }
+
+        // Mode Switching
+        const toggleAirtime = document.getElementById('toggleAirtime');
+        const toggleData = document.getElementById('toggleData');
+        const amountSection = document.getElementById('amountSection');
+        const dataPlansGrid = document.getElementById('dataPlansGrid');
+        const summaryService = document.getElementById('summaryService');
+
+        toggleAirtime.onclick = () => {
+            toggleAirtime.classList.add('bg-white', 'shadow-sm', 'text-primary');
+            toggleAirtime.classList.remove('text-on-surface-variant');
+            toggleData.classList.remove('bg-white', 'shadow-sm', 'text-primary');
+            toggleData.classList.add('text-on-surface-variant');
+            amountSection.classList.remove('hidden');
+            dataPlansGrid.classList.add('hidden');
+            summaryService.innerText = 'Airtime Top-up';
+            updateSummary();
+        };
+
+        toggleData.onclick = () => {
+            toggleData.classList.add('bg-white', 'shadow-sm', 'text-primary');
+            toggleData.classList.remove('text-on-surface-variant');
+            toggleAirtime.classList.remove('bg-white', 'shadow-sm', 'text-primary');
+            toggleAirtime.classList.add('text-on-surface-variant');
+            amountSection.classList.add('hidden');
+            dataPlansGrid.classList.remove('hidden');
+            summaryService.innerText = 'Data Bundle';
+            // In a real app, selecting a plan would trigger updateSummary
+        };
+    </script>
+</body></html>

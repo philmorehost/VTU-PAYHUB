@@ -1,0 +1,415 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>PayHub Enterprise | Wallet Management</title>
+<!-- Material Symbols -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Tailwind CSS -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "on-primary-fixed-variant": "#5300cd",
+                    "surface-container": "#f0edec",
+                    "error": "#ba1a1a",
+                    "surface-tint": "#6d23f9",
+                    "on-secondary": "#ffffff",
+                    "on-primary-fixed": "#22005d",
+                    "secondary-container": "#e2165f",
+                    "primary": "#4800b2",
+                    "surface-container-highest": "#e5e2e1",
+                    "on-secondary-fixed": "#400014",
+                    "on-secondary-fixed-variant": "#900038",
+                    "on-surface": "#1c1b1b",
+                    "surface-container-lowest": "#ffffff",
+                    "on-tertiary": "#ffffff",
+                    "on-surface-variant": "#494456",
+                    "tertiary-fixed": "#ffdbcf",
+                    "inverse-surface": "#313030",
+                    "on-tertiary-container": "#ffb79d",
+                    "outline": "#7a7488",
+                    "primary-fixed": "#e8ddff",
+                    "primary-container": "#6200ee",
+                    "on-primary-container": "#d0beff",
+                    "tertiary-fixed-dim": "#ffb59a",
+                    "on-tertiary-fixed": "#380d00",
+                    "secondary-fixed-dim": "#ffb2be",
+                    "on-primary": "#ffffff",
+                    "surface-dim": "#dcd9d9",
+                    "inverse-on-surface": "#f3f0ef",
+                    "error-container": "#ffdad6",
+                    "on-error-container": "#93000a",
+                    "tertiary": "#6f2300",
+                    "primary-fixed-dim": "#cfbdff",
+                    "on-error": "#ffffff",
+                    "on-secondary-container": "#fffbff",
+                    "inverse-primary": "#cfbdff",
+                    "surface-container-low": "#f6f3f2",
+                    "surface-variant": "#e5e2e1",
+                    "tertiary-container": "#963200",
+                    "secondary": "#b80049",
+                    "on-tertiary-fixed-variant": "#802a00",
+                    "surface": "#fcf9f8",
+                    "surface-container-high": "#ebe7e7",
+                    "surface-bright": "#fcf9f8",
+                    "outline-variant": "#cbc3d9",
+                    "on-background": "#1c1b1b",
+                    "background": "#fcf9f8",
+                    "secondary-fixed": "#ffd9de"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "gutter": "16px",
+                    "container-padding": "24px",
+                    "card-gap": "20px",
+                    "base": "8px"
+            },
+            "fontFamily": {
+                    "tabular-label": ["JetBrains Mono"],
+                    "headline-md": ["Inter"],
+                    "headline-lg": ["Inter"],
+                    "body-lg": ["Inter"],
+                    "display-currency": ["JetBrains Mono"],
+                    "headline-lg-mobile": ["Inter"],
+                    "body-sm": ["Inter"]
+            },
+            "fontSize": {
+                    "tabular-label": ["12px", {"lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "500"}],
+                    "headline-md": ["20px", {"lineHeight": "28px", "fontWeight": "600"}],
+                    "headline-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "700"}],
+                    "body-lg": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                    "display-currency": ["40px", {"lineHeight": "48px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                    "headline-lg-mobile": ["24px", {"lineHeight": "32px", "fontWeight": "700"}],
+                    "body-sm": ["14px", {"lineHeight": "20px", "fontWeight": "400"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        .glass-card {
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+        }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .bg-mesh {
+            background-color: #fcf9f8;
+            background-image: 
+                radial-gradient(at 0% 0%, rgba(98, 0, 238, 0.05) 0px, transparent 50%),
+                radial-gradient(at 100% 100%, rgba(184, 0, 73, 0.05) 0px, transparent 50%);
+        }
+    </style>
+</head>
+<body class="bg-mesh min-h-screen text-on-surface font-body-lg">
+<!-- TopNavBar -->
+<header class="fixed top-0 left-0 w-full z-50 flex justify-between items-center px-container-padding h-16 bg-surface/80 backdrop-blur-lg shadow-sm">
+<div class="flex items-center gap-8">
+<span class="text-headline-md font-headline-md font-black text-primary">PayHub</span>
+<div class="hidden md:flex gap-6 items-center">
+<nav class="flex gap-4">
+<a class="text-on-surface-variant hover:bg-surface-container-high transition-colors px-3 py-2 rounded-lg font-body-sm text-body-sm" href="#">Overview</a>
+<a class="text-primary border-b-2 border-primary px-3 py-2 font-body-sm text-body-sm" href="#">Wallet</a>
+<a class="text-on-surface-variant hover:bg-surface-container-high transition-colors px-3 py-2 rounded-lg font-body-sm text-body-sm" href="#">API Docs</a>
+</nav>
+</div>
+</div>
+<div class="flex items-center gap-4">
+<span class="hidden md:block font-tabular-label text-tabular-label text-primary bg-primary-fixed px-3 py-1 rounded-full">Balance: ₦254,000.00</span>
+<button class="material-symbols-outlined text-on-surface-variant hover:bg-surface-container-high p-2 rounded-full transition-colors" data-icon="notifications">notifications</button>
+<button class="material-symbols-outlined text-on-surface-variant hover:bg-surface-container-high p-2 rounded-full transition-colors" data-icon="account_circle">account_circle</button>
+</div>
+</header>
+<!-- SideNavBar -->
+<aside class="fixed left-0 top-0 h-full w-72 hidden md:flex flex-col p-4 z-40 bg-surface-container-low pt-20">
+<div class="mb-8 px-2">
+<h2 class="font-headline-md text-primary font-bold">PayHub Enterprise</h2>
+<p class="text-body-sm text-on-surface-variant">Reseller Dashboard</p>
+</div>
+<nav class="flex-1 space-y-1">
+<a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant hover:bg-surface-container-high rounded-lg transition-all" href="#">
+<span class="material-symbols-outlined" data-icon="dashboard">dashboard</span>
+<span class="font-body-sm text-body-sm">Dashboard</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant hover:bg-surface-container-high rounded-lg transition-all" href="#">
+<span class="material-symbols-outlined" data-icon="receipt_long">receipt_long</span>
+<span class="font-body-sm text-body-sm">Transactions</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant hover:bg-surface-container-high rounded-lg transition-all" href="#">
+<span class="material-symbols-outlined" data-icon="group">group</span>
+<span class="font-body-sm text-body-sm">Resellers</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant hover:bg-surface-container-high rounded-lg transition-all" href="#">
+<span class="material-symbols-outlined" data-icon="smart_toy">smart_toy</span>
+<span class="font-body-sm text-body-sm">AI Insights</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 bg-primary-container text-on-primary-container rounded-lg font-bold shadow-sm" href="#">
+<span class="material-symbols-outlined" data-icon="account_balance_wallet" style="font-variation-settings: 'FILL' 1;">account_balance_wallet</span>
+<span class="font-body-sm text-body-sm">Wallet</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant hover:bg-surface-container-high rounded-lg transition-all" href="#">
+<span class="material-symbols-outlined" data-icon="settings">settings</span>
+<span class="font-body-sm text-body-sm">Settings</span>
+</a>
+</nav>
+<button class="mt-auto w-full py-3 bg-secondary text-on-secondary rounded-xl font-bold hover:opacity-90 active:scale-95 transition-all">
+            Upgrade Plan
+        </button>
+</aside>
+<!-- Main Content Canvas -->
+<main class="md:ml-72 pt-24 pb-24 md:pb-8 px-container-padding">
+<div class="max-w-6xl mx-auto space-y-8">
+<!-- Wallet Overview Section (Bento Grid Style) -->
+<section class="grid grid-cols-1 md:grid-cols-3 gap-card-gap">
+<!-- Main Balance Card -->
+<div class="md:col-span-2 relative overflow-hidden bg-primary-container text-on-primary-container p-8 rounded-3xl shadow-xl flex flex-col justify-between min-h-[240px]">
+<div class="relative z-10 flex justify-between items-start">
+<div>
+<p class="text-body-sm font-medium opacity-80 uppercase tracking-wider">Available Balance</p>
+<h1 class="font-display-currency text-display-currency mt-2">₦254,000.00</h1>
+</div>
+<button class="bg-white/20 backdrop-blur-md p-3 rounded-full hover:bg-white/30 transition-colors">
+<span class="material-symbols-outlined" data-icon="visibility">visibility</span>
+</button>
+</div>
+<div class="relative z-10 flex gap-4 mt-8">
+<button class="flex-1 bg-white text-primary py-3 rounded-xl font-bold flex items-center justify-center gap-2 hover:bg-primary-fixed transition-colors">
+<span class="material-symbols-outlined" data-icon="add">add</span> Top-up
+                        </button>
+<button class="flex-1 bg-white/20 backdrop-blur-md text-white py-3 rounded-xl font-bold flex items-center justify-center gap-2 hover:bg-white/30 transition-colors">
+<span class="material-symbols-outlined" data-icon="send">send</span> Withdraw
+                        </button>
+</div>
+<!-- Decorative Background Element -->
+<div class="absolute -bottom-12 -right-12 w-64 h-64 bg-secondary/30 rounded-full blur-3xl"></div>
+</div>
+<!-- Referral Earnings Card -->
+<div class="glass-card p-8 rounded-3xl flex flex-col justify-between border-primary/10">
+<div>
+<div class="flex items-center justify-between mb-4">
+<div class="p-3 bg-tertiary-fixed rounded-2xl">
+<span class="material-symbols-outlined text-tertiary" data-icon="redeem">redeem</span>
+</div>
+<span class="text-tabular-label text-tertiary bg-tertiary-fixed px-2 py-0.5 rounded">+12% this month</span>
+</div>
+<p class="text-body-sm text-on-surface-variant font-medium">Referral Earnings</p>
+<h2 class="font-headline-lg text-headline-lg mt-1">₦42,500.20</h2>
+</div>
+<button class="w-full text-left font-body-sm text-primary flex items-center gap-2 hover:underline">
+                        View Referral History <span class="material-symbols-outlined text-[18px]" data-icon="arrow_forward">arrow_forward</span>
+</button>
+</div>
+</section>
+<!-- Developer & Security (Two Column Grid) -->
+<section class="grid grid-cols-1 lg:grid-cols-2 gap-card-gap">
+<!-- Developer Settings -->
+<div class="glass-card p-8 rounded-3xl border-primary/10">
+<div class="flex items-center gap-3 mb-6">
+<span class="material-symbols-outlined text-primary" data-icon="developer_mode">developer_mode</span>
+<h3 class="font-headline-md text-headline-md">Developer Settings</h3>
+</div>
+<p class="text-body-sm text-on-surface-variant mb-6">Submit your production domain to activate live API keys for your merchant application.</p>
+<form class="space-y-4">
+<div class="relative">
+<label class="absolute -top-2.5 left-4 px-1 bg-white text-[12px] font-bold text-primary">Production Domain</label>
+<input class="w-full h-14 px-4 pt-2 border-2 border-primary/20 rounded-xl focus:border-primary outline-none transition-all text-body-lg bg-transparent" placeholder="https://api.yourbrand.com" type="text"/>
+</div>
+<div class="flex items-start gap-3 p-4 bg-surface-container-low rounded-xl">
+<span class="material-symbols-outlined text-primary text-[20px]" data-icon="info">info</span>
+<p class="text-[12px] leading-relaxed text-on-surface-variant">Validation typically takes 2-4 hours. Ensure your SSL certificate is valid before submission.</p>
+</div>
+<button class="w-full py-4 bg-primary text-on-primary rounded-xl font-bold shadow-lg shadow-primary/20 hover:scale-[1.02] active:scale-95 transition-all" type="submit">
+                            Submit for Verification
+                        </button>
+</form>
+</div>
+<!-- Security Section -->
+<div class="glass-card p-8 rounded-3xl border-primary/10 overflow-hidden relative">
+<div class="flex items-center gap-3 mb-6">
+<span class="material-symbols-outlined text-secondary" data-icon="shield">shield</span>
+<h3 class="font-headline-md text-headline-md">Security &amp; API Keys</h3>
+</div>
+<div class="space-y-4">
+<div class="flex items-center justify-between p-4 bg-surface rounded-2xl border border-surface-container">
+<div class="flex items-center gap-4">
+<div class="w-10 h-10 bg-primary-fixed flex items-center justify-center rounded-full">
+<span class="material-symbols-outlined text-primary" data-icon="key">key</span>
+</div>
+<div>
+<p class="font-bold text-body-sm">Live Secret Key</p>
+<p class="font-tabular-label text-[10px] opacity-60">Last used 2m ago</p>
+</div>
+</div>
+<div class="flex items-center gap-2">
+<span class="px-2 py-1 bg-green-100 text-green-700 text-[10px] font-bold rounded">ACTIVE</span>
+<button class="material-symbols-outlined text-on-surface-variant hover:text-primary transition-colors" data-icon="content_copy">content_copy</button>
+</div>
+</div>
+<div class="flex items-center justify-between p-4 bg-surface rounded-2xl border border-surface-container">
+<div class="flex items-center gap-4">
+<div class="w-10 h-10 bg-secondary-fixed flex items-center justify-center rounded-full">
+<span class="material-symbols-outlined text-secondary" data-icon="key">key</span>
+</div>
+<div>
+<p class="font-bold text-body-sm">Test Public Key</p>
+<p class="font-tabular-label text-[10px] opacity-60">Last used 4d ago</p>
+</div>
+</div>
+<div class="flex items-center gap-2">
+<span class="px-2 py-1 bg-surface-container-highest text-on-surface-variant text-[10px] font-bold rounded">IDLE</span>
+<button class="material-symbols-outlined text-on-surface-variant hover:text-primary transition-colors" data-icon="content_copy">content_copy</button>
+</div>
+</div>
+<div class="mt-6 pt-4 border-t border-surface-container-highest">
+<button class="flex items-center gap-2 text-primary font-bold text-body-sm">
+<span class="material-symbols-outlined" data-icon="refresh">refresh</span>
+                                Roll All API Keys
+                            </button>
+</div>
+</div>
+</div>
+</section>
+<!-- Recent Transactions Table -->
+<section class="glass-card rounded-3xl border-primary/10 overflow-hidden shadow-sm">
+<div class="px-8 py-6 border-b border-surface-container flex justify-between items-center bg-white/50">
+<h3 class="font-headline-md text-headline-md">Recent Transactions</h3>
+<button class="text-primary font-bold text-body-sm flex items-center gap-1">
+                        Download Report <span class="material-symbols-outlined text-[18px]" data-icon="download">download</span>
+</button>
+</div>
+<div class="overflow-x-auto">
+<table class="w-full text-left">
+<thead class="bg-surface-container-low/50 text-on-surface-variant">
+<tr>
+<th class="px-8 py-4 font-body-sm font-semibold">Transaction ID</th>
+<th class="px-8 py-4 font-body-sm font-semibold">Description</th>
+<th class="px-8 py-4 font-body-sm font-semibold">Date</th>
+<th class="px-8 py-4 font-body-sm font-semibold">Status</th>
+<th class="px-8 py-4 font-body-sm font-semibold text-right">Amount</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-surface-container-highest">
+<tr class="hover:bg-primary-fixed/5 transition-colors group">
+<td class="px-8 py-5 font-tabular-label text-tabular-label">#TXN-8921-X9</td>
+<td class="px-8 py-5">
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 rounded-full bg-blue-100 flex items-center justify-center">
+<span class="material-symbols-outlined text-blue-600 text-[16px]" data-icon="bolt">bolt</span>
+</div>
+<span class="font-medium text-body-sm">Bulk SMS API Purchase</span>
+</div>
+</td>
+<td class="px-8 py-5 text-body-sm text-on-surface-variant">Oct 24, 14:30</td>
+<td class="px-8 py-5">
+<span class="px-3 py-1 bg-green-100 text-green-700 rounded-full text-[12px] font-bold">Successful</span>
+</td>
+<td class="px-8 py-5 font-tabular-label text-right font-bold">-₦12,400.00</td>
+</tr>
+<tr class="hover:bg-primary-fixed/5 transition-colors group">
+<td class="px-8 py-5 font-tabular-label text-tabular-label">#TXN-8922-A2</td>
+<td class="px-8 py-5">
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 rounded-full bg-purple-100 flex items-center justify-center">
+<span class="material-symbols-outlined text-purple-600 text-[16px]" data-icon="account_balance">account_balance</span>
+</div>
+<span class="font-medium text-body-sm">Wallet Top-up - GTBank</span>
+</div>
+</td>
+<td class="px-8 py-5 text-body-sm text-on-surface-variant">Oct 24, 12:15</td>
+<td class="px-8 py-5">
+<span class="px-3 py-1 bg-green-100 text-green-700 rounded-full text-[12px] font-bold">Successful</span>
+</td>
+<td class="px-8 py-5 font-tabular-label text-right font-bold text-primary">+₦50,000.00</td>
+</tr>
+<tr class="hover:bg-primary-fixed/5 transition-colors group">
+<td class="px-8 py-5 font-tabular-label text-tabular-label">#TXN-8923-K1</td>
+<td class="px-8 py-5">
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 rounded-full bg-pink-100 flex items-center justify-center">
+<span class="material-symbols-outlined text-pink-600 text-[16px]" data-icon="phone_iphone">phone_iphone</span>
+</div>
+<span class="font-medium text-body-sm">Airtime Vending API</span>
+</div>
+</td>
+<td class="px-8 py-5 text-body-sm text-on-surface-variant">Oct 23, 09:45</td>
+<td class="px-8 py-5">
+<span class="px-3 py-1 bg-yellow-100 text-yellow-700 rounded-full text-[12px] font-bold">Processing</span>
+</td>
+<td class="px-8 py-5 font-tabular-label text-right font-bold">-₦2,500.00</td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+<!-- Trust Marker -->
+<footer class="flex flex-col items-center justify-center py-8 gap-4 opacity-60">
+<div class="flex items-center gap-6">
+<img alt="Partner Logo" class="h-8 filter grayscale" data-alt="A collection of corporate logos in a flat, minimalist vector style, rendered in shades of grey to indicate a secondary, professional partnership list. The overall lighting is bright and clean, fitting a modern light-mode fintech dashboard aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDvjQj3zIsz-_cuKWQbBgGJSCxQTonSIGJhJKUMjhMX6_lzdaLk3Qe9pfPe9dMT1Xe83kmxHHs8HEBEH1jTmeqkNOHrh4KitoSdhvUZs_LRrBVU8bPLljxnz9cKxXNFpVQPZfNRcGT6WEzWO2nE_l0YWNZyO1zw75Q8vQ1M4k6iNw73JRAvheUrphtzoPFB2nyUVRnoghgJWvCXXQC2vBb1vYBpS9PpSIpzn6iqEUoikZb192K2egmf2gNI-4xGmYZKewNSuvcjU18"/>
+<img alt="Partner Logo" class="h-8 filter grayscale" data-alt="A series of small, sleek financial technology company logos displayed in a row. The visual style is professional, clean, and corporate, using muted grey tones against a soft white background. The composition is balanced and elegant, conveying trust and institutional reliability." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCfyORMgqLiK6XYJ_c5N_ccOi5CdHZ3Y60BP79KwnKh5PXwtFUQz4NFVXKNYN_kzRQ9Eq0Yh_eHdpTNAsPqD1Tni1MbixF4pCV-8fDykUlWDKlMKxpIQRZgLInxRROuGOmpLtbyT-rkJMtTcXMbaAvjOeWeJe0KtIcv_9cQ2PYjagSXGg9cSOQPWSjIDrJmrvSItrz_mmeg7oBPbvc06988HNhQsGgXeQMBMyCY8hJTkQ_-VAhr_L_jruZTqK0qneZ-9jtsL5lbVGg"/>
+</div>
+<p class="text-[12px] text-center max-w-md">PayHub Enterprise is fully PCI-DSS compliant and NDIC Insured. All transaction data is protected with 256-bit bank-grade encryption.</p>
+</footer>
+</div>
+</main>
+<!-- BottomNavBar (Mobile Only) -->
+<nav class="fixed bottom-0 left-0 w-full z-50 flex justify-around items-center px-4 py-3 md:hidden bg-surface/90 backdrop-blur-xl shadow-lg rounded-t-xl border-t border-surface-container">
+<button class="flex flex-col items-center justify-center text-on-surface-variant px-4 py-1 hover:bg-surface-container-high transition-transform duration-150 active:scale-90">
+<span class="material-symbols-outlined" data-icon="home">home</span>
+<span class="font-body-sm text-[10px]">Home</span>
+</button>
+<button class="flex flex-col items-center justify-center text-on-surface-variant px-4 py-1 hover:bg-surface-container-high transition-transform duration-150 active:scale-90">
+<span class="material-symbols-outlined" data-icon="smart_toy">smart_toy</span>
+<span class="font-body-sm text-[10px]">AI Pay</span>
+</button>
+<button class="flex flex-col items-center justify-center bg-primary-container text-on-primary-container rounded-2xl px-4 py-1 transition-transform duration-150 active:scale-90">
+<span class="material-symbols-outlined" data-icon="account_balance_wallet" style="font-variation-settings: 'FILL' 1;">account_balance_wallet</span>
+<span class="font-body-sm text-[10px]">Wallet</span>
+</button>
+<button class="flex flex-col items-center justify-center text-on-surface-variant px-4 py-1 hover:bg-surface-container-high transition-transform duration-150 active:scale-90">
+<span class="material-symbols-outlined" data-icon="bar_chart">bar_chart</span>
+<span class="font-body-sm text-[10px]">Stats</span>
+</button>
+<button class="flex flex-col items-center justify-center text-on-surface-variant px-4 py-1 hover:bg-surface-container-high transition-transform duration-150 active:scale-90">
+<span class="material-symbols-outlined" data-icon="menu">menu</span>
+<span class="font-body-sm text-[10px]">Menu</span>
+</button>
+</nav>
+<script>
+        // Simple interactivity for demonstration
+        document.querySelectorAll('button').forEach(btn => {
+            btn.addEventListener('click', () => {
+                const icon = btn.querySelector('.material-symbols-outlined');
+                if (icon) {
+                    icon.classList.add('scale-125');
+                    setTimeout(() => icon.classList.remove('scale-125'), 200);
+                }
+            });
+        });
+
+        // Copy logic simulation
+        const copyBtns = document.querySelectorAll('[data-icon="content_copy"]');
+        copyBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                btn.innerText = 'check';
+                btn.classList.add('text-green-500');
+                setTimeout(() => {
+                    btn.innerText = 'content_copy';
+                    btn.classList.remove('text-green-500');
+                }, 2000);
+            });
+        });
+    </script>
+</body></html>

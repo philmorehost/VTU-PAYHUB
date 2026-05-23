@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0, viewport-fit=cover" name="viewport"/>
+<title>Security &amp; KYC Status | PayHub</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@500;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                "primary": "#4800b2",
+                "on-tertiary-container": "#ffb79d",
+                "surface-tint": "#6d23f9",
+                "surface-container-highest": "#e5e2e1",
+                "on-secondary-container": "#fffbff",
+                "background": "#fcf9f8",
+                "tertiary-container": "#963200",
+                "surface-container-lowest": "#ffffff",
+                "on-primary-fixed-variant": "#5300cd",
+                "surface-container-low": "#f6f3f2",
+                "on-error-container": "#93000a",
+                "tertiary-fixed": "#ffdbcf",
+                "surface-container-high": "#ebe7e7",
+                "on-secondary": "#ffffff",
+                "secondary-container": "#e2165f",
+                "primary-container": "#6200ee",
+                "outline-variant": "#cbc3d9",
+                "on-secondary-fixed": "#400014",
+                "error": "#ba1a1a",
+                "on-primary-container": "#d0beff",
+                "tertiary-fixed-dim": "#ffb59a",
+                "on-surface-variant": "#494456",
+                "on-surface": "#1c1b1b",
+                "surface": "#fcf9f8",
+                "primary-fixed-dim": "#cfbdff",
+                "on-tertiary-fixed-variant": "#802a00",
+                "on-primary-fixed": "#22005d",
+                "error-container": "#ffdad6",
+                "secondary": "#b80049",
+                "on-secondary-fixed-variant": "#900038",
+                "outline": "#7a7488",
+                "inverse-primary": "#cfbdff",
+                "on-error": "#ffffff",
+                "inverse-on-surface": "#f3f0ef",
+                "surface-variant": "#e5e2e1",
+                "surface-dim": "#dcd9d9",
+                "on-tertiary-fixed": "#380d00",
+                "secondary-fixed": "#ffd9de",
+                "tertiary": "#6f2300",
+                "surface-bright": "#fcf9f8",
+                "on-background": "#1c1b1b",
+                "surface-container": "#f0edec",
+                "inverse-surface": "#313030",
+                "primary-fixed": "#e8ddff",
+                "secondary-fixed-dim": "#ffb2be",
+                "on-tertiary": "#ffffff",
+                "on-primary": "#ffffff"
+            },
+            "borderRadius": {
+                "DEFAULT": "0.25rem",
+                "lg": "0.5rem",
+                "xl": "0.75rem",
+                "full": "9999px"
+            },
+            "spacing": {
+                "gutter": "16px",
+                "container-padding": "24px",
+                "card-gap": "20px",
+                "base": "8px"
+            },
+            "fontFamily": {
+                "headline-lg-mobile": ["Inter"],
+                "tabular-label": ["JetBrains Mono"],
+                "headline-lg": ["Inter"],
+                "display-currency": ["JetBrains Mono"],
+                "body-lg": ["Inter"],
+                "headline-md": ["Inter"],
+                "body-sm": ["Inter"]
+            },
+            "fontSize": {
+                "headline-lg-mobile": ["24px", {"lineHeight": "32px", "fontWeight": "700"}],
+                "tabular-label": ["12px", {"lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "500"}],
+                "headline-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "700"}],
+                "display-currency": ["40px", {"lineHeight": "48px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                "body-lg": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                "headline-md": ["20px", {"lineHeight": "28px", "fontWeight": "600"}],
+                "body-sm": ["14px", {"lineHeight": "20px", "fontWeight": "400"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        .glass-card {
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+        }
+        .security-gauge {
+            transition: stroke-dashoffset 1s ease-out;
+        }
+        .mesh-gradient {
+            background-color: #fcf9f8;
+            background-image: 
+                radial-gradient(at 0% 0%, rgba(98, 0, 238, 0.05) 0px, transparent 50%),
+                radial-gradient(at 100% 0%, rgba(184, 0, 73, 0.05) 0px, transparent 50%);
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background text-on-surface font-body-lg mesh-gradient min-h-screen pb-32">
+<!-- Top App Bar -->
+<header class="fixed top-0 w-full z-50 bg-surface/80 backdrop-blur-xl shadow-sm">
+<div class="flex justify-between items-center px-container-padding h-16 w-full max-w-screen-xl mx-auto">
+<div class="flex items-center gap-3">
+<button class="material-symbols-outlined text-primary active:scale-95 transition-transform" data-icon="arrow_back">arrow_back</button>
+<h1 class="font-headline-md text-headline-md text-primary">Security &amp; KYC</h1>
+</div>
+<div class="w-10 h-10 rounded-full overflow-hidden border-2 border-primary-fixed">
+<img alt="User Profile" class="w-full h-full object-cover" data-alt="A high-quality 3D rendered avatar of a young professional with a friendly smile, styled in a clean and modern digital art aesthetic. The character is set against a vibrant, soft-focus background featuring the signature PayHub purple and magenta color palette, maintaining a consistent corporate yet approachable brand identity." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCa4QzqAqEhTcZ6A841ghgmKD7uc0y5fhvIpw6Gc-zirMpnY98BUrgAYYdlG845m0i_F_LM8nCTfdj5XqUJns3CW3WqFnjOesnt723KopO0lFoW_5dAZcOYn-TH2z4qYUbI-_7VGeDlmoyrrpzYVuheT0yK38x5n4OikyTVCH_Qt61kVd3plwGZVP30sZy9HdVsHWi7MmDsUQJYYHm5EQQ3rlmJREY9JlRt40Ei511XdvwMuilRnoGGRT8nuuEpPOovtFdoWQ9UJRU"/>
+</div>
+</div>
+</header>
+<main class="pt-20 px-container-padding max-w-md mx-auto space-y-card-gap">
+<!-- Security Gauge Hero -->
+<section class="glass-card rounded-[2rem] p-6 text-center shadow-[0_8px_32px_rgba(98,0,238,0.12)] relative overflow-hidden">
+<div class="absolute top-0 right-0 w-32 h-32 bg-secondary/5 rounded-full -mr-16 -mt-16 blur-2xl"></div>
+<div class="relative inline-flex items-center justify-center">
+<svg class="w-48 h-48 transform -rotate-90">
+<circle class="text-surface-container-high" cx="96" cy="96" fill="transparent" r="88" stroke="currentColor" stroke-width="12"></circle>
+<circle class="text-primary-container security-gauge" cx="96" cy="96" fill="transparent" r="88" stroke="currentColor" stroke-dasharray="552.92" stroke-dashoffset="110.58" stroke-linecap="round" stroke-width="12"></circle>
+</svg>
+<div class="absolute inset-0 flex flex-col items-center justify-center">
+<span class="font-display-currency text-display-currency text-primary">85%</span>
+<span class="font-tabular-label text-tabular-label text-outline uppercase tracking-widest">Health Score</span>
+</div>
+</div>
+<div class="mt-4 space-y-1">
+<div class="inline-flex items-center gap-2 bg-secondary-container/10 px-4 py-1.5 rounded-full border border-secondary-container/20">
+<span class="material-symbols-outlined text-secondary text-sm" data-icon="verified" data-weight="fill">verified</span>
+<span class="font-headline-md text-headline-md text-secondary">Tier 2 Verified</span>
+</div>
+<p class="text-body-sm text-on-surface-variant pt-2 px-4 leading-relaxed">
+                    Your account is highly secure. Complete Tier 3 for unlimited transactions.
+                </p>
+</div>
+</section>
+<!-- KYC Status Checklist -->
+<section class="space-y-4">
+<h2 class="font-headline-md text-headline-md px-1">Verification Steps</h2>
+<div class="grid gap-3">
+<!-- Step: Phone -->
+<div class="glass-card p-4 rounded-2xl flex items-center justify-between border-l-4 border-l-primary">
+<div class="flex items-center gap-4">
+<div class="w-12 h-12 rounded-xl bg-primary/10 flex items-center justify-center">
+<span class="material-symbols-outlined text-primary" data-icon="phone_iphone">phone_iphone</span>
+</div>
+<div>
+<p class="font-body-lg font-semibold text-on-surface">Phone Verified</p>
+<p class="text-body-sm text-outline">+234 ••• ••• 45</p>
+</div>
+</div>
+<span class="material-symbols-outlined text-primary-container" data-icon="check_circle" data-weight="fill">check_circle</span>
+</div>
+<!-- Step: BVN -->
+<div class="glass-card p-4 rounded-2xl flex items-center justify-between border-l-4 border-l-primary">
+<div class="flex items-center gap-4">
+<div class="w-12 h-12 rounded-xl bg-primary/10 flex items-center justify-center">
+<span class="material-symbols-outlined text-primary" data-icon="fingerprint">fingerprint</span>
+</div>
+<div>
+<p class="font-body-lg font-semibold text-on-surface">BVN Linked</p>
+<p class="text-body-sm text-outline">Verified on 12/03/2023</p>
+</div>
+</div>
+<span class="material-symbols-outlined text-primary-container" data-icon="check_circle" data-weight="fill">check_circle</span>
+</div>
+<!-- Step: ID Uploaded -->
+<div class="glass-card p-4 rounded-2xl flex items-center justify-between border-l-4 border-l-secondary">
+<div class="flex items-center gap-4">
+<div class="w-12 h-12 rounded-xl bg-secondary/10 flex items-center justify-center">
+<span class="material-symbols-outlined text-secondary" data-icon="badge">badge</span>
+</div>
+<div>
+<p class="font-body-lg font-semibold text-on-surface">ID Document</p>
+<p class="text-body-sm text-secondary font-medium">Pending Review</p>
+</div>
+</div>
+<div class="animate-pulse bg-secondary-container/20 px-3 py-1 rounded-full">
+<span class="text-[10px] font-bold text-secondary uppercase">Reviewing</span>
+</div>
+</div>
+<!-- Step: Face ID -->
+<div class="bg-surface-container-low border border-outline-variant/30 p-4 rounded-2xl flex items-center justify-between">
+<div class="flex items-center gap-4 opacity-60">
+<div class="w-12 h-12 rounded-xl bg-surface-variant flex items-center justify-center">
+<span class="material-symbols-outlined text-outline" data-icon="face">face</span>
+</div>
+<div>
+<p class="font-body-lg font-semibold text-on-surface">Face ID Scan</p>
+<p class="text-body-sm text-outline">Required for Tier 3</p>
+</div>
+</div>
+<button class="bg-primary text-on-primary px-4 py-2 rounded-xl text-tabular-label font-bold active:scale-95 transition-transform shadow-lg shadow-primary/20">
+                        START
+                    </button>
+</div>
+</div>
+</section>
+<!-- Quick Actions -->
+<section class="space-y-4">
+<h2 class="font-headline-md text-headline-md px-1">Manage Security</h2>
+<div class="grid grid-cols-1 gap-3">
+<button class="glass-card w-full flex items-center justify-between p-4 rounded-2xl active:bg-primary/5 transition-colors group">
+<div class="flex items-center gap-4">
+<div class="w-10 h-10 rounded-full bg-surface-container flex items-center justify-center group-hover:bg-primary/10 transition-colors">
+<span class="material-symbols-outlined text-primary" data-icon="lock_reset">lock_reset</span>
+</div>
+<span class="font-body-lg font-medium text-on-surface">Update Security PIN</span>
+</div>
+<span class="material-symbols-outlined text-outline" data-icon="chevron_right">chevron_right</span>
+</button>
+<button class="glass-card w-full flex items-center justify-between p-4 rounded-2xl active:bg-primary/5 transition-colors group">
+<div class="flex items-center gap-4">
+<div class="w-10 h-10 rounded-full bg-surface-container flex items-center justify-center group-hover:bg-primary/10 transition-colors">
+<span class="material-symbols-outlined text-primary" data-icon="biometric_setup">android_fingerprint</span>
+</div>
+<span class="font-body-lg font-medium text-on-surface">Enable Biometrics</span>
+</div>
+<div class="w-12 h-6 bg-primary-container rounded-full relative">
+<div class="absolute right-1 top-1 w-4 h-4 bg-white rounded-full"></div>
+</div>
+</button>
+<button class="glass-card w-full flex items-center justify-between p-4 rounded-2xl active:bg-primary/5 transition-colors group">
+<div class="flex items-center gap-4">
+<div class="w-10 h-10 rounded-full bg-surface-container flex items-center justify-center group-hover:bg-primary/10 transition-colors">
+<span class="material-symbols-outlined text-primary" data-icon="history">history</span>
+</div>
+<span class="font-body-lg font-medium text-on-surface">View Login Activity</span>
+</div>
+<span class="material-symbols-outlined text-outline" data-icon="chevron_right">chevron_right</span>
+</button>
+</div>
+</section>
+<!-- Trust Marker -->
+<footer class="pt-8 text-center pb-12">
+<div class="inline-flex items-center gap-2 px-4 py-2 bg-surface-container-low border border-outline-variant/20 rounded-full">
+<span class="material-symbols-outlined text-primary text-lg" data-icon="security" data-weight="fill">security</span>
+<span class="text-body-sm font-medium text-primary uppercase tracking-tighter">Institutional Grade Encryption</span>
+</div>
+<p class="text-[10px] text-outline mt-4 leading-relaxed uppercase tracking-widest">
+                PayHub uses 256-bit AES encryption <br/> Licensed by CBN • NDIC Insured
+            </p>
+</footer>
+</main>
+<!-- Navigation Shell (BottomNavBar) -->
+<nav class="fixed bottom-0 left-0 w-full flex justify-around items-center px-4 py-3 pb-safe bg-surface/90 backdrop-blur-lg border-t border-outline-variant/30 shadow-[0_-4px_16px_rgba(98,0,238,0.08)] z-50 rounded-t-xl">
+<a class="flex flex-col items-center justify-center text-on-surface-variant px-4 py-1.5 hover:bg-surface-container-highest/50 active:scale-90 transition-all duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="home">home</span>
+<span class="font-tabular-label text-tabular-label mt-1">Home</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant px-4 py-1.5 hover:bg-surface-container-highest/50 active:scale-90 transition-all duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="grid_view">grid_view</span>
+<span class="font-tabular-label text-tabular-label mt-1">Services</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant px-4 py-1.5 hover:bg-surface-container-highest/50 active:scale-90 transition-all duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="smart_toy">smart_toy</span>
+<span class="font-tabular-label text-tabular-label mt-1">Assistant</span>
+</a>
+<a class="flex flex-col items-center justify-center bg-primary-container text-on-primary-container rounded-xl px-4 py-1.5 active:scale-90 transition-all duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="person" data-weight="fill">person</span>
+<span class="font-tabular-label text-tabular-label mt-1">Profile</span>
+</a>
+</nav>
+<script>
+        // Micro-interactions for the gauge
+        document.addEventListener('DOMContentLoaded', () => {
+            const gauge = document.querySelector('.security-gauge');
+            if (gauge) {
+                // Animate the stroke-dashoffset to reflect the percentage
+                // Full circle is 552.92 (2 * PI * 88)
+                // 85% = 552.92 * (1 - 0.85) = 82.93
+                setTimeout(() => {
+                    gauge.style.strokeDashoffset = '82.93';
+                }, 300);
+            }
+        });
+    </script>
+</body></html>

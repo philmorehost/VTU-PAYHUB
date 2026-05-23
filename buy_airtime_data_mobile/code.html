@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0, viewport-fit=cover" name="viewport"/>
+<title>PayHub - Buy Airtime &amp; Data</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;family=JetBrains+Mono:wght@500;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+            display: inline-block;
+            line-height: 1;
+            text-transform: none;
+            letter-spacing: normal;
+            word-wrap: normal;
+            white-space: nowrap;
+            direction: ltr;
+        }
+        .glass-card {
+            background: rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+        }
+        .custom-scrollbar::-webkit-scrollbar {
+            width: 4px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb {
+            background: #cbc3d9;
+            border-radius: 10px;
+        }
+    </style>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "secondary": "#b80049",
+                        "on-error-container": "#93000a",
+                        "surface-container": "#f0edec",
+                        "on-tertiary": "#ffffff",
+                        "on-surface-variant": "#494456",
+                        "surface-container-highest": "#e5e2e1",
+                        "on-secondary": "#ffffff",
+                        "surface-dim": "#dcd9d9",
+                        "on-tertiary-container": "#ffb79d",
+                        "error-container": "#ffdad6",
+                        "on-primary-container": "#d0beff",
+                        "on-tertiary-fixed-variant": "#802a00",
+                        "outline-variant": "#cbc3d9",
+                        "on-tertiary-fixed": "#380d00",
+                        "surface-container-low": "#f6f3f2",
+                        "on-background": "#1c1b1b",
+                        "surface-variant": "#e5e2e1",
+                        "on-primary-fixed-variant": "#5300cd",
+                        "secondary-container": "#e2165f",
+                        "primary-container": "#6200ee",
+                        "on-secondary-container": "#fffbff",
+                        "on-primary-fixed": "#22005d",
+                        "tertiary": "#6f2300",
+                        "surface-container-lowest": "#ffffff",
+                        "surface-tint": "#6d23f9",
+                        "on-secondary-fixed-variant": "#900038",
+                        "on-surface": "#1c1b1b",
+                        "on-secondary-fixed": "#400014",
+                        "tertiary-container": "#963200",
+                        "surface-bright": "#fcf9f8",
+                        "on-primary": "#ffffff",
+                        "background": "#fcf9f8",
+                        "primary": "#4800b2",
+                        "error": "#ba1a1a",
+                        "primary-fixed-dim": "#cfbdff",
+                        "tertiary-fixed-dim": "#ffb59a",
+                        "surface-container-high": "#ebe7e7",
+                        "primary-fixed": "#e8ddff",
+                        "outline": "#7a7488",
+                        "tertiary-fixed": "#ffdbcf",
+                        "inverse-on-surface": "#f3f0ef",
+                        "inverse-surface": "#313030",
+                        "inverse-primary": "#cfbdff",
+                        "secondary-fixed-dim": "#ffb2be",
+                        "surface": "#fcf9f8",
+                        "secondary-fixed": "#ffd9de",
+                        "on-error": "#ffffff"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "2xl": "1.5rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "container-padding": "24px",
+                        "gutter": "16px",
+                        "base": "8px",
+                        "card-gap": "20px"
+                    },
+                    "fontFamily": {
+                        "headline-md": ["Inter"],
+                        "tabular-label": ["JetBrains Mono"],
+                        "headline-lg-mobile": ["Inter"],
+                        "body-lg": ["Inter"],
+                        "headline-lg": ["Inter"],
+                        "body-sm": ["Inter"],
+                        "display-currency": ["JetBrains Mono"]
+                    },
+                    "fontSize": {
+                        "headline-md": ["20px", { "lineHeight": "28px", "fontWeight": "600" }],
+                        "tabular-label": ["12px", { "lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "500" }],
+                        "headline-lg-mobile": ["24px", { "lineHeight": "32px", "fontWeight": "700" }],
+                        "body-lg": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+                        "headline-lg": ["32px", { "lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "700" }],
+                        "body-sm": ["14px", { "lineHeight": "20px", "fontWeight": "400" }],
+                        "display-currency": ["40px", { "lineHeight": "48px", "letterSpacing": "-0.02em", "fontWeight": "700" }]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background text-on-background font-body-lg min-h-screen pb-24">
+<!-- TopAppBar -->
+<header class="fixed top-0 w-full z-50 bg-surface/80 dark:bg-surface-container-low/80 backdrop-blur-xl shadow-sm dark:shadow-none">
+<div class="flex justify-between items-center px-container-padding h-16 w-full max-w-screen-xl mx-auto">
+<div class="flex items-center gap-3">
+<button class="material-symbols-outlined text-primary active:scale-95 transition-transform" data-icon="arrow_back">arrow_back</button>
+<h1 class="font-headline-lg-mobile text-headline-lg-mobile font-bold text-primary dark:text-primary-fixed-dim">PayHub</h1>
+</div>
+<div class="flex items-center gap-4">
+<span class="material-symbols-outlined text-on-surface-variant" data-icon="notifications">notifications</span>
+<div class="w-8 h-8 rounded-full bg-primary/20 flex items-center justify-center overflow-hidden border border-primary/10">
+<img alt="User Profile" class="w-full h-full object-cover" data-alt="A professional headshot of a young adult with a friendly expression, set against a soft-focus office background. The lighting is bright and clean, typical of a high-end corporate mobile app profile. The image has a subtle cool tint to match the modern fintech aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBbQ8IxZMnkaAWESBG5hrHH96OkAuMhwmSWWEbcK7ZoFeSCcVSmV3vlx_d8NCvq3GeFjx9tXw-KNXWtAO3QBqqGVi8w2A20Cej1jCsCdxWi1Tr8ne3VYPfR38CsZ_XQDspDufgRuHf5HKS4yTuvllSNW-WiUdCUulTK3b8OkpDWjLD4x9TuLFrgokIHngPLH-IUUy9rxKnJoY8DvZnKjPH4SE_J5ahTZoT0m-Snbl_BMgDJgsmnL7UKVjlyLxblWXmJK0r8JOGBiow"/>
+</div>
+</div>
+</div>
+</header>
+<main class="pt-24 px-container-padding max-w-md mx-auto space-y-6">
+<!-- Toggle Switch -->
+<div class="flex p-1 bg-surface-container rounded-2xl">
+<button class="flex-1 py-3 text-center rounded-xl font-headline-md text-tabular-label transition-all duration-300 bg-primary shadow-lg text-on-primary" id="tab-airtime" onclick="switchTab('airtime')">
+                Airtime
+            </button>
+<button class="flex-1 py-3 text-center rounded-xl font-headline-md text-tabular-label transition-all duration-300 text-on-surface-variant" id="tab-data" onclick="switchTab('data')">
+                Data Bundle
+            </button>
+</div>
+<!-- Cashback Banner -->
+<div class="relative overflow-hidden bg-gradient-to-br from-primary to-primary-container p-4 rounded-2xl shadow-lg border border-primary-fixed/20">
+<div class="relative z-10 flex items-center justify-between">
+<div class="flex items-center gap-3">
+<div class="bg-white/20 p-2 rounded-lg backdrop-blur-md">
+<span class="material-symbols-outlined text-white" data-icon="redeem">redeem</span>
+</div>
+<div>
+<p class="text-white font-bold text-body-lg">Cashback Reward</p>
+<p class="text-white/80 text-tabular-label">Earn 3% back on every top-up</p>
+</div>
+</div>
+<div class="bg-secondary px-3 py-1 rounded-full">
+<span class="text-white font-bold text-tabular-label">ACTIVE</span>
+</div>
+</div>
+<!-- Decorative circle -->
+<div class="absolute -right-4 -bottom-4 w-24 h-24 bg-white/10 rounded-full blur-2xl"></div>
+</div>
+<!-- Transaction Card -->
+<section class="bg-surface-container-lowest p-6 rounded-2xl shadow-sm border border-outline-variant/30 space-y-6">
+<!-- Phone Number Input -->
+<div class="space-y-2">
+<label class="text-on-surface-variant font-tabular-label text-tabular-label block">RECIPIENT PHONE NUMBER</label>
+<div class="relative group">
+<input class="w-full h-14 pl-4 pr-12 bg-surface-container-low border-2 border-transparent focus:border-primary focus:ring-0 rounded-xl font-headline-md transition-all outline-none" id="phoneInput" placeholder="0801 234 5678" type="tel"/>
+<button class="absolute right-4 top-1/2 -translate-y-1/2 material-symbols-outlined text-primary" data-icon="contact_page">contact_page</button>
+</div>
+<div class="flex gap-2 pt-1">
+<span class="px-2 py-1 bg-surface-container-high rounded text-[10px] font-bold text-on-surface-variant">MTN</span>
+<span class="px-2 py-1 bg-surface-container-high rounded text-[10px] font-bold text-on-surface-variant">AIRTEL</span>
+<span class="px-2 py-1 bg-surface-container-high rounded text-[10px] font-bold text-on-surface-variant">GLO</span>
+</div>
+</div>
+<!-- Quick Amounts Grid -->
+<div class="space-y-3">
+<label class="text-on-surface-variant font-tabular-label text-tabular-label block">SELECT AMOUNT</label>
+<div class="grid grid-cols-2 gap-3">
+<button class="amount-btn py-4 rounded-xl border-2 border-outline-variant/30 font-display-currency text-body-lg text-on-surface-variant hover:border-primary/50 transition-all active:scale-95" onclick="selectAmount(100)">
+                        ₦100
+                    </button>
+<button class="amount-btn py-4 rounded-xl border-2 border-outline-variant/30 font-display-currency text-body-lg text-on-surface-variant hover:border-primary/50 transition-all active:scale-95" onclick="selectAmount(200)">
+                        ₦200
+                    </button>
+<button class="amount-btn py-4 rounded-xl border-2 border-outline-variant/30 font-display-currency text-body-lg text-on-surface-variant hover:border-primary/50 transition-all active:scale-95" onclick="selectAmount(500)">
+                        ₦500
+                    </button>
+<button class="amount-btn py-4 rounded-xl border-2 border-outline-variant/30 font-display-currency text-body-lg text-on-surface-variant hover:border-primary/50 transition-all active:scale-95" onclick="selectAmount(1000)">
+                        ₦1,000
+                    </button>
+</div>
+<div class="pt-2">
+<div class="relative">
+<span class="absolute left-4 top-1/2 -translate-y-1/2 font-bold text-on-surface-variant">₦</span>
+<input class="w-full h-12 pl-8 pr-4 bg-surface-container-low border-b-2 border-outline-variant focus:border-primary focus:ring-0 rounded-t-lg transition-all outline-none font-tabular-label" id="customAmount" placeholder="Enter Custom Amount" type="number"/>
+</div>
+</div>
+</div>
+</section>
+<!-- Transaction Summary Card -->
+<section class="glass-card p-6 rounded-[24px] border border-primary/10 space-y-4">
+<h3 class="font-headline-md text-headline-md text-primary">Transaction Summary</h3>
+<div class="space-y-3 divide-y divide-outline-variant/20">
+<div class="flex justify-between py-2">
+<span class="text-on-surface-variant text-body-sm">Service Type</span>
+<span class="font-bold text-on-surface" id="summaryService">Airtime Top-up</span>
+</div>
+<div class="flex justify-between py-2">
+<span class="text-on-surface-variant text-body-sm">Phone Number</span>
+<span class="font-bold text-on-surface" id="summaryPhone">---</span>
+</div>
+<div class="flex justify-between py-2">
+<span class="text-on-surface-variant text-body-sm">Network</span>
+<span class="font-bold text-on-surface" id="summaryNetwork">Detected...</span>
+</div>
+<div class="flex justify-between pt-4">
+<span class="text-on-surface-variant font-bold">Total Payable</span>
+<span class="text-primary font-display-currency text-headline-md" id="summaryTotal">₦0.00</span>
+</div>
+</div>
+</section>
+<!-- Terms -->
+<p class="text-center text-on-surface-variant text-tabular-label px-6">
+            By clicking Purchase Now, you agree to our terms of service regarding digital top-ups.
+        </p>
+</main>
+<!-- Bottom Action Area -->
+<div class="fixed bottom-0 left-0 w-full bg-surface/90 backdrop-blur-lg border-t border-outline-variant/30 px-container-padding py-4 pb-safe z-50">
+<button class="w-full bg-primary h-14 rounded-2xl flex items-center justify-center gap-3 text-on-primary font-headline-md text-headline-md shadow-lg shadow-primary/20 active:scale-95 transition-all" id="purchaseBtn">
+<span class="material-symbols-outlined" data-icon="bolt">bolt</span>
+            Purchase Now
+        </button>
+</div>
+<!-- BottomNavBar -->
+<nav class="fixed bottom-0 left-0 w-full flex justify-around items-center px-4 py-3 pb-safe bg-surface/90 dark:bg-inverse-surface/90 backdrop-blur-lg border-t border-outline-variant/30 hidden">
+<div class="flex flex-col items-center justify-center bg-primary-container dark:bg-primary text-on-primary-container dark:text-on-primary rounded-xl px-4 py-1.5 transition-all duration-200">
+<span class="material-symbols-outlined" data-icon="home">home</span>
+<span class="font-tabular-label text-tabular-label">Home</span>
+</div>
+<div class="flex flex-col items-center justify-center text-on-surface-variant dark:text-outline-variant px-4 py-1.5 hover:bg-surface-container-highest/50 active:scale-90 transition-all duration-200">
+<span class="material-symbols-outlined" data-icon="grid_view">grid_view</span>
+<span class="font-tabular-label text-tabular-label">Services</span>
+</div>
+<div class="flex flex-col items-center justify-center text-on-surface-variant dark:text-outline-variant px-4 py-1.5 hover:bg-surface-container-highest/50 active:scale-90 transition-all duration-200">
+<span class="material-symbols-outlined" data-icon="smart_toy">smart_toy</span>
+<span class="font-tabular-label text-tabular-label">Assistant</span>
+</div>
+<div class="flex flex-col items-center justify-center text-on-surface-variant dark:text-outline-variant px-4 py-1.5 hover:bg-surface-container-highest/50 active:scale-90 transition-all duration-200">
+<span class="material-symbols-outlined" data-icon="person">person</span>
+<span class="font-tabular-label text-tabular-label">Profile</span>
+</div>
+</nav>
+<script>
+        let currentTab = 'airtime';
+        let selectedAmountValue = 0;
+
+        function switchTab(tab) {
+            currentTab = tab;
+            const airBtn = document.getElementById('tab-airtime');
+            const dataBtn = document.getElementById('tab-data');
+            const summaryService = document.getElementById('summaryService');
+
+            if(tab === 'airtime') {
+                airBtn.classList.add('bg-primary', 'text-on-primary', 'shadow-lg');
+                airBtn.classList.remove('text-on-surface-variant');
+                dataBtn.classList.remove('bg-primary', 'text-on-primary', 'shadow-lg');
+                dataBtn.classList.add('text-on-surface-variant');
+                summaryService.textContent = "Airtime Top-up";
+            } else {
+                dataBtn.classList.add('bg-primary', 'text-on-primary', 'shadow-lg');
+                dataBtn.classList.remove('text-on-surface-variant');
+                airBtn.classList.remove('bg-primary', 'text-on-primary', 'shadow-lg');
+                airBtn.classList.add('text-on-surface-variant');
+                summaryService.textContent = "Data Bundle";
+            }
+        }
+
+        function selectAmount(amount) {
+            selectedAmountValue = amount;
+            document.getElementById('customAmount').value = '';
+            document.getElementById('summaryTotal').textContent = '₦' + amount.toLocaleString();
+            
+            // Highlight selected button
+            const buttons = document.querySelectorAll('.amount-btn');
+            buttons.forEach(btn => {
+                if(btn.textContent.includes(amount.toLocaleString())) {
+                    btn.classList.add('border-primary', 'bg-primary/5', 'text-primary');
+                    btn.classList.remove('border-outline-variant/30', 'text-on-surface-variant');
+                } else {
+                    btn.classList.remove('border-primary', 'bg-primary/5', 'text-primary');
+                    btn.classList.add('border-outline-variant/30', 'text-on-surface-variant');
+                }
+            });
+        }
+
+        document.getElementById('customAmount').addEventListener('input', (e) => {
+            const val = e.target.value;
+            if(val) {
+                document.getElementById('summaryTotal').textContent = '₦' + parseInt(val).toLocaleString();
+                // Clear highlights
+                document.querySelectorAll('.amount-btn').forEach(btn => {
+                    btn.classList.remove('border-primary', 'bg-primary/5', 'text-primary');
+                    btn.classList.add('border-outline-variant/30', 'text-on-surface-variant');
+                });
+            } else {
+                document.getElementById('summaryTotal').textContent = '₦0';
+            }
+        });
+
+        document.getElementById('phoneInput').addEventListener('input', (e) => {
+            const val = e.target.value;
+            document.getElementById('summaryPhone').textContent = val || '---';
+            
+            // Simple network detection simulation
+            const network = document.getElementById('summaryNetwork');
+            if(val.startsWith('080') || val.startsWith('0703') || val.startsWith('0903')) {
+                network.textContent = 'MTN Nigeria';
+                network.className = 'font-bold text-yellow-600';
+            } else if(val.startsWith('0802') || val.startsWith('0902') || val.startsWith('0701')) {
+                network.textContent = 'Airtel NG';
+                network.className = 'font-bold text-red-600';
+            } else if(val.startsWith('0805') || val.startsWith('0705')) {
+                network.textContent = 'Glo Mobile';
+                network.className = 'font-bold text-green-600';
+            } else {
+                network.textContent = val.length > 5 ? 'Checking...' : 'Detected...';
+                network.className = 'font-bold text-on-surface';
+            }
+        });
+
+        document.getElementById('purchaseBtn').addEventListener('click', () => {
+            const btn = document.getElementById('purchaseBtn');
+            const originalContent = btn.innerHTML;
+            btn.innerHTML = '<span class="material-symbols-outlined animate-spin" data-icon="progress_activity">progress_activity</span> Processing...';
+            btn.disabled = true;
+            btn.classList.add('opacity-80');
+
+            setTimeout(() => {
+                btn.innerHTML = '<span class="material-symbols-outlined" data-icon="check_circle">check_circle</span> Success!';
+                btn.classList.replace('bg-primary', 'bg-green-600');
+                
+                setTimeout(() => {
+                    btn.innerHTML = originalContent;
+                    btn.classList.replace('bg-green-600', 'bg-primary');
+                    btn.disabled = false;
+                    btn.classList.remove('opacity-80');
+                }, 2000);
+            }, 1500);
+        });
+    </script>
+</body></html>

@@ -1,0 +1,487 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>PayHub Admin | AI Fine-Tuning Dashboard</title>
+<!-- Fonts and Icons -->
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&amp;family=JetBrains+Mono:wght@400;500;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Tailwind CSS -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "surface-bright": "#fcf9f8",
+                    "on-primary-fixed": "#22005d",
+                    "on-tertiary-container": "#ffb79d",
+                    "tertiary": "#6f2300",
+                    "surface-container-lowest": "#ffffff",
+                    "primary-fixed": "#e8ddff",
+                    "primary-fixed-dim": "#cfbdff",
+                    "on-tertiary": "#ffffff",
+                    "on-surface-variant": "#494456",
+                    "tertiary-container": "#963200",
+                    "surface-container": "#f0edec",
+                    "error": "#ba1a1a",
+                    "on-secondary": "#ffffff",
+                    "on-tertiary-fixed": "#380d00",
+                    "surface-tint": "#6d23f9",
+                    "on-error": "#ffffff",
+                    "tertiary-fixed": "#ffdbcf",
+                    "tertiary-fixed-dim": "#ffb59a",
+                    "inverse-on-surface": "#f3f0ef",
+                    "outline-variant": "#cbc3d9",
+                    "on-error-container": "#93000a",
+                    "surface-container-highest": "#e5e2e1",
+                    "surface": "#fcf9f8",
+                    "secondary-fixed-dim": "#ffb2be",
+                    "primary-container": "#6200ee",
+                    "on-tertiary-fixed-variant": "#802a00",
+                    "background": "#fcf9f8",
+                    "secondary-fixed": "#ffd9de",
+                    "on-primary": "#ffffff",
+                    "secondary-container": "#e2165f",
+                    "on-secondary-fixed": "#400014",
+                    "on-surface": "#1c1b1b",
+                    "on-primary-container": "#d0beff",
+                    "inverse-primary": "#cfbdff",
+                    "surface-variant": "#e5e2e1",
+                    "surface-container-low": "#f6f3f2",
+                    "surface-dim": "#dcd9d9",
+                    "on-primary-fixed-variant": "#5300cd",
+                    "error-container": "#ffdad6",
+                    "on-secondary-container": "#fffbff",
+                    "on-secondary-fixed-variant": "#900038",
+                    "inverse-surface": "#313030",
+                    "surface-container-high": "#ebe7e7",
+                    "on-background": "#1c1b1b",
+                    "secondary": "#b80049",
+                    "primary": "#4800b2",
+                    "outline": "#7a7488"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "card-gap": "20px",
+                    "base": "8px",
+                    "gutter": "16px",
+                    "container-padding": "24px"
+            },
+            "fontFamily": {
+                    "headline-lg": ["Inter"],
+                    "body-sm": ["Inter"],
+                    "headline-md": ["Inter"],
+                    "body-lg": ["Inter"],
+                    "display-currency": ["JetBrains Mono"],
+                    "tabular-label": ["JetBrains Mono"],
+                    "headline-lg-mobile": ["Inter"]
+            },
+            "fontSize": {
+                    "headline-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "700"}],
+                    "body-sm": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                    "headline-md": ["20px", {"lineHeight": "28px", "fontWeight": "600"}],
+                    "body-lg": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                    "display-currency": ["40px", {"lineHeight": "48px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                    "tabular-label": ["12px", {"lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "500"}],
+                    "headline-lg-mobile": ["24px", {"lineHeight": "32px", "fontWeight": "700"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+            vertical-align: middle;
+        }
+        .glass-card {
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+        }
+        .custom-scrollbar::-webkit-scrollbar {
+            width: 4px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb {
+            background: #cbc3d9;
+            border-radius: 10px;
+        }
+    </style>
+</head>
+<body class="bg-background text-on-background font-body-lg">
+<!-- Sidebar Navigation Shell -->
+<aside class="flex flex-col fixed left-0 top-0 h-full border-r border-outline-variant/30 px-4 py-6 z-50 bg-surface-container-low dark:bg-surface-container-lowest w-72 hidden md:flex">
+<div class="mb-10 px-4">
+<h1 class="text-headline-md font-headline-md font-black text-primary dark:text-primary-fixed-dim">PayHub Admin</h1>
+<p class="text-body-sm font-body-sm text-on-surface-variant">System Operator</p>
+</div>
+<nav class="flex flex-col gap-2 flex-grow">
+<a class="flex items-center gap-base text-on-surface-variant dark:text-outline-variant px-4 py-3 hover:bg-surface-container-high transition-all active:translate-x-1 duration-150" href="#">
+<span class="material-symbols-outlined">dashboard</span>
+<span class="font-body-sm text-body-sm">Dashboard</span>
+</a>
+<a class="flex items-center gap-base bg-primary-container text-on-primary-container rounded-lg px-4 py-3 font-bold active:translate-x-1 transition-transform duration-150" href="#">
+<span class="material-symbols-outlined">analytics</span>
+<span class="font-body-sm text-body-sm">AI Training Logs</span>
+</a>
+<a class="flex items-center gap-base text-on-surface-variant dark:text-outline-variant px-4 py-3 hover:bg-surface-container-high transition-all" href="#">
+<span class="material-symbols-outlined">receipt_long</span>
+<span class="font-body-sm text-body-sm">Transactions</span>
+</a>
+<a class="flex items-center gap-base text-on-surface-variant dark:text-outline-variant px-4 py-3 hover:bg-surface-container-high transition-all" href="#">
+<span class="material-symbols-outlined">group</span>
+<span class="font-body-sm text-body-sm">Users</span>
+</a>
+<a class="flex items-center gap-base text-on-surface-variant dark:text-outline-variant px-4 py-3 hover:bg-surface-container-high transition-all" href="#">
+<span class="material-symbols-outlined">shield</span>
+<span class="font-body-sm text-body-sm">Security</span>
+</a>
+<a class="flex items-center gap-base text-on-surface-variant dark:text-outline-variant px-4 py-3 hover:bg-surface-container-high transition-all" href="#">
+<span class="material-symbols-outlined">settings</span>
+<span class="font-body-sm text-body-sm">App Settings</span>
+</a>
+</nav>
+<button class="mt-auto mx-4 bg-primary text-on-primary py-3 rounded-xl font-bold shadow-lg hover:brightness-110 active:scale-95 transition-all">
+            Generate Report
+        </button>
+</aside>
+<!-- Main Content Canvas -->
+<main class="md:ml-72 min-h-screen">
+<!-- Top Navigation Bar -->
+<header class="flex justify-between items-center w-full px-container-padding h-16 sticky top-0 z-40 bg-surface/80 backdrop-blur-xl dark:bg-surface-container/80 shadow-[0px_4px_16px_rgba(98,0,238,0.08)]">
+<div class="flex items-center gap-gutter">
+<span class="md:hidden material-symbols-outlined text-primary">menu</span>
+<div class="relative hidden sm:block">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-outline text-sm">search</span>
+<input class="pl-10 pr-4 py-1.5 bg-surface-container-low border-none rounded-full text-body-sm focus:ring-2 focus:ring-primary w-64 transition-all" placeholder="Search training logs..." type="text"/>
+</div>
+</div>
+<div class="flex items-center gap-gutter">
+<button class="p-2 rounded-full hover:bg-primary-container/20 transition-colors">
+<span class="material-symbols-outlined text-on-surface-variant">notifications</span>
+</button>
+<button class="p-2 rounded-full hover:bg-primary-container/20 transition-colors">
+<span class="material-symbols-outlined text-on-surface-variant">help_outline</span>
+</button>
+<div class="h-8 w-8 rounded-full bg-primary-container flex items-center justify-center overflow-hidden border border-primary/20">
+<img alt="Admin Profile" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCFrZyaEVYkCIfXwHo8xqJlKIJ4S7I3fAgZHPkwLvz5j-Pp_l608ZriGE6273apDcV4hpyvkRd-xN62c9SUz3yH77ReR20-Jzc2pYv4NB7yZ7K1KljRl7TyJ7rH7yUBZ-Mx4VoIPrjbU-TkflU1K6cEQfwPbbwkgDBhqiKzMTjiyyWW02CiCj7PrXZhT6GWBNuJu9_19vSne4AjmVp5-G_eRY8a8Gl-zMpM2MjImmdJCRCG4V_oYyfiGBP1cs2hTv97qsIWzCJ44aU"/>
+</div>
+</div>
+</header>
+<div class="p-container-padding space-y-gutter">
+<!-- Header Title & Filters -->
+<div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+<div>
+<h2 class="font-headline-lg text-headline-lg text-on-background">Fine-Tuning Dashboard</h2>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Reviewing LLM performance and retraining handlers for VTU transactions.</p>
+</div>
+<div class="flex flex-wrap gap-base">
+<button class="flex items-center gap-2 px-4 py-2 bg-surface-container-high rounded-lg text-body-sm border border-outline-variant/30 hover:border-primary transition-all">
+<span class="material-symbols-outlined text-[18px]">filter_list</span>
+                        Confidence &lt; 50%
+                    </button>
+<button class="flex items-center gap-2 px-4 py-2 bg-surface-container-high rounded-lg text-body-sm border border-outline-variant/30 hover:border-primary transition-all">
+<span class="material-symbols-outlined text-[18px]">sentiment_very_dissatisfied</span>
+                        Negative Sentiment
+                    </button>
+<button class="flex items-center gap-2 px-4 py-2 bg-primary-container text-on-primary-container rounded-lg text-body-sm font-bold shadow-sm">
+<span class="material-symbols-outlined text-[18px]">refresh</span>
+                        Re-sync Logs
+                    </button>
+</div>
+</div>
+<!-- Metric Cards (Failure Analysis Overview) -->
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-card-gap">
+<!-- Hallucination Rate -->
+<div class="glass-card p-gutter rounded-xl shadow-sm border-l-4 border-l-secondary relative overflow-hidden">
+<div class="absolute -right-2 -top-2 opacity-5 scale-150 pointer-events-none">
+<span class="material-symbols-outlined text-[120px]">psychology_alt</span>
+</div>
+<span class="font-tabular-label text-tabular-label text-secondary uppercase tracking-wider">Hallucination Rate</span>
+<div class="flex items-baseline gap-2 mt-2">
+<span class="font-headline-lg text-headline-lg">12.4%</span>
+<span class="text-secondary text-body-sm flex items-center font-bold">
+<span class="material-symbols-outlined text-sm">arrow_upward</span> 2.1%
+                        </span>
+</div>
+<p class="text-body-sm text-on-surface-variant mt-1">Last 24 hours</p>
+</div>
+<!-- Intent Mismatch -->
+<div class="glass-card p-gutter rounded-xl shadow-sm border-l-4 border-l-primary">
+<span class="font-tabular-label text-tabular-label text-primary uppercase tracking-wider">Intent Mismatch</span>
+<div class="flex items-baseline gap-2 mt-2">
+<span class="font-headline-lg text-headline-lg">8.7%</span>
+<span class="text-primary text-body-sm flex items-center font-bold">
+<span class="material-symbols-outlined text-sm">arrow_downward</span> 0.5%
+                        </span>
+</div>
+<p class="text-body-sm text-on-surface-variant mt-1">Lower than average</p>
+</div>
+<!-- Low Confidence Responses -->
+<div class="glass-card p-gutter rounded-xl shadow-sm border-l-4 border-l-tertiary">
+<span class="font-tabular-label text-tabular-label text-tertiary-container uppercase tracking-wider">Low Confidence</span>
+<div class="flex items-baseline gap-2 mt-2">
+<span class="font-headline-lg text-headline-lg">246</span>
+<span class="text-on-surface-variant text-body-sm">items</span>
+</div>
+<p class="text-body-sm text-on-surface-variant mt-1">Requiring manual review</p>
+</div>
+<!-- Total Retrained -->
+<div class="bg-primary p-gutter rounded-xl shadow-[0px_8px_24px_rgba(98,0,238,0.2)]">
+<span class="font-tabular-label text-tabular-label text-on-primary-container uppercase tracking-wider">Fine-tuned Today</span>
+<div class="flex items-baseline gap-2 mt-2">
+<span class="font-headline-lg text-headline-lg text-on-primary">1,208</span>
+</div>
+<p class="text-body-sm text-on-primary/70 mt-1">Auto-updated handlers</p>
+</div>
+</div>
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-card-gap">
+<!-- Training Logs Table -->
+<div class="lg:col-span-8 space-y-gutter">
+<div class="glass-card rounded-2xl overflow-hidden shadow-sm">
+<div class="px-6 py-4 border-b border-outline-variant/20 bg-surface-container-low flex justify-between items-center">
+<h3 class="font-headline-md text-headline-md">Live Training Logs</h3>
+<span class="px-2 py-1 bg-secondary-container text-on-secondary-container text-tabular-label rounded font-bold">LIVE FEED</span>
+</div>
+<div class="overflow-x-auto custom-scrollbar">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="bg-surface-container/50 text-on-surface-variant">
+<th class="px-6 py-4 font-tabular-label text-tabular-label uppercase">User Query</th>
+<th class="px-6 py-4 font-tabular-label text-tabular-label uppercase">Intent</th>
+<th class="px-6 py-4 font-tabular-label text-tabular-label uppercase text-right">Confidence</th>
+<th class="px-6 py-4 font-tabular-label text-tabular-label uppercase text-center">Status</th>
+<th class="px-6 py-4"></th>
+</tr>
+</thead>
+<tbody class="divide-y divide-outline-variant/10">
+<tr class="hover:bg-primary-container/5 transition-colors group cursor-pointer" onclick="selectLog('01')">
+<td class="px-6 py-4">
+<p class="font-body-sm text-body-sm max-w-xs truncate">"Why is my ClubKonnect data still pending after 2 hours?"</p>
+<span class="font-tabular-label text-[10px] text-outline">10:45:22 AM</span>
+</td>
+<td class="px-6 py-4">
+<span class="px-2 py-1 bg-surface-container-high rounded text-xs font-medium border border-outline-variant/30">SUPPORT_QUERY</span>
+</td>
+<td class="px-6 py-4 text-right">
+<span class="font-display-currency text-body-lg text-secondary">42%</span>
+</td>
+<td class="px-6 py-4 text-center">
+<span class="px-3 py-1 bg-error-container text-on-error-container text-[11px] rounded-full font-bold">PENDING</span>
+</td>
+<td class="px-6 py-4 text-right">
+<span class="material-symbols-outlined text-outline group-hover:text-primary transition-colors">edit_note</span>
+</td>
+</tr>
+<tr class="hover:bg-primary-container/5 transition-colors group cursor-pointer" onclick="selectLog('02')">
+<td class="px-6 py-4">
+<p class="font-body-sm text-body-sm max-w-xs truncate">"Top up N5000 to 08012345678 MTN"</p>
+<span class="font-tabular-label text-[10px] text-outline">10:42:01 AM</span>
+</td>
+<td class="px-6 py-4">
+<span class="px-2 py-1 bg-surface-container-high rounded text-xs font-medium border border-outline-variant/30">VTU_PURCHASE</span>
+</td>
+<td class="px-6 py-4 text-right">
+<span class="font-display-currency text-body-lg text-primary">98%</span>
+</td>
+<td class="px-6 py-4 text-center">
+<span class="px-3 py-1 bg-on-primary-container/20 text-on-primary-fixed-variant text-[11px] rounded-full font-bold">FIXED</span>
+</td>
+<td class="px-6 py-4 text-right">
+<span class="material-symbols-outlined text-outline group-hover:text-primary transition-colors">check_circle</span>
+</td>
+</tr>
+<tr class="hover:bg-primary-container/5 transition-colors group cursor-pointer">
+<td class="px-6 py-4">
+<p class="font-body-sm text-body-sm max-w-xs truncate">"I think your API for VTU.ng is slow today."</p>
+<span class="font-tabular-label text-[10px] text-outline">10:38:15 AM</span>
+</td>
+<td class="px-6 py-4">
+<span class="px-2 py-1 bg-surface-container-high rounded text-xs font-medium border border-outline-variant/30">FEEDBACK_GENERIC</span>
+</td>
+<td class="px-6 py-4 text-right">
+<span class="font-display-currency text-body-lg text-tertiary-container">61%</span>
+</td>
+<td class="px-6 py-4 text-center">
+<span class="px-3 py-1 bg-surface-container-highest text-on-surface-variant text-[11px] rounded-full font-bold">IGNORED</span>
+</td>
+<td class="px-6 py-4 text-right">
+<span class="material-symbols-outlined text-outline group-hover:text-primary transition-colors">edit_note</span>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<!-- Common Failure Points (Bento Section) -->
+<div class="grid grid-cols-1 md:grid-cols-2 gap-card-gap">
+<div class="glass-card p-6 rounded-2xl">
+<div class="flex items-center justify-between mb-4">
+<h4 class="font-headline-md text-headline-md">API Comprehension Errors</h4>
+<span class="material-symbols-outlined text-secondary">trending_up</span>
+</div>
+<div class="space-y-4">
+<div class="space-y-1">
+<div class="flex justify-between text-body-sm mb-1">
+<span>ClubKonnect Schema</span>
+<span class="font-bold">42% Miss</span>
+</div>
+<div class="w-full bg-surface-container-highest h-2 rounded-full overflow-hidden">
+<div class="bg-secondary h-full" style="width: 42%;"></div>
+</div>
+</div>
+<div class="space-y-1">
+<div class="flex justify-between text-body-sm mb-1">
+<span>VTU.ng Callbacks</span>
+<span class="font-bold">18% Miss</span>
+</div>
+<div class="w-full bg-surface-container-highest h-2 rounded-full overflow-hidden">
+<div class="bg-primary h-full" style="width: 18%;"></div>
+</div>
+</div>
+</div>
+</div>
+<div class="glass-card p-6 rounded-2xl relative">
+<div class="flex items-center justify-between mb-2">
+<h4 class="font-headline-md text-headline-md">Negative Sentiment Hotspots</h4>
+</div>
+<div class="flex items-center justify-center h-32">
+<div class="relative w-full h-full flex items-center justify-center">
+<!-- Simplified Data Viz Illustration -->
+<div class="absolute w-24 h-24 bg-primary/10 rounded-full animate-pulse"></div>
+<div class="absolute w-16 h-16 bg-secondary/20 rounded-full"></div>
+<div class="flex flex-col items-center">
+<span class="text-headline-lg font-bold text-secondary">Failed Payments</span>
+<p class="text-body-sm text-on-surface-variant">Top user frustration point</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Fine-Tuning Playground Sidebar -->
+<div class="lg:col-span-4 space-y-gutter">
+<section class="bg-surface-container-lowest border border-primary/20 rounded-2xl shadow-xl p-6 sticky top-20" id="fine-tune-panel">
+<div class="flex items-center gap-2 mb-6 text-primary">
+<span class="material-symbols-outlined">auto_fix_high</span>
+<h3 class="font-headline-md text-headline-md">Training Playground</h3>
+</div>
+<div class="py-12 text-center space-y-4" id="no-selection-state">
+<div class="w-16 h-16 bg-surface-container rounded-full flex items-center justify-center mx-auto">
+<span class="material-symbols-outlined text-outline text-3xl">touch_app</span>
+</div>
+<p class="text-on-surface-variant font-body-sm">Select a log from the table to start fine-tuning the AI response.</p>
+</div>
+<div class="hidden space-y-gutter" id="active-edit-state">
+<div class="space-y-2">
+<label class="font-tabular-label text-tabular-label text-on-surface-variant uppercase">Original Query</label>
+<div class="p-3 bg-surface-container rounded-lg text-body-sm italic border border-outline-variant/30">
+                                    "Why is my ClubKonnect data still pending after 2 hours?"
+                                </div>
+</div>
+<div class="space-y-2">
+<label class="font-tabular-label text-tabular-label text-on-surface-variant uppercase">Correct Intent</label>
+<select class="w-full bg-surface-bright border-outline-variant rounded-lg text-body-sm focus:ring-primary focus:border-primary">
+<option>SUPPORT_QUERY</option>
+<option>API_FAILURE_REPORT</option>
+<option>TRANSACTION_STATUS</option>
+<option>GENERAL_COMPLAINT</option>
+</select>
+</div>
+<div class="space-y-2">
+<label class="font-tabular-label text-tabular-label text-on-surface-variant uppercase">Golden Response (Manual Correction)</label>
+<textarea class="w-full bg-surface-bright border-outline-variant rounded-lg text-body-sm focus:ring-primary focus:border-primary p-3" placeholder="Enter the ideal response for this query..." rows="4"></textarea>
+</div>
+<div class="p-4 bg-tertiary-fixed rounded-xl border border-tertiary-fixed-dim/30">
+<div class="flex items-start gap-3">
+<span class="material-symbols-outlined text-tertiary text-lg">info</span>
+<p class="text-on-tertiary-fixed text-[12px] leading-tight">Updating this log will automatically adjust the neural weighting for similar queries involving <b>ClubKonnect</b>.</p>
+</div>
+</div>
+<div class="flex gap-base">
+<button class="flex-1 py-3 bg-primary text-on-primary rounded-xl font-bold shadow-md hover:brightness-110 transition-all active:scale-95">
+                                    Apply &amp; Re-train
+                                </button>
+<button class="px-4 py-3 bg-surface-container-high rounded-xl text-on-surface-variant hover:bg-surface-container-highest" onclick="resetSelection()">
+<span class="material-symbols-outlined">close</span>
+</button>
+</div>
+</div>
+</section>
+<!-- User Sentiment Pulse -->
+<div class="glass-card rounded-2xl p-6">
+<h4 class="font-headline-md text-headline-md mb-4">Neural Health</h4>
+<div class="flex items-center justify-between p-4 bg-surface-container-lowest rounded-xl border border-outline-variant/10">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-full bg-emerald-100 flex items-center justify-center">
+<span class="material-symbols-outlined text-emerald-600">check_circle</span>
+</div>
+<div>
+<p class="font-bold text-body-sm">Model Accuracy</p>
+<p class="text-[12px] text-on-surface-variant">Stable at 94.2%</p>
+</div>
+</div>
+<span class="material-symbols-outlined text-outline">trending_flat</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Trust Marker Footer -->
+<footer class="p-container-padding flex flex-col md:flex-row justify-between items-center border-t border-outline-variant/20 gap-4 mt-12">
+<div class="flex items-center gap-gutter opacity-60">
+<span class="px-2 py-1 border border-primary text-primary rounded text-[10px] font-bold">NDIC INSURED</span>
+<span class="px-2 py-1 border border-primary text-primary rounded text-[10px] font-bold">PCI DSS COMPLIANT</span>
+</div>
+<p class="text-on-surface-variant font-body-sm">© 2024 PayHub Admin System • 1.2M+ Daily Requests Handled</p>
+</footer>
+</main>
+<!-- Mobile Navigation Shell (Bottom Bar) -->
+<nav class="md:hidden fixed bottom-0 left-0 right-0 bg-surface/90 backdrop-blur-xl border-t border-outline-variant/10 flex justify-around py-2 z-50">
+<a class="flex flex-col items-center gap-1 text-on-surface-variant" href="#">
+<span class="material-symbols-outlined">dashboard</span>
+<span class="text-[10px]">Home</span>
+</a>
+<a class="flex flex-col items-center gap-1 text-primary font-bold" href="#">
+<span class="material-symbols-outlined">analytics</span>
+<span class="text-[10px]">AI Logs</span>
+</a>
+<a class="flex flex-col items-center gap-1 text-on-surface-variant" href="#">
+<span class="material-symbols-outlined">shield</span>
+<span class="text-[10px]">Security</span>
+</a>
+<a class="flex flex-col items-center gap-1 text-on-surface-variant" href="#">
+<span class="material-symbols-outlined">settings</span>
+<span class="text-[10px]">Settings</span>
+</a>
+</nav>
+<script>
+        function selectLog(id) {
+            document.getElementById('no-selection-state').classList.add('hidden');
+            document.getElementById('active-edit-state').classList.remove('hidden');
+            document.getElementById('fine-tune-panel').classList.add('ring-2', 'ring-primary', 'ring-offset-4');
+            
+            // Interaction feedback
+            setTimeout(() => {
+                document.getElementById('fine-tune-panel').classList.remove('ring-2', 'ring-primary', 'ring-offset-4');
+            }, 1000);
+        }
+
+        function resetSelection() {
+            document.getElementById('no-selection-state').classList.remove('hidden');
+            document.getElementById('active-edit-state').classList.add('hidden');
+        }
+    </script>
+</body></html>

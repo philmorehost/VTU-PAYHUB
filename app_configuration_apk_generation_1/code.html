@@ -1,0 +1,440 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>PayHub Admin | App Configuration &amp; APK Generation</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&amp;family=JetBrains+Mono:wght@500;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "outline": "#7a7488",
+                        "surface-tint": "#6d23f9",
+                        "on-tertiary-container": "#ffb79d",
+                        "primary-fixed": "#e8ddff",
+                        "inverse-on-surface": "#f3f0ef",
+                        "primary-fixed-dim": "#cfbdff",
+                        "on-secondary": "#ffffff",
+                        "on-secondary-fixed-variant": "#900038",
+                        "surface-container-high": "#ebe7e7",
+                        "surface-container": "#f0edec",
+                        "surface": "#fcf9f8",
+                        "tertiary-fixed": "#ffdbcf",
+                        "on-secondary-container": "#fffbff",
+                        "inverse-primary": "#cfbdff",
+                        "tertiary-container": "#963200",
+                        "primary": "#4800b2",
+                        "on-tertiary-fixed": "#380d00",
+                        "inverse-surface": "#313030",
+                        "secondary-fixed": "#ffd9de",
+                        "secondary": "#b80049",
+                        "on-surface": "#1c1b1b",
+                        "primary-container": "#6200ee",
+                        "on-tertiary": "#ffffff",
+                        "error-container": "#ffdad6",
+                        "surface-variant": "#e5e2e1",
+                        "secondary-fixed-dim": "#ffb2be",
+                        "surface-dim": "#dcd9d9",
+                        "on-primary-fixed-variant": "#5300cd",
+                        "on-primary-container": "#d0beff",
+                        "on-error-container": "#93000a",
+                        "background": "#fcf9f8",
+                        "surface-container-highest": "#e5e2e1",
+                        "tertiary": "#6f2300",
+                        "surface-container-low": "#f6f3f2",
+                        "on-secondary-fixed": "#400014",
+                        "on-primary": "#ffffff",
+                        "on-surface-variant": "#494456",
+                        "secondary-container": "#e2165f",
+                        "error": "#ba1a1a",
+                        "on-tertiary-fixed-variant": "#802a00",
+                        "outline-variant": "#cbc3d9",
+                        "surface-bright": "#fcf9f8",
+                        "on-error": "#ffffff",
+                        "tertiary-fixed-dim": "#ffb59a",
+                        "surface-container-lowest": "#ffffff",
+                        "on-background": "#1c1b1b",
+                        "on-primary-fixed": "#22005d"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "gutter": "16px",
+                        "card-gap": "20px",
+                        "container-padding": "24px",
+                        "base": "8px"
+                    },
+                    "fontFamily": {
+                        "body-lg": ["Inter"],
+                        "tabular-label": ["JetBrains Mono"],
+                        "display-currency": ["JetBrains Mono"],
+                        "headline-md": ["Inter"],
+                        "headline-lg-mobile": ["Inter"],
+                        "headline-lg": ["Inter"],
+                        "body-sm": ["Inter"]
+                    },
+                    "fontSize": {
+                        "body-lg": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                        "tabular-label": ["12px", {"lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "500"}],
+                        "display-currency": ["40px", {"lineHeight": "48px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                        "headline-md": ["20px", {"lineHeight": "28px", "fontWeight": "600"}],
+                        "headline-lg-mobile": ["24px", {"lineHeight": "32px", "fontWeight": "700"}],
+                        "headline-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "700"}],
+                        "body-sm": ["14px", {"lineHeight": "20px", "fontWeight": "400"}]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .glass-card {
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.4);
+            box-shadow: 0 4px 6px -1px rgba(98, 0, 238, 0.08), 0 2px 4px -1px rgba(98, 0, 238, 0.04);
+        }
+        .gradient-bg {
+            background: radial-gradient(circle at 0% 0%, #f3f0ef 0%, #fcf9f8 100%);
+        }
+        input:focus {
+            outline: none !important;
+            border-color: #6200ee !important;
+            box-shadow: 0 0 0 2px rgba(98, 0, 238, 0.1) !important;
+        }
+    </style>
+</head>
+<body class="bg-background text-on-surface font-body-lg min-h-screen gradient-bg">
+<!-- Top Navigation -->
+<header class="fixed top-0 w-full z-50 bg-surface/80 dark:bg-surface-dim/80 backdrop-blur-xl border-b border-outline-variant/30 shadow-sm flex justify-between items-center px-container-padding h-16 w-full">
+<div class="flex items-center gap-4">
+<span class="text-headline-md font-headline-md font-bold text-primary dark:text-primary-fixed">PayHub</span>
+<div class="hidden md:flex h-6 w-px bg-outline-variant/50 mx-2"></div>
+<span class="hidden md:block font-headline-md text-headline-md text-on-surface-variant">Admin Panel</span>
+</div>
+<div class="flex items-center gap-4">
+<div class="hidden md:flex items-center gap-2 bg-surface-container px-3 py-1.5 rounded-full border border-outline-variant/20">
+<span class="material-symbols-outlined text-primary scale-75" data-icon="account_balance_wallet">account_balance_wallet</span>
+<span class="font-tabular-label text-tabular-label text-primary font-bold">₦24,500.00</span>
+</div>
+<div class="flex items-center gap-3">
+<button class="material-symbols-outlined text-on-surface-variant hover:bg-surface-container-high p-2 rounded-full transition-colors" data-icon="notifications">notifications</button>
+<div class="h-8 w-8 rounded-full bg-primary-container flex items-center justify-center text-on-primary-container font-bold text-xs">AJ</div>
+</div>
+</div>
+</header>
+<!-- Sidebar Navigation (Desktop) -->
+<aside class="fixed left-0 top-0 h-full w-[280px] hidden lg:flex flex-col bg-surface-container-low border-r border-outline-variant py-8 space-y-2 z-40 mt-16">
+<div class="px-6 mb-6">
+<div class="flex items-center gap-3 p-3 bg-surface-container-highest/30 rounded-2xl border border-white/40">
+<div class="h-10 w-10 rounded-xl bg-primary flex items-center justify-center">
+<span class="material-symbols-outlined text-white" data-icon="shield_person">shield_person</span>
+</div>
+<div>
+<p class="font-headline-md text-[14px] font-bold text-on-surface">Alex Johnson</p>
+<p class="text-body-sm text-on-surface-variant/70">App Admin</p>
+</div>
+</div>
+</div>
+<nav class="flex-1 px-2">
+<a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant hover:bg-surface-container-high rounded-xl transition-all duration-200 mx-2" href="#">
+<span class="material-symbols-outlined" data-icon="dashboard">dashboard</span>
+<span class="font-body-lg">Dashboard</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 bg-primary-container text-on-primary-container font-semibold rounded-xl mx-2 shadow-sm transition-all" href="#">
+<span class="material-symbols-outlined" data-icon="settings_applications">settings_applications</span>
+<span class="font-body-lg">App Config</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant hover:bg-surface-container-high rounded-xl transition-all duration-200 mx-2" href="#">
+<span class="material-symbols-outlined" data-icon="smartphone">smartphone</span>
+<span class="font-body-lg">Devices</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant hover:bg-surface-container-high rounded-xl transition-all duration-200 mx-2" href="#">
+<span class="material-symbols-outlined" data-icon="notifications_active">notifications_active</span>
+<span class="font-body-lg">Push Services</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant hover:bg-surface-container-high rounded-xl transition-all duration-200 mx-2" href="#">
+<span class="material-symbols-outlined" data-icon="analytics">analytics</span>
+<span class="font-body-lg">Build Logs</span>
+</a>
+<div class="my-4 border-t border-outline-variant/30 mx-6"></div>
+<a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant hover:bg-surface-container-high rounded-xl transition-all duration-200 mx-2" href="#">
+<span class="material-symbols-outlined" data-icon="settings">settings</span>
+<span class="font-body-lg">General Settings</span>
+</a>
+</nav>
+<div class="px-6">
+<button class="w-full py-3 bg-secondary text-white rounded-xl font-bold flex items-center justify-center gap-2 shadow-lg shadow-secondary/20 active:scale-95 transition-transform">
+<span class="material-symbols-outlined" data-icon="logout">logout</span>
+                Logout
+            </button>
+</div>
+</aside>
+<!-- Main Content -->
+<main class="lg:ml-[280px] pt-24 px-container-padding pb-12 max-w-[1400px] mx-auto">
+<header class="mb-8">
+<h1 class="font-headline-lg text-headline-lg text-primary">App Configuration</h1>
+<p class="text-on-surface-variant mt-1">Manage global mobile application parameters and build environment settings.</p>
+</header>
+<div class="grid grid-cols-12 gap-gutter">
+<!-- Left Column: Settings Form -->
+<section class="col-span-12 lg:col-span-8 space-y-gutter">
+<!-- General Info Card -->
+<div class="glass-card p-6 rounded-3xl">
+<div class="flex items-center gap-3 mb-6">
+<div class="p-2 bg-primary/10 rounded-lg">
+<span class="material-symbols-outlined text-primary" data-icon="info">info</span>
+</div>
+<h2 class="font-headline-md text-headline-md text-on-surface">General Metadata</h2>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+<div class="space-y-2">
+<label class="text-body-sm font-bold text-on-surface-variant px-1">App Display Name</label>
+<input class="w-full bg-surface-container-lowest border-outline-variant/30 rounded-xl px-4 py-3 font-body-lg focus:ring-2 focus:ring-primary/20 transition-all" type="text" value="PayHub SuperApp"/>
+</div>
+<div class="space-y-2">
+<label class="text-body-sm font-bold text-on-surface-variant px-1">Package Name (Android/iOS)</label>
+<input class="w-full bg-surface-container-lowest border-outline-variant/30 rounded-xl px-4 py-3 font-body-lg focus:ring-2 focus:ring-primary/20 transition-all" type="text" value="com.payhub.app.main"/>
+</div>
+<div class="space-y-2">
+<label class="text-body-sm font-bold text-on-surface-variant px-1">Semantic Version</label>
+<input class="w-full bg-surface-container-lowest border-outline-variant/30 rounded-xl px-4 py-3 font-body-lg focus:ring-2 focus:ring-primary/20 transition-all" type="text" value="v2.4.12-stable"/>
+</div>
+<div class="space-y-2">
+<label class="text-body-sm font-bold text-on-surface-variant px-1">Internal Build Code</label>
+<input class="w-full bg-surface-container-lowest border-outline-variant/30 rounded-xl px-4 py-3 font-body-lg focus:ring-2 focus:ring-primary/20 transition-all" type="number" value="1054"/>
+</div>
+</div>
+</div>
+<!-- API Endpoints Card -->
+<div class="glass-card p-6 rounded-3xl">
+<div class="flex items-center gap-3 mb-6">
+<div class="p-2 bg-tertiary/10 rounded-lg">
+<span class="material-symbols-outlined text-tertiary" data-icon="api">api</span>
+</div>
+<h2 class="font-headline-md text-headline-md text-on-surface">System Endpoints</h2>
+</div>
+<div class="space-y-4">
+<div class="relative">
+<label class="text-body-sm font-bold text-on-surface-variant block mb-1">Production API Gateway</label>
+<div class="flex items-center gap-2">
+<input class="flex-1 bg-surface-container-lowest border-outline-variant/30 rounded-xl px-4 py-3 font-tabular-label text-tabular-label" type="text" value="https://api.v2.payhub.com/gate/v1"/>
+<button class="p-3 bg-surface-container hover:bg-surface-container-high rounded-xl transition-colors">
+<span class="material-symbols-outlined scale-75" data-icon="content_copy">content_copy</span>
+</button>
+</div>
+</div>
+<div class="relative">
+<label class="text-body-sm font-bold text-on-surface-variant block mb-1">Staging Environment</label>
+<div class="flex items-center gap-2">
+<input class="flex-1 bg-surface-container-lowest border-outline-variant/30 rounded-xl px-4 py-3 font-tabular-label text-tabular-label" type="text" value="https://staging.dev.payhub.com/sandbox"/>
+<button class="p-3 bg-surface-container hover:bg-surface-container-high rounded-xl transition-colors">
+<span class="material-symbols-outlined scale-75" data-icon="terminal">terminal</span>
+</button>
+</div>
+</div>
+</div>
+</div>
+<!-- Feature Toggles -->
+<div class="glass-card p-6 rounded-3xl">
+<div class="flex items-center gap-3 mb-6">
+<div class="p-2 bg-secondary/10 rounded-lg">
+<span class="material-symbols-outlined text-secondary" data-icon="toggle_on">toggle_on</span>
+</div>
+<h2 class="font-headline-md text-headline-md text-on-surface">Platform Feature Matrix</h2>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+<div class="flex items-center justify-between p-4 bg-surface-container-low rounded-2xl border border-outline-variant/10">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-primary" data-icon="fingerprint">fingerprint</span>
+<div>
+<p class="font-bold text-body-lg">Biometric Auth</p>
+<p class="text-[12px] text-on-surface-variant">iOS FaceID / Android Fingerprint</p>
+</div>
+</div>
+<div class="w-12 h-6 bg-primary rounded-full relative cursor-pointer shadow-inner">
+<div class="absolute right-1 top-1 w-4 h-4 bg-white rounded-full"></div>
+</div>
+</div>
+<div class="flex items-center justify-between p-4 bg-surface-container-low rounded-2xl border border-outline-variant/10">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-secondary" data-icon="chat_bubble">chat_bubble</span>
+<div>
+<p class="font-bold text-body-lg">Firebase Push</p>
+<p class="text-[12px] text-on-surface-variant">Real-time alerts &amp; marketing</p>
+</div>
+</div>
+<div class="w-12 h-6 bg-primary rounded-full relative cursor-pointer shadow-inner">
+<div class="absolute right-1 top-1 w-4 h-4 bg-white rounded-full"></div>
+</div>
+</div>
+<div class="flex items-center justify-between p-4 bg-surface-container-low rounded-2xl border border-outline-variant/10 opacity-60">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-on-surface-variant" data-icon="dark_mode">dark_mode</span>
+<div>
+<p class="font-bold text-body-lg">Adaptive Dark Mode</p>
+<p class="text-[12px] text-on-surface-variant">Force UI theme matching</p>
+</div>
+</div>
+<div class="w-12 h-6 bg-outline-variant rounded-full relative cursor-pointer shadow-inner">
+<div class="absolute left-1 top-1 w-4 h-4 bg-white rounded-full"></div>
+</div>
+</div>
+<div class="flex items-center justify-between p-4 bg-surface-container-low rounded-2xl border border-outline-variant/10">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-tertiary" data-icon="bug_report">bug_report</span>
+<div>
+<p class="font-bold text-body-lg">Crashlytics</p>
+<p class="text-[12px] text-on-surface-variant">Real-time error reporting</p>
+</div>
+</div>
+<div class="w-12 h-6 bg-primary rounded-full relative cursor-pointer shadow-inner">
+<div class="absolute right-1 top-1 w-4 h-4 bg-white rounded-full"></div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Right Column: APK Generator & Actions -->
+<section class="col-span-12 lg:col-span-4 space-y-gutter">
+<!-- Build Control Card -->
+<div class="bg-primary-container text-on-primary-container p-8 rounded-[32px] shadow-2xl shadow-primary/30 relative overflow-hidden">
+<div class="absolute -right-12 -top-12 w-48 h-48 bg-white/10 rounded-full blur-3xl"></div>
+<div class="relative z-10">
+<h3 class="font-headline-lg text-headline-lg mb-2">Build Pipeline</h3>
+<p class="text-on-primary-container/80 mb-8 font-body-sm">Initiate a new cloud build for the current branch.</p>
+<div class="mb-8 hidden" id="build-status">
+<div class="flex justify-between items-end mb-2">
+<span class="font-tabular-label text-tabular-label text-white/90">Compiling APK Assets...</span>
+<span class="font-display-currency text-[18px]" id="build-percent">45%</span>
+</div>
+<div class="w-full h-3 bg-white/20 rounded-full overflow-hidden">
+<div class="h-full bg-white transition-all duration-500 ease-out" id="build-progress-bar" style="width: 45%;"></div>
+</div>
+</div>
+<div class="flex flex-col gap-3">
+<button class="w-full py-4 bg-white text-primary rounded-2xl font-black flex items-center justify-center gap-3 active:scale-[0.98] transition-all hover:shadow-xl" id="start-build" onclick="startBuildSequence()">
+<span class="material-symbols-outlined" data-icon="build_circle">build_circle</span>
+                                Generate New APK
+                            </button>
+<button class="w-full py-4 bg-primary/20 border border-white/20 text-white rounded-2xl font-bold flex items-center justify-center gap-3 hover:bg-primary/30 transition-all">
+<span class="material-symbols-outlined" data-icon="apple">ios</span>
+                                Build iOS IPA
+                            </button>
+</div>
+</div>
+</div>
+<!-- Latest Downloads -->
+<div class="glass-card p-6 rounded-3xl">
+<div class="flex justify-between items-center mb-6">
+<h3 class="font-headline-md text-headline-md text-on-surface">Latest Artifacts</h3>
+<span class="text-body-sm bg-surface-container px-2 py-1 rounded text-primary font-bold">Newest First</span>
+</div>
+<div class="space-y-4">
+<div class="flex items-center gap-4 p-3 bg-white/50 rounded-2xl border border-outline-variant/10">
+<div class="p-3 bg-green-100 text-green-700 rounded-xl">
+<span class="material-symbols-outlined" data-icon="android">android</span>
+</div>
+<div class="flex-1">
+<p class="font-bold text-[14px]">v2.4.11-prod.apk</p>
+<p class="text-tabular-label text-tabular-label text-on-surface-variant">24.5MB • 2 hours ago</p>
+</div>
+<button class="material-symbols-outlined text-primary hover:bg-primary-container/20 p-2 rounded-lg transition-all" data-icon="download">download</button>
+</div>
+<div class="flex items-center gap-4 p-3 bg-white/50 rounded-2xl border border-outline-variant/10">
+<div class="p-3 bg-blue-100 text-blue-700 rounded-xl">
+<span class="material-symbols-outlined" data-icon="phone_iphone">phone_iphone</span>
+</div>
+<div class="flex-1">
+<p class="font-bold text-[14px]">v2.4.11-rc2.ipa</p>
+<p class="text-tabular-label text-tabular-label text-on-surface-variant">38.1MB • 6 hours ago</p>
+</div>
+<button class="material-symbols-outlined text-primary hover:bg-primary-container/20 p-2 rounded-lg transition-all" data-icon="download">download</button>
+</div>
+<div class="flex items-center gap-4 p-3 bg-white/50 rounded-2xl border border-outline-variant/10 opacity-50">
+<div class="p-3 bg-gray-100 text-gray-700 rounded-xl">
+<span class="material-symbols-outlined" data-icon="android">android</span>
+</div>
+<div class="flex-1">
+<p class="font-bold text-[14px]">v2.4.10-hotfix.apk</p>
+<p class="text-tabular-label text-tabular-label text-on-surface-variant">24.2MB • 2 days ago</p>
+</div>
+<button class="material-symbols-outlined text-on-surface-variant hover:bg-surface-container-high p-2 rounded-lg" data-icon="history">history</button>
+</div>
+</div>
+<button class="w-full mt-6 py-2 text-primary font-bold text-body-sm hover:underline">View All Build History</button>
+</div>
+<!-- Quick Preview -->
+<div class="glass-card overflow-hidden rounded-3xl group">
+<div class="p-6">
+<h3 class="font-headline-md text-headline-md text-on-surface mb-2">Live UI Preview</h3>
+<p class="text-body-sm text-on-surface-variant">Visual check for current version icons and splash.</p>
+</div>
+<div class="relative h-64 bg-surface-container mx-6 mb-6 rounded-2xl overflow-hidden border border-outline-variant/20 flex items-center justify-center">
+<img class="w-full h-full object-cover opacity-80 group-hover:scale-110 transition-transform duration-700" data-alt="A futuristic mobile application splash screen displayed on a high-end smartphone lying on a clean white desk. The screen shows the PayHub logo with vibrant purple and magenta gradients, professional typography, and a modern biometric login icon. The lighting is soft and corporate, creating a high-fidelity light-mode fintech aesthetic. The background is slightly blurred, focusing on the crisp digital display." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDwrXykR5yGpcUVTnPYg9SgnW-BLLRm6-AoRHw4LsMR8k2RaGtljlGJVQyH_6uEXpPrsPquvSj-4SJ6GAmLPWlcBy52pxGkro35-KUgs70MJo010UkTEZw3Tpgff-opwrdng5J6Z7GYJ1ySLgHqIaIsdVMUPNaB0RwPiz1vDTRcBQuBjAK06zOKJEZKFn4HUYpjURmKhJRK39h5dN1cqMgoPBHjpo73jHqXwhzyJ7yCh_pKJ-m26e1lX9lBsvSgrCFIMX2cxSY69CU"/>
+<div class="absolute inset-0 bg-gradient-to-t from-black/40 to-transparent flex items-end p-4">
+<span class="text-white text-body-sm font-bold bg-black/20 backdrop-blur-md px-3 py-1 rounded-full border border-white/20">Active UI Bundle: v2.4.12</span>
+</div>
+</div>
+</div>
+</section>
+</div>
+</main>
+<!-- Footer -->
+<footer class="w-full py-12 bg-surface-container-highest dark:bg-inverse-surface border-t border-outline-variant">
+<div class="flex flex-col md:flex-row justify-between items-center px-container-padding max-w-7xl mx-auto gap-gutter">
+<div class="flex flex-col gap-2 mb-8 md:mb-0">
+<span class="font-headline-md text-headline-md font-bold text-primary">PayHub</span>
+<p class="font-body-sm text-body-sm text-on-surface-variant max-w-sm">© 2024 PayHub Technologies. Licensed by the Central Bank of Nigeria. Authorized APK Generation Environment.</p>
+</div>
+<div class="flex flex-wrap justify-center gap-6">
+<a class="font-body-sm text-body-sm text-on-surface-variant hover:text-primary transition-colors" href="#">Terms of Service</a>
+<a class="font-body-sm text-body-sm text-on-surface-variant hover:text-primary transition-colors" href="#">Privacy Policy</a>
+<a class="font-body-sm text-body-sm text-on-surface-variant hover:text-primary transition-colors" href="#">Compliance</a>
+<a class="font-body-sm text-body-sm text-on-surface-variant hover:text-primary transition-colors" href="#">Help Center</a>
+</div>
+</div>
+</footer>
+<script>
+        function startBuildSequence() {
+            const btn = document.getElementById('start-build');
+            const statusBox = document.getElementById('build-status');
+            const progressBar = document.getElementById('build-progress-bar');
+            const percentLabel = document.getElementById('build-percent');
+            
+            btn.disabled = true;
+            btn.classList.add('opacity-50', 'cursor-not-allowed');
+            statusBox.classList.remove('hidden');
+            
+            let progress = 0;
+            const interval = setInterval(() => {
+                progress += Math.floor(Math.random() * 8) + 2;
+                if (progress >= 100) {
+                    progress = 100;
+                    clearInterval(interval);
+                    setTimeout(() => {
+                        alert('APK Generation Successful! v2.4.13 is now available for download.');
+                        btn.disabled = false;
+                        btn.classList.remove('opacity-50', 'cursor-not-allowed');
+                        statusBox.classList.add('hidden');
+                        progress = 0;
+                    }, 500);
+                }
+                progressBar.style.width = progress + '%';
+                percentLabel.innerText = progress + '%';
+            }, 300);
+        }
+    </script>
+</body></html>

@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0, viewport-fit=cover" name="viewport"/>
+<title>PayHub Admin - User Management</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@500;700&amp;family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .glass-card {
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+        }
+        .swipe-action-container {
+            overflow-x: auto;
+            scrollbar-width: none;
+            -ms-overflow-style: none;
+            scroll-snap-type: x mandatory;
+        }
+        .swipe-action-container::-webkit-scrollbar {
+            display: none;
+        }
+        .swipe-content {
+            scroll-snap-align: start;
+            min-width: 100%;
+        }
+        .swipe-action {
+            scroll-snap-align: end;
+        }
+        .custom-shadow {
+            box-shadow: 0 4px 12px rgba(62, 0, 238, 0.08);
+        }
+    </style>
+<!-- Insert Tailwind Config -->
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                      "on-tertiary-fixed-variant": "#802a00",
+                      "surface-container-highest": "#e5e2e1",
+                      "on-tertiary-fixed": "#380d00",
+                      "on-primary": "#ffffff",
+                      "on-background": "#1c1b1b",
+                      "background": "#fcf9f8",
+                      "primary-fixed-dim": "#cfbdff",
+                      "inverse-on-surface": "#f3f0ef",
+                      "surface-tint": "#6d23f9",
+                      "on-tertiary": "#ffffff",
+                      "error": "#ba1a1a",
+                      "inverse-primary": "#cfbdff",
+                      "on-secondary-container": "#fffbff",
+                      "secondary-fixed": "#ffd9de",
+                      "inverse-surface": "#313030",
+                      "tertiary-fixed": "#ffdbcf",
+                      "tertiary-container": "#963200",
+                      "on-surface": "#1c1b1b",
+                      "tertiary-fixed-dim": "#ffb59a",
+                      "surface": "#fcf9f8",
+                      "secondary-container": "#e2165f",
+                      "surface-container-low": "#f6f3f2",
+                      "error-container": "#ffdad6",
+                      "surface-container-high": "#ebe7e7",
+                      "secondary": "#b80049",
+                      "on-surface-variant": "#494456",
+                      "on-primary-fixed-variant": "#5300cd",
+                      "on-secondary-fixed-variant": "#900038",
+                      "on-secondary": "#ffffff",
+                      "outline-variant": "#cbc3d9",
+                      "on-primary-container": "#d0beff",
+                      "tertiary": "#6f2300",
+                      "secondary-fixed-dim": "#ffb2be",
+                      "on-secondary-fixed": "#400014",
+                      "primary-container": "#6200ee",
+                      "primary-fixed": "#e8ddff",
+                      "surface-dim": "#dcd9d9",
+                      "outline": "#7a7488",
+                      "on-tertiary-container": "#ffb79d",
+                      "on-error-container": "#93000a",
+                      "on-error": "#ffffff",
+                      "surface-container": "#f0edec",
+                      "on-primary-fixed": "#22005d",
+                      "surface-container-lowest": "#ffffff",
+                      "surface-bright": "#fcf9f8",
+                      "primary": "#4800b2",
+                      "surface-variant": "#e5e2e1"
+              },
+              "borderRadius": {
+                      "DEFAULT": "0.25rem",
+                      "lg": "0.5rem",
+                      "xl": "0.75rem",
+                      "full": "9999px"
+              },
+              "spacing": {
+                      "gutter": "16px",
+                      "card-gap": "20px",
+                      "container-padding": "24px",
+                      "base": "8px"
+              },
+              "fontFamily": {
+                      "body-lg": ["Inter"],
+                      "headline-lg-mobile": ["Inter"],
+                      "body-sm": ["Inter"],
+                      "display-currency": ["JetBrains Mono"],
+                      "headline-md": ["Inter"],
+                      "tabular-label": ["JetBrains Mono"],
+                      "headline-lg": ["Inter"]
+              },
+              "fontSize": {
+                      "body-lg": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                      "headline-lg-mobile": ["24px", {"lineHeight": "32px", "fontWeight": "700"}],
+                      "body-sm": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                      "display-currency": ["40px", {"lineHeight": "48px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                      "headline-md": ["20px", {"lineHeight": "28px", "fontWeight": "600"}],
+                      "tabular-label": ["12px", {"lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "500"}],
+                      "headline-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "700"}]
+              }
+            },
+          },
+        }
+      </script>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background text-on-background font-body-lg antialiased">
+<!-- TopAppBar -->
+<header class="bg-surface/80 backdrop-blur-md shadow-sm flex justify-between items-center w-full px-gutter h-16 sticky top-0 z-50">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-full bg-primary-container flex items-center justify-center text-on-primary-container overflow-hidden">
+<img alt="Admin User Profile" class="w-full h-full object-cover" data-alt="A professional close-up portrait of a high-level fintech administrator. The image features soft, studio lighting with a neutral, bright background to maintain a light-mode aesthetic. The subject is wearing modern corporate attire, and the overall mood is authoritative yet approachable, reflecting the secure and sophisticated nature of the PayHub financial ecosystem." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBsZck86w-MLiu7UTwyF1mr6swUI4XoKmsZczT7fBLsgeeZwCWg-Qq0sF7ewNczRjgmtznCKYFU-_C0AR0Q5oTVaw8SewI2hjfqqmJknz9qaYHqBKEMWO6Ly7u9P6NgfKhmKs9fsO6yh_PKSjXvnlVhodOoAYAUzdAcgsJWpeddUN9RHWA1OtlS8yXjcR-zXWrqUiYu-V-9iI7zKJWzQI1_2lKp568r6x2zWg1X5P9n-7ebRx1SVvTV93VUYQ5E4WR1Qfnv04gnTag"/>
+</div>
+<h1 class="font-headline-md text-headline-md font-bold text-primary">PayHub Admin</h1>
+</div>
+<button class="w-10 h-10 flex items-center justify-center rounded-full hover:bg-surface-container-high transition-colors active:scale-95 duration-200">
+<span class="material-symbols-outlined text-primary">settings</span>
+</button>
+</header>
+<main class="pb-32">
+<!-- Search and Filter Section -->
+<div class="px-gutter pt-6 pb-4 sticky top-16 bg-background/95 backdrop-blur-sm z-40">
+<div class="relative mb-4">
+<span class="material-symbols-outlined absolute left-4 top-1/2 -translate-y-1/2 text-outline">search</span>
+<input class="w-full h-14 pl-12 pr-4 bg-surface-container-lowest border-2 border-outline-variant rounded-xl focus:border-primary focus:ring-0 transition-all font-body-lg" placeholder="Search phone or email..." type="text"/>
+</div>
+<div class="flex gap-2 overflow-x-auto pb-2 no-scrollbar">
+<button class="px-4 py-2 bg-primary-container text-on-primary-container rounded-full font-body-sm whitespace-nowrap active:scale-95 transition-transform">
+                    All Users
+                </button>
+<button class="px-4 py-2 bg-surface-container-high text-on-surface-variant rounded-full font-body-sm whitespace-nowrap active:scale-95 transition-transform">
+                    Recently Active
+                </button>
+<button class="px-4 py-2 bg-surface-container-high text-on-surface-variant rounded-full font-body-sm whitespace-nowrap active:scale-95 transition-transform">
+                    Pending Verification
+                </button>
+<button class="px-4 py-2 bg-surface-container-high text-on-surface-variant rounded-full font-body-sm whitespace-nowrap active:scale-95 transition-transform">
+                    Suspended
+                </button>
+</div>
+</div>
+<!-- User List Content -->
+<div class="px-gutter space-y-4">
+<!-- User Card 1 (Verified) -->
+<div class="swipe-action-container flex w-full rounded-2xl bg-surface-container-low custom-shadow">
+<div class="swipe-content flex-shrink-0 w-full p-4 flex items-center gap-4">
+<div class="w-14 h-14 rounded-full bg-primary-fixed flex items-center justify-center">
+<span class="material-symbols-outlined text-primary" style="font-variation-settings: 'FILL' 1;">person</span>
+</div>
+<div class="flex-1">
+<div class="flex justify-between items-start mb-1">
+<h3 class="font-headline-md text-primary truncate max-w-[150px]">Chidi Benson</h3>
+<span class="px-2 py-0.5 bg-green-100 text-green-700 text-[10px] font-bold rounded uppercase tracking-wider">Verified</span>
+</div>
+<div class="flex items-center gap-2 text-on-surface-variant mb-2">
+<span class="text-body-sm">Gold Tier</span>
+<span class="w-1 h-1 rounded-full bg-outline-variant"></span>
+<span class="text-body-sm">0803 456 7890</span>
+</div>
+<div class="font-display-currency text-[18px] text-primary">₦45,250.00</div>
+</div>
+</div>
+<div class="swipe-action flex">
+<button class="w-24 h-full bg-primary-container text-white flex flex-col items-center justify-center gap-1 active:bg-primary">
+<span class="material-symbols-outlined">payments</span>
+<span class="text-[10px] font-bold uppercase">Credit</span>
+</button>
+<button class="w-24 h-full bg-error text-white flex flex-col items-center justify-center gap-1 active:bg-red-800 rounded-r-2xl">
+<span class="material-symbols-outlined">block</span>
+<span class="text-[10px] font-bold uppercase">Ban</span>
+</button>
+</div>
+</div>
+<!-- User Card 2 (Pending KYC) -->
+<div class="swipe-action-container flex w-full rounded-2xl bg-surface-container-low custom-shadow border-l-4 border-secondary">
+<div class="swipe-content flex-shrink-0 w-full p-4 flex items-center gap-4">
+<div class="w-14 h-14 rounded-full bg-secondary-fixed flex items-center justify-center">
+<span class="material-symbols-outlined text-secondary">hourglass_empty</span>
+</div>
+<div class="flex-1">
+<div class="flex justify-between items-start mb-1">
+<h3 class="font-headline-md text-primary truncate">Amaka Okoro</h3>
+<span class="px-2 py-0.5 bg-secondary-fixed text-on-secondary-fixed-variant text-[10px] font-bold rounded uppercase tracking-wider">Pending KYC</span>
+</div>
+<div class="flex items-center gap-2 text-on-surface-variant mb-2">
+<span class="text-body-sm">Starter Tier</span>
+<span class="w-1 h-1 rounded-full bg-outline-variant"></span>
+<span class="text-body-sm">0901 223 3445</span>
+</div>
+<div class="font-display-currency text-[18px] text-primary">₦2,100.00</div>
+</div>
+</div>
+<div class="swipe-action flex">
+<button class="w-24 h-full bg-primary-container text-white flex flex-col items-center justify-center gap-1">
+<span class="material-symbols-outlined">verified</span>
+<span class="text-[10px] font-bold uppercase">Verify</span>
+</button>
+<button class="w-24 h-full bg-error text-white flex flex-col items-center justify-center gap-1 rounded-r-2xl">
+<span class="material-symbols-outlined">block</span>
+<span class="text-[10px] font-bold uppercase">Ban</span>
+</button>
+</div>
+</div>
+<!-- User Card 3 (Suspended) -->
+<div class="swipe-action-container flex w-full rounded-2xl bg-surface-container-low opacity-70 border-l-4 border-error">
+<div class="swipe-content flex-shrink-0 w-full p-4 flex items-center gap-4">
+<div class="w-14 h-14 rounded-full bg-error-container flex items-center justify-center">
+<span class="material-symbols-outlined text-error">warning</span>
+</div>
+<div class="flex-1">
+<div class="flex justify-between items-start mb-1">
+<h3 class="font-headline-md text-primary truncate">Tunde Lawal</h3>
+<span class="px-2 py-0.5 bg-error-container text-on-error-container text-[10px] font-bold rounded uppercase tracking-wider">Suspended</span>
+</div>
+<div class="flex items-center gap-2 text-on-surface-variant mb-2">
+<span class="text-body-sm">Silver Tier</span>
+<span class="w-1 h-1 rounded-full bg-outline-variant"></span>
+<span class="text-body-sm">0705 667 8899</span>
+</div>
+<div class="font-display-currency text-[18px] text-primary">₦128,400.00</div>
+</div>
+</div>
+<div class="swipe-action flex">
+<button class="w-24 h-full bg-green-600 text-white flex flex-col items-center justify-center gap-1 rounded-r-2xl">
+<span class="material-symbols-outlined">lock_open</span>
+<span class="text-[10px] font-bold uppercase">Unban</span>
+</button>
+</div>
+</div>
+<!-- User Card 4 (Verified - Inactive) -->
+<div class="swipe-action-container flex w-full rounded-2xl bg-surface-container-low custom-shadow">
+<div class="swipe-content flex-shrink-0 w-full p-4 flex items-center gap-4">
+<div class="w-14 h-14 rounded-full bg-primary-fixed flex items-center justify-center">
+<span class="material-symbols-outlined text-primary">person</span>
+</div>
+<div class="flex-1">
+<div class="flex justify-between items-start mb-1">
+<h3 class="font-headline-md text-primary truncate">Blessing Ndu</h3>
+<span class="px-2 py-0.5 bg-green-100 text-green-700 text-[10px] font-bold rounded uppercase tracking-wider">Verified</span>
+</div>
+<div class="flex items-center gap-2 text-on-surface-variant mb-2">
+<span class="text-body-sm">Platinum Tier</span>
+<span class="w-1 h-1 rounded-full bg-outline-variant"></span>
+<span class="text-body-sm">0810 555 4433</span>
+</div>
+<div class="font-display-currency text-[18px] text-primary">₦850,000.00</div>
+</div>
+</div>
+<div class="swipe-action flex">
+<button class="w-24 h-full bg-primary-container text-white flex flex-col items-center justify-center gap-1">
+<span class="material-symbols-outlined">payments</span>
+<span class="text-[10px] font-bold uppercase">Credit</span>
+</button>
+<button class="w-24 h-full bg-error text-white flex flex-col items-center justify-center gap-1 rounded-r-2xl">
+<span class="material-symbols-outlined">block</span>
+<span class="text-[10px] font-bold uppercase">Ban</span>
+</button>
+</div>
+</div>
+</div>
+</main>
+<!-- Floating Action Button -->
+<button class="fixed bottom-24 right-6 w-14 h-14 bg-primary text-white rounded-2xl shadow-xl flex items-center justify-center active:scale-90 transition-transform z-[55]">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">verified</span>
+<div class="absolute -top-1 -right-1 w-5 h-5 bg-secondary text-white text-[10px] font-bold rounded-full flex items-center justify-center">12</div>
+</button>
+<!-- BottomNavBar -->
+<nav class="fixed bottom-0 left-0 w-full z-50 flex justify-around items-center px-4 py-2 pb-safe bg-surface/90 backdrop-blur-xl border-t border-outline-variant/30 shadow-[0_-4px_12px_rgba(62,0,238,0.08)]">
+<a class="flex flex-col items-center justify-center text-on-surface-variant hover:bg-surface-container-low transition-all active:scale-90 duration-300" href="#">
+<span class="material-symbols-outlined">monitoring</span>
+<span class="font-body-sm text-body-sm">Health</span>
+</a>
+<a class="flex flex-col items-center justify-center text-secondary bg-secondary-fixed/20 rounded-full px-4 py-1 active:scale-90 transition-all duration-300" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">manage_accounts</span>
+<span class="font-body-sm text-body-sm">Users</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant hover:bg-surface-container-low transition-all active:scale-90 duration-300" href="#">
+<span class="material-symbols-outlined">receipt_long</span>
+<span class="font-body-sm text-body-sm">Logs</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant hover:bg-surface-container-low transition-all active:scale-90 duration-300" href="#">
+<span class="material-symbols-outlined">widgets</span>
+<span class="font-body-sm text-body-sm">More</span>
+</a>
+</nav>
+<script>
+        // Simple Interaction: Mock Search Filtering
+        const searchInput = document.querySelector('input[type="text"]');
+        searchInput.addEventListener('input', (e) => {
+            const query = e.target.value.toLowerCase();
+            document.querySelectorAll('.swipe-action-container').forEach(card => {
+                const text = card.innerText.toLowerCase();
+                card.style.display = text.includes(query) ? 'flex' : 'none';
+            });
+        });
+
+        // Swipe Hint Auto-Animation (one-time)
+        window.addEventListener('load', () => {
+            const firstCard = document.querySelector('.swipe-action-container');
+            if (firstCard) {
+                setTimeout(() => {
+                    firstCard.scrollTo({ left: 50, behavior: 'smooth' });
+                    setTimeout(() => {
+                        firstCard.scrollTo({ left: 0, behavior: 'smooth' });
+                    }, 800);
+                }, 1000);
+            }
+        });
+    </script>
+</body></html>

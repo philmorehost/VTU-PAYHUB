@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>PayHub Support Center</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&amp;family=JetBrains+Mono:wght@500;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                      "on-secondary-fixed": "#400014",
+                      "primary-fixed": "#e8ddff",
+                      "primary-container": "#6200ee",
+                      "outline-variant": "#cbc3d9",
+                      "secondary-fixed-dim": "#ffb2be",
+                      "tertiary": "#6f2300",
+                      "on-primary-container": "#d0beff",
+                      "surface-container-lowest": "#ffffff",
+                      "surface-bright": "#fcf9f8",
+                      "primary": "#4800b2",
+                      "surface-variant": "#e5e2e1",
+                      "on-error-container": "#93000a",
+                      "surface-dim": "#dcd9d9",
+                      "outline": "#7a7488",
+                      "on-tertiary-container": "#ffb79d",
+                      "on-primary-fixed": "#22005d",
+                      "surface-container": "#f0edec",
+                      "on-error": "#ffffff",
+                      "error": "#ba1a1a",
+                      "surface-tint": "#6d23f9",
+                      "on-tertiary": "#ffffff",
+                      "inverse-on-surface": "#f3f0ef",
+                      "on-secondary-container": "#fffbff",
+                      "inverse-primary": "#cfbdff",
+                      "on-tertiary-fixed": "#380d00",
+                      "on-primary": "#ffffff",
+                      "on-background": "#1c1b1b",
+                      "surface-container-highest": "#e5e2e1",
+                      "on-tertiary-fixed-variant": "#802a00",
+                      "primary-fixed-dim": "#cfbdff",
+                      "background": "#fcf9f8",
+                      "on-surface-variant": "#494456",
+                      "on-primary-fixed-variant": "#5300cd",
+                      "surface-container-high": "#ebe7e7",
+                      "secondary": "#b80049",
+                      "error-container": "#ffdad6",
+                      "on-secondary": "#ffffff",
+                      "on-secondary-fixed-variant": "#900038",
+                      "tertiary-container": "#963200",
+                      "on-surface": "#1c1b1b",
+                      "tertiary-fixed": "#ffdbcf",
+                      "secondary-fixed": "#ffd9de",
+                      "inverse-surface": "#313030",
+                      "surface-container-low": "#f6f3f2",
+                      "secondary-container": "#e2165f",
+                      "tertiary-fixed-dim": "#ffb59a",
+                      "surface": "#fcf9f8"
+              },
+              "borderRadius": {
+                      "DEFAULT": "0.25rem",
+                      "lg": "0.5rem",
+                      "xl": "0.75rem",
+                      "2xl": "24px",
+                      "full": "9999px"
+              },
+              "spacing": {
+                      "gutter": "16px",
+                      "card-gap": "20px",
+                      "container-padding": "24px",
+                      "base": "8px"
+              },
+              "fontFamily": {
+                      "display-currency": ["JetBrains Mono"],
+                      "body-sm": ["Inter"],
+                      "headline-lg-mobile": ["Inter"],
+                      "body-lg": ["Inter"],
+                      "tabular-label": ["JetBrains Mono"],
+                      "headline-lg": ["Inter"],
+                      "headline-md": ["Inter"]
+              },
+              "fontSize": {
+                      "display-currency": ["40px", {"lineHeight": "48px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                      "body-sm": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                      "headline-lg-mobile": ["24px", {"lineHeight": "32px", "fontWeight": "700"}],
+                      "body-lg": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                      "tabular-label": ["12px", {"lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "500"}],
+                      "headline-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "700"}],
+                      "headline-md": ["20px", {"lineHeight": "28px", "fontWeight": "600"}]
+              }
+            },
+          },
+        }
+    </script>
+<style>
+        .glass-panel {
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+        }
+        .hero-gradient {
+            background: radial-gradient(circle at top right, #e8ddff 0%, #fcf9f8 60%);
+        }
+        .bg-mesh {
+            background-color: #fcf9f8;
+            background-image: 
+                radial-gradient(at 100% 0%, rgba(98, 0, 238, 0.08) 0px, transparent 50%),
+                radial-gradient(at 0% 100%, rgba(226, 22, 95, 0.05) 0px, transparent 50%);
+        }
+    </style>
+</head>
+<body class="bg-mesh font-body-lg text-on-background min-h-screen">
+<!-- TopNavBar -->
+<header class="fixed top-0 w-full z-50 bg-surface/80 backdrop-blur-xl shadow-sm">
+<div class="flex justify-between items-center px-gutter py-4 max-w-[1280px] mx-auto">
+<div class="flex items-center gap-4">
+<span class="font-headline-md text-headline-md font-bold text-primary">PayHub</span>
+</div>
+<nav class="hidden md:flex items-center gap-8">
+<a class="text-on-surface-variant hover:text-primary font-body-lg text-body-lg transition-colors" href="#">Home</a>
+<a class="text-on-surface-variant hover:text-primary font-body-lg text-body-lg transition-colors" href="#">Services</a>
+<a class="text-on-surface-variant hover:text-primary font-body-lg text-body-lg transition-colors" href="#">History</a>
+<a class="text-primary font-bold border-b-2 border-primary pb-1 font-body-lg text-body-lg" href="#">Help</a>
+</nav>
+<div class="flex items-center gap-4">
+<button class="material-symbols-outlined text-on-surface-variant hover:bg-primary/5 p-2 rounded-full transition-colors active:scale-95 duration-200" data-icon="notifications">notifications</button>
+<button class="material-symbols-outlined text-on-surface-variant hover:bg-primary/5 p-2 rounded-full transition-colors active:scale-95 duration-200" data-icon="account_circle">account_circle</button>
+</div>
+</div>
+</header>
+<!-- SideNavBar (Hidden on Mobile) -->
+<aside class="hidden lg:flex fixed left-0 top-[72px] h-[calc(100vh-72px)] w-[280px] bg-surface flex-col p-6 gap-base shadow-md overflow-y-auto">
+<div class="mb-6">
+<h2 class="font-headline-md text-headline-md font-black text-primary">Support Center</h2>
+<p class="font-body-sm text-body-sm text-on-surface-variant">How can we help?</p>
+</div>
+<nav class="flex flex-col gap-2">
+<button class="flex items-center gap-3 p-3 bg-primary-container text-on-primary-container rounded-xl font-bold hover:translate-x-1 transition-transform active:opacity-80">
+<span class="material-symbols-outlined" data-icon="menu_book">menu_book</span>
+<span class="font-body-sm text-body-sm">Knowledge Base</span>
+</button>
+<button class="flex items-center gap-3 p-3 text-on-surface-variant hover:bg-surface-container-high rounded-xl hover:translate-x-1 transition-transform active:opacity-80">
+<span class="material-symbols-outlined" data-icon="confirmation_number">confirmation_number</span>
+<span class="font-body-sm text-body-sm">My Tickets</span>
+</button>
+<button class="flex items-center gap-3 p-3 text-on-surface-variant hover:bg-surface-container-high rounded-xl hover:translate-x-1 transition-transform active:opacity-80">
+<span class="material-symbols-outlined" data-icon="chat_bubble">chat_bubble</span>
+<span class="font-body-sm text-body-sm">Live Support</span>
+</button>
+<button class="flex items-center gap-3 p-3 text-on-surface-variant hover:bg-surface-container-high rounded-xl hover:translate-x-1 transition-transform active:opacity-80">
+<span class="material-symbols-outlined" data-icon="quiz">quiz</span>
+<span class="font-body-sm text-body-sm">FAQs</span>
+</button>
+<button class="flex items-center gap-3 p-3 text-on-surface-variant hover:bg-surface-container-high rounded-xl hover:translate-x-1 transition-transform active:opacity-80">
+<span class="material-symbols-outlined" data-icon="verified_user">verified_user</span>
+<span class="font-body-sm text-body-sm">Security Center</span>
+</button>
+</nav>
+<div class="mt-8">
+<button class="w-full py-4 px-6 bg-secondary text-on-secondary rounded-2xl font-bold hover:translate-x-1 transition-transform active:opacity-80 flex items-center justify-center gap-2">
+                Contact Specialist
+            </button>
+</div>
+<div class="mt-auto pt-6 flex flex-col gap-2 border-t border-outline-variant/30">
+<button class="flex items-center gap-3 p-3 text-on-surface-variant hover:bg-surface-container-high rounded-xl transition-all">
+<span class="material-symbols-outlined" data-icon="settings">settings</span>
+<span class="font-body-sm text-body-sm">Settings</span>
+</button>
+<button class="flex items-center gap-3 p-3 text-on-surface-variant hover:bg-surface-container-high rounded-xl transition-all">
+<span class="material-symbols-outlined" data-icon="logout">logout</span>
+<span class="font-body-sm text-body-sm">Sign Out</span>
+</button>
+</div>
+</aside>
+<!-- Main Content -->
+<main class="lg:ml-[280px] pt-[72px] min-h-screen">
+<!-- Hero Section -->
+<section class="relative pt-16 pb-24 px-gutter flex flex-col items-center justify-center text-center">
+<div class="absolute inset-0 z-0">
+<div class="w-full h-full bg-[radial-gradient(circle_at_50%_120%,#e8ddff_0%,transparent_70%)] opacity-50"></div>
+</div>
+<div class="relative z-10 w-full max-w-2xl mx-auto space-y-6">
+<h1 class="font-headline-lg text-headline-lg-mobile md:text-headline-lg text-on-surface tracking-tight">How can we help you today?</h1>
+<div class="glass-panel p-2 rounded-2xl shadow-lg border border-white/40 flex items-center gap-3 group focus-within:ring-2 focus-within:ring-primary/20 transition-all">
+<span class="material-symbols-outlined ml-4 text-outline" data-icon="search">search</span>
+<input class="w-full bg-transparent border-none focus:ring-0 font-body-lg text-body-lg py-3 text-on-surface placeholder:text-outline-variant" placeholder="Search for answers, guides, or issues..." type="text"/>
+<button class="bg-primary text-on-primary px-6 py-3 rounded-xl font-bold transition-all hover:shadow-lg hover:shadow-primary/20 active:scale-95">Search</button>
+</div>
+<div class="flex flex-wrap justify-center gap-3">
+<span class="text-on-surface-variant text-body-sm font-body-sm">Popular:</span>
+<button class="px-3 py-1 bg-surface-container-high text-on-surface-variant rounded-full text-body-sm hover:bg-primary-fixed hover:text-on-primary-fixed transition-colors">Transaction failed</button>
+<button class="px-3 py-1 bg-surface-container-high text-on-surface-variant rounded-full text-body-sm hover:bg-primary-fixed hover:text-on-primary-fixed transition-colors">Wallet limit</button>
+<button class="px-3 py-1 bg-surface-container-high text-on-surface-variant rounded-full text-body-sm hover:bg-primary-fixed hover:text-on-primary-fixed transition-colors">Reseller Tier</button>
+</div>
+</div>
+</section>
+<!-- Categorized Help Cards (Bento-ish Grid) -->
+<section class="max-w-[1100px] mx-auto px-gutter pb-16">
+<h2 class="font-headline-md text-headline-md text-on-surface mb-8">Browse Categories</h2>
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-card-gap">
+<!-- Getting Started -->
+<div class="bg-surface p-6 rounded-2xl border border-outline-variant/20 shadow-sm hover:shadow-md hover:border-primary/30 transition-all cursor-pointer group">
+<div class="w-12 h-12 bg-primary-container/10 rounded-xl flex items-center justify-center mb-4 group-hover:scale-110 transition-transform">
+<span class="material-symbols-outlined text-primary" data-icon="rocket_launch">rocket_launch</span>
+</div>
+<h3 class="font-headline-md text-headline-md-mobile mb-2">Getting Started</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant">New to PayHub? Learn the basics of setting up your account.</p>
+</div>
+<!-- Wallet & Payments -->
+<div class="bg-surface p-6 rounded-2xl border border-outline-variant/20 shadow-sm hover:shadow-md hover:border-primary/30 transition-all cursor-pointer group">
+<div class="w-12 h-12 bg-secondary-container/10 rounded-xl flex items-center justify-center mb-4 group-hover:scale-110 transition-transform">
+<span class="material-symbols-outlined text-secondary" data-icon="account_balance_wallet">account_balance_wallet</span>
+</div>
+<h3 class="font-headline-md text-headline-md-mobile mb-2">Wallet &amp; Payments</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Guides on funding, transfers, and bill payments management.</p>
+</div>
+<!-- Service Troubleshooting -->
+<div class="bg-surface p-6 rounded-2xl border border-outline-variant/20 shadow-sm hover:shadow-md hover:border-primary/30 transition-all cursor-pointer group">
+<div class="w-12 h-12 bg-tertiary-container/10 rounded-xl flex items-center justify-center mb-4 group-hover:scale-110 transition-transform">
+<span class="material-symbols-outlined text-tertiary-container" data-icon="build">build</span>
+</div>
+<h3 class="font-headline-md text-headline-md-mobile mb-2">Troubleshooting</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Common errors and how to fix transaction or network issues.</p>
+</div>
+<!-- Developer API Hub -->
+<div class="bg-surface p-6 rounded-2xl border border-outline-variant/20 shadow-sm hover:shadow-md hover:border-primary/30 transition-all cursor-pointer group">
+<div class="w-12 h-12 bg-on-primary-fixed-variant/10 rounded-xl flex items-center justify-center mb-4 group-hover:scale-110 transition-transform">
+<span class="material-symbols-outlined text-on-primary-fixed-variant" data-icon="code">code</span>
+</div>
+<h3 class="font-headline-md text-headline-md-mobile mb-2">Developer Hub</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Integrate PayHub into your app with our robust API documentation.</p>
+</div>
+</div>
+</section>
+<!-- Top Articles & Quick Actions -->
+<section class="max-w-[1100px] mx-auto px-gutter pb-16 grid grid-cols-1 lg:grid-cols-3 gap-8">
+<div class="lg:col-span-2">
+<h2 class="font-headline-md text-headline-md text-on-surface mb-6">Trending Articles</h2>
+<div class="space-y-4">
+<a class="flex items-center justify-between p-5 bg-white rounded-2xl border border-outline-variant/20 hover:bg-surface-container-low transition-colors group" href="#">
+<div class="flex items-center gap-4">
+<span class="material-symbols-outlined text-primary" data-icon="article">article</span>
+<span class="font-body-lg text-body-lg text-on-surface">How to fund your wallet via Bank Transfer</span>
+</div>
+<span class="material-symbols-outlined text-outline group-hover:translate-x-1 transition-transform" data-icon="chevron_right">chevron_right</span>
+</a>
+<a class="flex items-center justify-between p-5 bg-white rounded-2xl border border-outline-variant/20 hover:bg-surface-container-low transition-colors group" href="#">
+<div class="flex items-center gap-4">
+<span class="material-symbols-outlined text-primary" data-icon="article">article</span>
+<span class="font-body-lg text-body-lg text-on-surface">Fixing a failed airtime purchase transaction</span>
+</div>
+<span class="material-symbols-outlined text-outline group-hover:translate-x-1 transition-transform" data-icon="chevron_right">chevron_right</span>
+</a>
+<a class="flex items-center justify-between p-5 bg-white rounded-2xl border border-outline-variant/20 hover:bg-surface-container-low transition-colors group" href="#">
+<div class="flex items-center gap-4">
+<span class="material-symbols-outlined text-primary" data-icon="article">article</span>
+<span class="font-body-lg text-body-lg text-on-surface">Upgrading your account to Reseller tier status</span>
+</div>
+<span class="material-symbols-outlined text-outline group-hover:translate-x-1 transition-transform" data-icon="chevron_right">chevron_right</span>
+</a>
+<a class="flex items-center justify-between p-5 bg-white rounded-2xl border border-outline-variant/20 hover:bg-surface-container-low transition-colors group" href="#">
+<div class="flex items-center gap-4">
+<span class="material-symbols-outlined text-primary" data-icon="article">article</span>
+<span class="font-body-lg text-body-lg text-on-surface">Managing sub-wallet permissions for businesses</span>
+</div>
+<span class="material-symbols-outlined text-outline group-hover:translate-x-1 transition-transform" data-icon="chevron_right">chevron_right</span>
+</a>
+</div>
+</div>
+<div class="space-y-6">
+<h2 class="font-headline-md text-headline-md text-on-surface mb-6">Support Channels</h2>
+<div class="bg-primary-container p-6 rounded-2xl text-on-primary-container relative overflow-hidden group">
+<div class="absolute -right-4 -bottom-4 opacity-10 group-hover:scale-110 transition-transform">
+<span class="material-symbols-outlined !text-[120px]" data-icon="support_agent">support_agent</span>
+</div>
+<div class="relative z-10">
+<h4 class="font-headline-md text-headline-md-mobile mb-2">Live Chat</h4>
+<p class="font-body-sm text-body-sm opacity-90 mb-6">Get instant help from our support team (Mon-Fri, 8AM-6PM).</p>
+<button class="w-full bg-white text-primary font-bold py-3 rounded-xl active:scale-95 transition-all">Start Chat</button>
+</div>
+</div>
+<div class="bg-secondary-container p-6 rounded-2xl text-on-secondary-container relative overflow-hidden group">
+<div class="absolute -right-4 -bottom-4 opacity-10 group-hover:scale-110 transition-transform">
+<span class="material-symbols-outlined !text-[120px]" data-icon="confirmation_number">confirmation_number</span>
+</div>
+<div class="relative z-10">
+<h4 class="font-headline-md text-headline-md-mobile mb-2">Submit a Ticket</h4>
+<p class="font-body-sm text-body-sm opacity-90 mb-6">Describe your issue and we'll get back to you within 24 hours.</p>
+<button class="w-full bg-white text-secondary font-bold py-3 rounded-xl active:scale-95 transition-all">Open Ticket</button>
+</div>
+</div>
+<div class="bg-surface p-6 rounded-2xl border-2 border-dashed border-outline-variant flex flex-col items-center text-center">
+<span class="material-symbols-outlined text-outline mb-3" data-icon="groups">groups</span>
+<h4 class="font-headline-md text-headline-md-mobile text-on-surface mb-1">Community Forum</h4>
+<p class="font-body-sm text-body-sm text-on-surface-variant mb-4">Join 50k+ users in our active discussion hub.</p>
+<a class="text-primary font-bold hover:underline" href="#">Visit Community</a>
+</div>
+</div>
+</section>
+<!-- Footer -->
+<footer class="w-full bg-surface-container-lowest py-12 px-gutter border-t border-outline-variant/30">
+<div class="max-w-[1280px] mx-auto flex flex-col md:flex-row justify-between items-center gap-8">
+<div class="flex flex-col gap-2">
+<span class="font-headline-md text-headline-md text-primary font-bold">PayHub</span>
+<p class="font-tabular-label text-tabular-label text-on-surface-variant">© 2024 PayHub. NDIC Insured.</p>
+</div>
+<div class="flex flex-wrap justify-center gap-8">
+<a class="text-on-surface-variant hover:text-secondary font-tabular-label text-tabular-label hover:underline" href="#">Privacy Policy</a>
+<a class="text-on-surface-variant hover:text-secondary font-tabular-label text-tabular-label hover:underline" href="#">Terms of Service</a>
+<a class="text-on-surface-variant hover:text-secondary font-tabular-label text-tabular-label hover:underline" href="#">Security Guard</a>
+<a class="text-on-surface-variant hover:text-secondary font-tabular-label text-tabular-label hover:underline" href="#">Status Page</a>
+</div>
+<div class="flex gap-4">
+<button class="w-10 h-10 rounded-full bg-surface-container-high flex items-center justify-center hover:bg-primary/10 transition-colors">
+<span class="material-symbols-outlined text-on-surface-variant" data-icon="language">language</span>
+</button>
+<button class="w-10 h-10 rounded-full bg-surface-container-high flex items-center justify-center hover:bg-primary/10 transition-colors">
+<span class="material-symbols-outlined text-on-surface-variant" data-icon="help">help</span>
+</button>
+</div>
+</div>
+<div class="max-w-[1280px] mx-auto mt-12 pt-8 border-t border-outline-variant/10 text-center">
+<div class="inline-flex items-center gap-2 bg-primary/5 px-4 py-2 rounded-full">
+<span class="material-symbols-outlined text-primary text-[16px]" data-icon="verified" style="font-variation-settings: 'FILL' 1;">verified</span>
+<span class="text-body-sm font-body-sm text-primary font-medium">Secured by Institutional-Grade Encryption</span>
+</div>
+</div>
+</footer>
+</main>
+<!-- Floating Action Button -->
+<button class="fixed bottom-6 right-6 w-14 h-14 bg-primary text-on-primary rounded-full shadow-2xl flex items-center justify-center hover:scale-110 active:scale-95 transition-all z-[60]">
+<span class="material-symbols-outlined" data-icon="chat" style="font-variation-settings: 'FILL' 1;">chat</span>
+</button>
+<script>
+        // Micro-interactions and subtle glassmorphism effects
+        document.querySelectorAll('.glass-panel').forEach(panel => {
+            panel.addEventListener('mousemove', (e) => {
+                const rect = panel.getBoundingClientRect();
+                const x = e.clientX - rect.left;
+                const y = e.clientY - rect.top;
+                panel.style.setProperty('--mouse-x', `${x}px`);
+                panel.style.setProperty('--mouse-y', `${y}px`);
+            });
+        });
+
+        // Search bar interaction
+        const searchInput = document.querySelector('input[type="text"]');
+        searchInput.addEventListener('focus', () => {
+            searchInput.parentElement.classList.add('ring-2', 'ring-primary/20');
+        });
+        searchInput.addEventListener('blur', () => {
+            searchInput.parentElement.classList.remove('ring-2', 'ring-primary/20');
+        });
+    </script>
+</body></html>

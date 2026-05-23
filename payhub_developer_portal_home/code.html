@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;family=JetBrains+Mono:wght@500;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "surface-dim": "#dcd9d9",
+                    "on-tertiary-fixed": "#380d00",
+                    "surface-container-highest": "#e5e2e1",
+                    "primary-container": "#6200ee",
+                    "on-secondary-fixed": "#400014",
+                    "inverse-primary": "#cfbdff",
+                    "surface": "#fcf9f8",
+                    "surface-variant": "#e5e2e1",
+                    "tertiary-container": "#963200",
+                    "surface-bright": "#fcf9f8",
+                    "on-secondary-container": "#fffbff",
+                    "inverse-on-surface": "#f3f0ef",
+                    "primary": "#4800b2",
+                    "inverse-surface": "#313030",
+                    "background": "#fcf9f8",
+                    "secondary": "#b80049",
+                    "on-primary-fixed": "#22005d",
+                    "on-error": "#ffffff",
+                    "surface-container-lowest": "#ffffff",
+                    "on-surface": "#1c1b1b",
+                    "on-primary-fixed-variant": "#5300cd",
+                    "tertiary-fixed": "#ffdbcf",
+                    "surface-container": "#f0edec",
+                    "surface-container-high": "#ebe7e7",
+                    "outline": "#7a7488",
+                    "on-tertiary-fixed-variant": "#802a00",
+                    "on-surface-variant": "#494456",
+                    "on-primary": "#ffffff",
+                    "error-container": "#ffdad6",
+                    "surface-tint": "#6d23f9",
+                    "on-tertiary": "#ffffff",
+                    "on-secondary-fixed-variant": "#900038",
+                    "primary-fixed-dim": "#cfbdff",
+                    "secondary-fixed": "#ffd9de",
+                    "on-tertiary-container": "#ffb79d",
+                    "secondary-container": "#e2165f",
+                    "secondary-fixed-dim": "#ffb2be",
+                    "outline-variant": "#cbc3d9",
+                    "primary-fixed": "#e8ddff",
+                    "on-primary-container": "#d0beff",
+                    "tertiary": "#6f2300",
+                    "on-error-container": "#93000a",
+                    "on-background": "#1c1b1b",
+                    "on-secondary": "#ffffff",
+                    "error": "#ba1a1a",
+                    "tertiary-fixed-dim": "#ffb59a",
+                    "surface-container-low": "#f6f3f2"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "container-padding": "24px",
+                    "base": "8px",
+                    "gutter": "16px",
+                    "card-gap": "20px"
+            },
+            "fontFamily": {
+                    "display-currency": ["JetBrains Mono"],
+                    "headline-lg": ["Inter"],
+                    "headline-md": ["Inter"],
+                    "body-sm": ["Inter"],
+                    "tabular-label": ["JetBrains Mono"],
+                    "body-lg": ["Inter"]
+            },
+            "fontSize": {
+                    "display-currency": ["40px", {"lineHeight": "48px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                    "headline-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "700"}],
+                    "headline-md": ["20px", {"lineHeight": "28px", "fontWeight": "600"}],
+                    "body-sm": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                    "tabular-label": ["12px", {"lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "500"}],
+                    "body-lg": ["16px", {"lineHeight": "24px", "fontWeight": "400"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        .glass-card {
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+        }
+        .glow-effect {
+            box-shadow: 0 0 20px rgba(98, 0, 238, 0.15);
+        }
+        .custom-scrollbar::-webkit-scrollbar {
+            width: 4px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb {
+            background: #cbc3d9;
+            border-radius: 10px;
+        }
+    </style>
+</head>
+<body class="bg-background text-on-surface font-body-lg min-h-screen flex flex-col">
+<!-- TopNavBar -->
+<header class="fixed top-0 w-full z-50 bg-surface dark:bg-surface-dim border-b border-outline-variant dark:border-outline flex justify-between items-center px-container-padding h-16 w-full">
+<div class="flex items-center gap-8">
+<span class="font-headline-md text-headline-md font-bold text-primary dark:text-primary-fixed-dim">PayHub Developer</span>
+<nav class="hidden md:flex gap-6 items-center h-full">
+<a class="text-primary dark:text-primary-fixed-dim font-bold border-b-2 border-primary h-16 flex items-center transition-colors" href="#">Docs</a>
+<a class="text-on-surface-variant dark:text-surface-variant hover:text-primary transition-colors h-16 flex items-center" href="#">API Reference</a>
+<a class="text-on-surface-variant dark:text-surface-variant hover:text-primary transition-colors h-16 flex items-center" href="#">Status</a>
+<a class="text-on-surface-variant dark:text-surface-variant hover:text-primary transition-colors h-16 flex items-center" href="#">Support</a>
+</nav>
+</div>
+<div class="flex items-center gap-4">
+<div class="hidden lg:flex relative items-center">
+<span class="material-symbols-outlined absolute left-3 text-outline">search</span>
+<input class="pl-10 pr-4 py-2 bg-surface-container-low border border-outline-variant rounded-full text-body-sm w-64 focus:outline-none focus:border-primary transition-all" placeholder="Search endpoints..." type="text"/>
+</div>
+<div class="flex items-center gap-2">
+<button class="p-2 text-on-surface-variant hover:bg-surface-container-high rounded-full transition-all">
+<span class="material-symbols-outlined">notifications</span>
+</button>
+<button class="p-2 text-on-surface-variant hover:bg-surface-container-high rounded-full transition-all">
+<span class="material-symbols-outlined">help_outline</span>
+</button>
+<button class="ml-2 px-6 py-2 bg-primary text-on-primary rounded-full font-semibold text-body-sm active:scale-95 transition-all">Account</button>
+</div>
+</div>
+</header>
+<!-- SideNavBar -->
+<aside class="fixed left-0 top-16 h-[calc(100vh-64px)] w-72 bg-surface-container-low dark:bg-surface-container-lowest border-r border-outline-variant dark:border-outline hidden lg:flex flex-col p-4 gap-2 overflow-y-auto custom-scrollbar">
+<div class="px-2 py-4">
+<p class="text-primary font-bold tracking-widest text-[10px] uppercase">API SERVICES</p>
+<p class="text-on-surface-variant text-[12px]">v2.4.0-stable</p>
+</div>
+<div class="space-y-1">
+<a class="flex items-center gap-3 px-3 py-2 text-primary dark:text-primary-fixed-dim font-semibold bg-primary-container/10 dark:bg-primary-container/20 rounded-lg group transition-all" href="#">
+<span class="material-symbols-outlined">info</span>
+<span class="text-body-sm">Introduction</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 text-on-surface-variant hover:bg-surface-container-high rounded-lg group transition-all" href="#">
+<span class="material-symbols-outlined">phone_android</span>
+<span class="text-body-sm">Airtime API</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 text-on-surface-variant hover:bg-surface-container-high rounded-lg group transition-all" href="#">
+<span class="material-symbols-outlined">signal_cellular_alt</span>
+<span class="text-body-sm">Data Bundle API</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 text-on-surface-variant hover:bg-surface-container-high rounded-lg group transition-all" href="#">
+<span class="material-symbols-outlined">account_balance</span>
+<span class="text-body-sm">Utility Bills</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 text-on-surface-variant hover:bg-surface-container-high rounded-lg group transition-all" href="#">
+<span class="material-symbols-outlined">tv</span>
+<span class="text-body-sm">Cable TV</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 text-on-surface-variant hover:bg-surface-container-high rounded-lg group transition-all" href="#">
+<span class="material-symbols-outlined">lock</span>
+<span class="text-body-sm">Authentication</span>
+</a>
+</div>
+<div class="mt-auto pt-4 border-t border-outline-variant space-y-1">
+<a class="flex items-center gap-3 px-3 py-2 text-on-surface-variant hover:bg-surface-container-high rounded-lg transition-all" href="#">
+<span class="material-symbols-outlined">code</span>
+<span class="text-body-sm">SDKs</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 text-on-surface-variant hover:bg-surface-container-high rounded-lg transition-all" href="#">
+<span class="material-symbols-outlined">sync_alt</span>
+<span class="text-body-sm">Webhooks</span>
+</a>
+</div>
+</aside>
+<!-- Main Content -->
+<main class="lg:ml-72 mt-16 flex-grow p-container-padding max-w-[1400px]">
+<!-- Hero Section -->
+<section class="mb-12 relative overflow-hidden rounded-3xl bg-primary h-[320px] flex items-center px-12 text-on-primary">
+<div class="relative z-10 max-w-2xl">
+<h1 class="font-headline-lg text-headline-lg mb-4">PayHub Developer Portal</h1>
+<p class="text-body-lg opacity-90 mb-8">Empower your application with Nigeria's most reliable VTU and fintech infrastructure. Scalable, secure, and built for high-velocity transactions.</p>
+<div class="flex gap-4">
+<button class="px-8 py-3 bg-secondary text-on-secondary rounded-xl font-bold transition-transform hover:scale-105">Start Integrating</button>
+<button class="px-8 py-3 bg-white/10 backdrop-blur-md border border-white/20 rounded-xl font-bold hover:bg-white/20 transition-all">View API Reference</button>
+</div>
+</div>
+<!-- Abstract background shape -->
+<div class="absolute -right-20 -top-20 w-96 h-96 bg-secondary/30 rounded-full blur-[100px]"></div>
+<div class="absolute right-20 bottom-0 w-64 h-64 bg-primary-container/40 rounded-full blur-[80px]"></div>
+<img alt="Code Background" class="absolute right-0 top-0 h-full w-1/3 object-cover opacity-20 mix-blend-overlay" data-alt="A cinematic, close-up shot of high-end software code displayed on a sleek monitor, illuminated by vibrant magenta and purple neon lights. The environment is a professional, dark-mode developer studio with subtle glassmorphism reflections. The lighting is high-contrast, emphasizing the precision and complexity of the digital infrastructure, evoking a sense of technological mastery and security." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAujX9wwVsQiQUtcaTtcjw2PoJmS7nrijHKHZ1NsZgfQDsmLgdOzfI9VAVESq7dCZquSRjWlGFkkaKglcW78-1Tc2SMRiDQzmcJKsz3UE4a_FKyLNghyw6D77ddsSdGptaUUZdYthSNQqIiC1ZZQycTWC0BeFS66W9W3LEFerfHratqkVF5Xusof2AQIDJbGBmv_afhLbFE1vBobs2vW_TLtjBGsXT4qd0MydULIBXjqi8EkF3gKNxJbeQg2U08pUvUMWLnEfzmX0o"/>
+</section>
+<div class="grid grid-cols-12 gap-gutter">
+<!-- Left Column: Core Services & Getting Started -->
+<div class="col-span-12 lg:col-span-8 space-y-gutter">
+<!-- Quick Link Bento Grid -->
+<div class="grid grid-cols-1 md:grid-cols-3 gap-card-gap">
+<!-- Service Card: Airtime -->
+<div class="glass-card p-6 rounded-2xl hover:shadow-xl transition-all cursor-pointer group border-b-4 border-b-secondary">
+<div class="w-12 h-12 bg-secondary/10 rounded-xl flex items-center justify-center mb-4 text-secondary">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">phone_android</span>
+</div>
+<h3 class="font-headline-md text-headline-md mb-2">Airtime</h3>
+<p class="text-body-sm text-on-surface-variant">Instant top-ups for all major networks with high commissions.</p>
+</div>
+<!-- Service Card: Data -->
+<div class="glass-card p-6 rounded-2xl hover:shadow-xl transition-all cursor-pointer group border-b-4 border-b-primary">
+<div class="w-12 h-12 bg-primary/10 rounded-xl flex items-center justify-center mb-4 text-primary">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">signal_cellular_alt</span>
+</div>
+<h3 class="font-headline-md text-headline-md mb-2">Data</h3>
+<p class="text-body-sm text-on-surface-variant">Automated data gifting and SME bundles across Nigeria.</p>
+</div>
+<!-- Service Card: Utility -->
+<div class="glass-card p-6 rounded-2xl hover:shadow-xl transition-all cursor-pointer group border-b-4 border-b-tertiary">
+<div class="w-12 h-12 bg-tertiary/10 rounded-xl flex items-center justify-center mb-4 text-tertiary">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">electric_bolt</span>
+</div>
+<h3 class="font-headline-md text-headline-md mb-2">Utility</h3>
+<p class="text-body-sm text-on-surface-variant">Seamless electricity bill payments for all DISCOs.</p>
+</div>
+</div>
+<!-- Getting Started / API Keys -->
+<div class="bg-surface-container-lowest p-8 rounded-3xl border border-outline-variant">
+<div class="flex justify-between items-center mb-6">
+<h2 class="font-headline-lg text-headline-md">Getting Started</h2>
+<span class="px-3 py-1 bg-green-100 text-green-700 rounded-full text-[10px] font-bold uppercase tracking-wider">Live Keys Active</span>
+</div>
+<div class="space-y-6">
+<div class="flex flex-col md:flex-row gap-gutter">
+<div class="flex-1">
+<label class="text-tabular-label block mb-2 text-outline">PUBLIC KEY</label>
+<div class="flex items-center bg-surface-container p-4 rounded-xl border border-outline-variant">
+<code class="font-tabular-label text-on-surface flex-grow">pk_live_51MvW2S...7y8K</code>
+<button class="text-primary hover:scale-110 transition-transform"><span class="material-symbols-outlined text-[20px]">content_copy</span></button>
+</div>
+</div>
+<div class="flex-1">
+<label class="text-tabular-label block mb-2 text-outline">SECRET KEY</label>
+<div class="flex items-center bg-surface-container p-4 rounded-xl border border-outline-variant">
+<code class="font-tabular-label text-on-surface flex-grow">••••••••••••••••••••</code>
+<button class="text-primary hover:scale-110 transition-transform"><span class="material-symbols-outlined text-[20px]">visibility</span></button>
+</div>
+</div>
+</div>
+<div class="flex items-center gap-4 p-4 bg-primary/5 rounded-2xl border border-primary/20">
+<span class="material-symbols-outlined text-primary">security</span>
+<p class="text-body-sm">Your keys are encrypted using AES-256. Never share your secret key in client-side code.</p>
+</div>
+</div>
+</div>
+</div>
+<!-- Right Column: System Health & Updates -->
+<div class="col-span-12 lg:col-span-4 space-y-gutter">
+<!-- System Health Widget -->
+<div class="bg-surface-container-high p-6 rounded-3xl glow-effect border border-primary/10">
+<div class="flex items-center justify-between mb-6">
+<h3 class="font-bold text-on-surface">System Health</h3>
+<div class="flex items-center gap-2">
+<span class="relative flex h-3 w-3">
+<span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-green-400 opacity-75"></span>
+<span class="relative inline-flex rounded-full h-3 w-3 bg-green-500"></span>
+</span>
+<span class="text-tabular-label text-green-600 font-bold">OPERATIONAL</span>
+</div>
+</div>
+<div class="space-y-4">
+<div class="flex justify-between items-center p-3 bg-surface-container-lowest rounded-xl">
+<span class="text-body-sm font-medium">Global Uptime</span>
+<span class="font-tabular-label text-primary font-bold">99.99%</span>
+</div>
+<div class="pt-2 border-t border-outline-variant">
+<p class="text-tabular-label text-outline mb-3">LATENCY BY GATEWAY</p>
+<div class="space-y-2">
+<div class="flex justify-between items-center">
+<span class="text-body-sm">Shago</span>
+<span class="text-tabular-label text-secondary font-bold">142ms</span>
+</div>
+<div class="w-full bg-surface-container-low h-1.5 rounded-full overflow-hidden">
+<div class="bg-secondary h-full" style="width: 25%"></div>
+</div>
+<div class="flex justify-between items-center pt-2">
+<span class="text-body-sm">VTPass</span>
+<span class="text-tabular-label text-primary font-bold">210ms</span>
+</div>
+<div class="w-full bg-surface-container-low h-1.5 rounded-full overflow-hidden">
+<div class="bg-primary h-full" style="width: 40%"></div>
+</div>
+<div class="flex justify-between items-center pt-2">
+<span class="text-body-sm">DataGifting</span>
+<span class="text-tabular-label text-tertiary font-bold">89ms</span>
+</div>
+<div class="w-full bg-surface-container-low h-1.5 rounded-full overflow-hidden">
+<div class="bg-tertiary h-full" style="width: 15%"></div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Latest Updates Sidebar -->
+<div class="bg-surface-container-lowest p-6 rounded-3xl border border-outline-variant">
+<h3 class="font-bold text-on-surface mb-6">Latest Updates</h3>
+<div class="space-y-6">
+<div class="relative pl-6 border-l-2 border-primary/20">
+<div class="absolute -left-[9px] top-0 w-4 h-4 rounded-full bg-primary ring-4 ring-primary/10"></div>
+<p class="text-tabular-label text-primary font-bold">MAY 24, 2024</p>
+<h4 class="text-body-sm font-bold mt-1">v2.4.0 Stable Released</h4>
+<p class="text-body-sm text-on-surface-variant mt-1">Added support for AI Assistant endpoint and improved webhook retry logic.</p>
+</div>
+<div class="relative pl-6 border-l-2 border-primary/20">
+<div class="absolute -left-[9px] top-0 w-4 h-4 rounded-full bg-outline-variant"></div>
+<p class="text-tabular-label text-outline font-bold">APR 12, 2024</p>
+<h4 class="text-body-sm font-bold mt-1">Betting API Patch</h4>
+<p class="text-body-sm text-on-surface-variant mt-1">Resolved intermittent latency issues with SportyBet gateway.</p>
+</div>
+<button class="w-full py-3 text-primary text-body-sm font-bold border border-primary/20 rounded-xl hover:bg-primary/5 transition-all">View Changelog</button>
+</div>
+</div>
+<!-- AI Assistant Promo Card -->
+<div class="bg-gradient-to-br from-primary to-secondary p-6 rounded-3xl text-on-primary relative overflow-hidden group">
+<span class="material-symbols-outlined absolute -right-4 -bottom-4 text-[120px] opacity-10 group-hover:scale-110 transition-transform">neurology</span>
+<h3 class="font-headline-md text-headline-md mb-2">AI Assistant</h3>
+<p class="text-body-sm opacity-90 mb-4">Integrate automated customer support for VTU issues directly into your app.</p>
+<button class="px-4 py-2 bg-white text-primary rounded-lg text-body-sm font-bold">Explore SDK</button>
+</div>
+</div>
+</div>
+</main>
+<!-- Footer -->
+<footer class="w-full mt-auto bg-surface-container-lowest dark:bg-surface-dim border-t border-outline-variant dark:border-outline flex flex-col md:flex-row justify-between items-center px-container-padding py-8 lg:ml-72">
+<div class="flex flex-col gap-2 mb-6 md:mb-0">
+<span class="font-headline-md text-headline-md font-bold text-primary">PayHub</span>
+<p class="font-tabular-label text-tabular-label text-on-surface-variant">© 2024 PayHub Technologies. NDIC Insured.</p>
+</div>
+<div class="flex flex-wrap justify-center gap-6">
+<a class="font-tabular-label text-tabular-label text-on-surface-variant hover:text-secondary transition-colors" href="#">Terms of Service</a>
+<a class="font-tabular-label text-tabular-label text-on-surface-variant hover:text-secondary transition-colors" href="#">Privacy Policy</a>
+<a class="font-tabular-label text-tabular-label text-on-surface-variant hover:text-secondary transition-colors" href="#">Security</a>
+<a class="font-tabular-label text-tabular-label text-on-surface-variant hover:text-secondary transition-colors" href="#">Contact Developer Support</a>
+</div>
+</footer>
+<script>
+        // Micro-interaction for Copy Buttons
+        document.querySelectorAll('button').forEach(btn => {
+            btn.addEventListener('click', function() {
+                if (this.querySelector('.material-symbols-outlined')?.textContent === 'content_copy') {
+                    const icon = this.querySelector('.material-symbols-outlined');
+                    const originalIcon = icon.textContent;
+                    icon.textContent = 'check';
+                    icon.classList.add('text-green-500');
+                    setTimeout(() => {
+                        icon.textContent = originalIcon;
+                        icon.classList.remove('text-green-500');
+                    }, 2000);
+                }
+            });
+        });
+
+        // Simple parallax or hover effect for the hero
+        const hero = document.querySelector('section.bg-primary');
+        hero.addEventListener('mousemove', (e) => {
+            const rect = hero.getBoundingClientRect();
+            const x = e.clientX - rect.left;
+            const y = e.clientY - rect.top;
+            hero.style.setProperty('--x', `${x}px`);
+            hero.style.setProperty('--y', `${y}px`);
+        });
+    </script>
+</body></html>

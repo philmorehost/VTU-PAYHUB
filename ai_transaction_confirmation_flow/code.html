@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&amp;family=JetBrains+Mono:wght@500;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .glass-card {
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+        }
+        .shimmer {
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.4), transparent);
+            background-size: 200% 100%;
+            animation: shimmer 1.5s infinite;
+        }
+        @keyframes shimmer {
+            0% { background-position: -200% 0; }
+            100% { background-position: 200% 0; }
+        }
+        .pulse-soft {
+            animation: pulse-soft 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+        }
+        @keyframes pulse-soft {
+            0%, 100% { opacity: 1; }
+            50% { opacity: .7; }
+        }
+    </style>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "inverse-on-surface": "#f3f0ef",
+                        "error": "#ba1a1a",
+                        "surface-tint": "#6d23f9",
+                        "on-tertiary": "#ffffff",
+                        "on-secondary-container": "#fffbff",
+                        "inverse-primary": "#cfbdff",
+                        "on-tertiary-fixed-variant": "#802a00",
+                        "on-tertiary-fixed": "#380d00",
+                        "on-primary": "#ffffff",
+                        "on-background": "#1c1b1b",
+                        "surface-container-highest": "#e5e2e1",
+                        "background": "#fcf9f8",
+                        "primary-fixed-dim": "#cfbdff",
+                        "surface-container-high": "#ebe7e7",
+                        "secondary": "#b80049",
+                        "error-container": "#ffdad6",
+                        "on-surface-variant": "#494456",
+                        "on-primary-fixed-variant": "#5300cd",
+                        "on-secondary-fixed-variant": "#900038",
+                        "on-secondary": "#ffffff",
+                        "tertiary-fixed": "#ffdbcf",
+                        "secondary-fixed": "#ffd9de",
+                        "inverse-surface": "#313030",
+                        "tertiary-container": "#963200",
+                        "on-surface": "#1c1b1b",
+                        "secondary-container": "#e2165f",
+                        "tertiary-fixed-dim": "#ffb59a",
+                        "surface": "#fcf9f8",
+                        "surface-container-low": "#f6f3f2",
+                        "on-secondary-fixed": "#400014",
+                        "primary-container": "#6200ee",
+                        "primary-fixed": "#e8ddff",
+                        "outline-variant": "#cbc3d9",
+                        "tertiary": "#6f2300",
+                        "on-primary-container": "#d0beff",
+                        "secondary-fixed-dim": "#ffb2be",
+                        "surface-container-lowest": "#ffffff",
+                        "surface-bright": "#fcf9f8",
+                        "primary": "#4800b2",
+                        "surface-variant": "#e5e2e1",
+                        "on-error-container": "#93000a",
+                        "surface-dim": "#dcd9d9",
+                        "outline": "#7a7488",
+                        "on-tertiary-container": "#ffb79d",
+                        "surface-container": "#f0edec",
+                        "on-error": "#ffffff",
+                        "on-primary-fixed": "#22005d"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "container-padding": "24px",
+                        "base": "8px",
+                        "card-gap": "20px",
+                        "gutter": "16px"
+                    },
+                    "fontFamily": {
+                        "display-currency": ["JetBrains Mono"],
+                        "body-sm": ["Inter"],
+                        "headline-lg-mobile": ["Inter"],
+                        "body-lg": ["Inter"],
+                        "tabular-label": ["JetBrains Mono"],
+                        "headline-lg": ["Inter"],
+                        "headline-md": ["Inter"]
+                    },
+                    "fontSize": {
+                        "display-currency": ["40px", {"lineHeight": "48px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                        "body-sm": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                        "body-lg": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                        "tabular-label": ["12px", {"lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "500"}],
+                        "headline-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "700"}],
+                        "headline-md": ["20px", {"lineHeight": "28px", "fontWeight": "600"}]
+                    }
+                },
+            },
+        }
+    </script>
+</head>
+<body class="bg-surface font-body-lg text-on-surface selection:bg-primary-fixed selection:text-on-primary-fixed">
+<!-- TopNavBar -->
+<nav class="fixed top-0 left-0 w-full z-50 flex justify-between items-center px-container-padding h-16 bg-surface/80 dark:bg-surface-dim/80 backdrop-blur-lg shadow-sm">
+<div class="flex items-center gap-base">
+<span class="text-headline-md font-headline-md font-black text-primary">PayHub</span>
+</div>
+<div class="hidden md:flex items-center bg-surface-container-low px-4 py-2 rounded-full w-96">
+<span class="material-symbols-outlined text-outline mr-2">search</span>
+<input class="bg-transparent border-none focus:ring-0 text-body-sm w-full" placeholder="Search transactions..." type="text"/>
+</div>
+<div class="flex items-center gap-6">
+<span class="font-body-lg text-body-lg text-primary font-bold">Balance: ₦254,000.00</span>
+<div class="flex items-center gap-4">
+<button class="material-symbols-outlined text-on-surface-variant hover:bg-surface-container-high p-2 rounded-full transition-colors">notifications</button>
+<button class="material-symbols-outlined text-on-surface-variant hover:bg-surface-container-high p-2 rounded-full transition-colors">account_circle</button>
+</div>
+</div>
+</nav>
+<!-- SideNavBar (Active: AI Insights) -->
+<aside class="fixed left-0 top-0 h-full w-72 hidden md:flex flex-col p-4 z-40 bg-surface-container-low pt-20">
+<div class="flex items-center gap-3 mb-8 px-2">
+<div class="w-10 h-10 rounded-xl bg-primary-container flex items-center justify-center">
+<span class="material-symbols-outlined text-on-primary-container" style="font-variation-settings: 'FILL' 1;">account_balance</span>
+</div>
+<div>
+<p class="font-body-sm text-body-sm font-bold text-primary">PayHub Enterprise</p>
+<p class="text-[12px] text-outline">Reseller Dashboard</p>
+</div>
+</div>
+<nav class="space-y-1">
+<a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant hover:bg-surface-container-high rounded-lg transition-all" href="#">
+<span class="material-symbols-outlined">dashboard</span>
+<span class="font-body-sm text-body-sm">Dashboard</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant hover:bg-surface-container-high rounded-lg transition-all" href="#">
+<span class="material-symbols-outlined">receipt_long</span>
+<span class="font-body-sm text-body-sm">Transactions</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant hover:bg-surface-container-high rounded-lg transition-all" href="#">
+<span class="material-symbols-outlined">group</span>
+<span class="font-body-sm text-body-sm">Resellers</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 bg-primary-container text-on-primary-container rounded-lg font-bold transition-all" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">smart_toy</span>
+<span class="font-body-sm text-body-sm">AI Insights</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant hover:bg-surface-container-high rounded-lg transition-all" href="#">
+<span class="material-symbols-outlined">account_balance_wallet</span>
+<span class="font-body-sm text-body-sm">Wallet</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant hover:bg-surface-container-high rounded-lg transition-all" href="#">
+<span class="material-symbols-outlined">settings</span>
+<span class="font-body-sm text-body-sm">Settings</span>
+</a>
+</nav>
+<div class="mt-auto p-4 bg-primary rounded-2xl text-on-primary">
+<p class="font-bold text-body-sm mb-2">Upgrade Plan</p>
+<p class="text-[12px] opacity-80 mb-4">Unlock advanced AI analysis and higher cashback limits.</p>
+<button class="w-full py-2 bg-white text-primary rounded-lg font-bold text-body-sm active:scale-95 transition-transform">Upgrade Now</button>
+</div>
+</aside>
+<!-- Main Canvas -->
+<main class="md:ml-72 pt-16 min-h-screen bg-surface">
+<div class="max-w-[1280px] mx-auto p-container-padding h-[calc(100vh-64px)] flex flex-col">
+<header class="mb-6">
+<h1 class="font-headline-lg text-headline-lg text-on-surface">AI Pay Assistant</h1>
+<p class="text-on-surface-variant">Converse with our AI to perform lightning-fast transactions.</p>
+</header>
+<div class="flex-1 flex gap-card-gap overflow-hidden pb-4">
+<!-- Left Column: Chat Conversation -->
+<section class="flex-1 bg-surface-container-lowest rounded-3xl shadow-sm border border-outline-variant flex flex-col overflow-hidden">
+<div class="p-4 border-b border-outline-variant flex items-center justify-between bg-surface-container-low">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-full bg-primary-container flex items-center justify-center relative">
+<span class="material-symbols-outlined text-on-primary-container" style="font-variation-settings: 'FILL' 1;">smart_toy</span>
+<div class="absolute bottom-0 right-0 w-3 h-3 bg-green-500 border-2 border-white rounded-full"></div>
+</div>
+<div>
+<h3 class="font-bold text-body-sm">PayHub Assistant</h3>
+<p class="text-[10px] text-green-600 font-bold uppercase tracking-wider">Online &amp; Processing</p>
+</div>
+</div>
+<span class="material-symbols-outlined text-outline cursor-pointer hover:text-primary">more_vert</span>
+</div>
+<div class="flex-1 overflow-y-auto p-6 space-y-6">
+<!-- Bot Message -->
+<div class="flex gap-4 max-w-[85%]">
+<div class="w-8 h-8 rounded-full bg-primary-container flex-shrink-0 flex items-center justify-center">
+<span class="material-symbols-outlined text-on-primary-container text-[16px]" style="font-variation-settings: 'FILL' 1;">smart_toy</span>
+</div>
+<div class="bg-surface-container-high p-4 rounded-2xl rounded-tl-none">
+<p class="text-body-sm">Hello! I'm your PayHub AI. How can I help you today? You can say things like "Buy airtime" or "Pay electricity bill".</p>
+<span class="text-[10px] text-outline mt-2 block">10:42 AM</span>
+</div>
+</div>
+<!-- User Message -->
+<div class="flex gap-4 max-w-[85%] ml-auto flex-row-reverse">
+<div class="w-8 h-8 rounded-full bg-secondary flex-shrink-0 flex items-center justify-center text-white">
+<span class="material-symbols-outlined text-[16px]">person</span>
+</div>
+<div class="bg-primary text-on-primary p-4 rounded-2xl rounded-tr-none">
+<p class="text-body-sm">Buy 5GB MTN Data for 08012345678</p>
+<span class="text-[10px] opacity-70 mt-2 block text-right">10:43 AM</span>
+</div>
+</div>
+<!-- Bot Thinking/Intent Identified -->
+<div class="flex gap-4 max-w-[85%]">
+<div class="w-8 h-8 rounded-full bg-primary-container flex-shrink-0 flex items-center justify-center">
+<span class="material-symbols-outlined text-on-primary-container text-[16px]" style="font-variation-settings: 'FILL' 1;">smart_toy</span>
+</div>
+<div class="bg-surface-container-high p-4 rounded-2xl rounded-tl-none border border-primary-container/30">
+<div class="flex items-center gap-2 text-primary font-bold text-body-sm mb-2">
+<span class="material-symbols-outlined text-[18px]">auto_awesome</span>
+<span>Intent Identified</span>
+</div>
+<p class="text-body-sm">Understood. I've prepared a 5GB MTN Data bundle for 08012345678. I'm also applying your <span class="font-bold text-secondary">3% Reseller Cashback</span>.</p>
+<div class="mt-4 flex items-center gap-3 py-2 px-3 bg-white/50 rounded-lg border border-white">
+<div class="w-2 h-2 bg-primary rounded-full pulse-soft"></div>
+<span class="text-body-sm font-medium italic text-primary">Verifying line status and balance...</span>
+</div>
+<span class="text-[10px] text-outline mt-2 block">10:43 AM</span>
+</div>
+</div>
+</div>
+<div class="p-4 bg-surface-container-low">
+<div class="flex gap-3 items-center bg-white border border-outline-variant p-2 rounded-2xl">
+<button class="material-symbols-outlined text-outline p-2 hover:bg-surface-container transition-colors">add_circle</button>
+<input class="flex-1 border-none focus:ring-0 text-body-sm bg-transparent" placeholder="Type a message..." type="text"/>
+<button class="w-10 h-10 bg-primary text-white rounded-xl flex items-center justify-center active:scale-90 transition-transform">
+<span class="material-symbols-outlined">send</span>
+</button>
+</div>
+</div>
+</section>
+<!-- Right Column: Transaction Preview (Glassmorphism) -->
+<section class="w-[420px] flex flex-col gap-gutter">
+<div class="glass-card rounded-[32px] p-8 shadow-2xl relative overflow-hidden flex-1 border border-white/40">
+<!-- Abstract Background Blobs -->
+<div class="absolute -top-20 -right-20 w-64 h-64 bg-primary/10 rounded-full blur-[80px]"></div>
+<div class="absolute -bottom-20 -left-20 w-64 h-64 bg-secondary/10 rounded-full blur-[80px]"></div>
+<div class="relative z-10 flex flex-col h-full">
+<div class="flex justify-between items-start mb-10">
+<div>
+<h2 class="font-headline-md text-headline-md text-on-surface">Preview</h2>
+<p class="text-body-sm text-on-surface-variant">Review details before confirming</p>
+</div>
+<div class="bg-primary/10 text-primary px-3 py-1 rounded-full text-[12px] font-bold border border-primary/20">
+                                    AI CALCULATED
+                                </div>
+</div>
+<div class="space-y-6 flex-1">
+<!-- Recipient -->
+<div class="flex items-center gap-4 group">
+<div class="w-12 h-12 rounded-2xl bg-white shadow-sm flex items-center justify-center text-primary border border-outline-variant group-hover:scale-110 transition-transform">
+<span class="material-symbols-outlined">person</span>
+</div>
+<div>
+<p class="text-tabular-label font-tabular-label text-outline uppercase">Recipient</p>
+<p class="font-bold text-body-lg">08012345678</p>
+</div>
+</div>
+<!-- Network -->
+<div class="flex items-center gap-4 group">
+<div class="w-12 h-12 rounded-2xl bg-white shadow-sm flex items-center justify-center group-hover:scale-110 transition-transform overflow-hidden">
+<div class="w-full h-full bg-[#FFCC00] flex items-center justify-center font-black text-xs text-black">MTN</div>
+</div>
+<div>
+<p class="text-tabular-label font-tabular-label text-outline uppercase">Network &amp; Plan</p>
+<p class="font-bold text-body-lg">MTN 5GB - 30 Days</p>
+</div>
+</div>
+<!-- Amount Divider -->
+<div class="h-[1px] bg-outline-variant w-full my-4 opacity-50"></div>
+<!-- Financials -->
+<div class="space-y-4">
+<div class="flex justify-between items-center">
+<span class="text-on-surface-variant font-medium">Subtotal</span>
+<span class="font-display-currency text-[18px] font-bold">₦2,500.00</span>
+</div>
+<div class="flex justify-between items-center text-green-600">
+<div class="flex items-center gap-1">
+<span class="material-symbols-outlined text-[18px]">verified</span>
+<span class="font-medium">Cashback (3%)</span>
+</div>
+<span class="font-display-currency text-[18px] font-bold">+₦75.00</span>
+</div>
+<div class="bg-primary/5 p-4 rounded-2xl border border-primary/10 mt-6">
+<div class="flex justify-between items-center">
+<span class="text-primary font-bold">Total to Pay</span>
+<span class="font-display-currency text-[28px] text-primary">₦2,425.00</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Verification Status -->
+<div class="mt-8 flex items-center justify-center gap-3 text-primary bg-white/40 py-3 rounded-2xl border border-white/60">
+<div class="w-5 h-5 border-2 border-primary border-t-transparent rounded-full animate-spin"></div>
+<span class="text-body-sm font-bold tracking-tight">VERIFYING DETAILS...</span>
+</div>
+<!-- Actions -->
+<div class="mt-6 grid grid-cols-1 gap-3">
+<button class="w-full py-4 bg-gradient-to-r from-primary to-primary-container text-on-primary rounded-2xl font-bold text-body-lg shadow-lg shadow-primary/30 hover:shadow-primary/50 hover:-translate-y-1 active:scale-95 transition-all flex items-center justify-center gap-2">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+                                    Confirm Transaction
+                                </button>
+<button class="w-full py-3 text-secondary font-bold text-body-sm hover:bg-secondary/5 rounded-2xl transition-colors">
+                                    Cancel &amp; Discard Intent
+                                </button>
+</div>
+</div>
+</div>
+<!-- Trust Marker Card -->
+<div class="bg-white/50 backdrop-blur-sm rounded-2xl p-4 border border-white/40 flex items-center justify-between">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-primary">security</span>
+<span class="text-body-sm font-medium">Bank-Grade Encryption</span>
+</div>
+<span class="text-[10px] font-bold text-outline">ID: PH-AI-99231</span>
+</div>
+</section>
+</div>
+</div>
+</main>
+<!-- BottomNavBar (Mobile Only) -->
+<nav class="fixed bottom-0 left-0 w-full z-50 flex justify-around items-center px-4 py-3 md:hidden bg-surface/90 backdrop-blur-xl rounded-t-xl shadow-lg">
+<div class="flex flex-col items-center justify-center text-on-surface-variant px-4 py-1">
+<span class="material-symbols-outlined">home</span>
+<span class="font-body-sm text-[10px]">Home</span>
+</div>
+<div class="flex flex-col items-center justify-center bg-primary-container text-on-primary-container rounded-2xl px-4 py-1">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">smart_toy</span>
+<span class="font-body-sm text-[10px]">AI Pay</span>
+</div>
+<div class="flex flex-col items-center justify-center text-on-surface-variant px-4 py-1">
+<span class="material-symbols-outlined">account_balance_wallet</span>
+<span class="font-body-sm text-[10px]">Wallet</span>
+</div>
+<div class="flex flex-col items-center justify-center text-on-surface-variant px-4 py-1">
+<span class="material-symbols-outlined">bar_chart</span>
+<span class="font-body-sm text-[10px]">Stats</span>
+</div>
+<div class="flex flex-col items-center justify-center text-on-surface-variant px-4 py-1">
+<span class="material-symbols-outlined">menu</span>
+<span class="font-body-sm text-[10px]">Menu</span>
+</div>
+</nav>
+</body></html>

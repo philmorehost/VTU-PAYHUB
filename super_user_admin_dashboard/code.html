@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0, viewport-fit=cover" name="viewport"/>
+<title>PayHub Admin | Super-User Mode</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@500;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Tailwind Configuration -->
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "on-tertiary-fixed-variant": "#802a00",
+                    "surface-container-highest": "#e5e2e1",
+                    "on-tertiary-fixed": "#380d00",
+                    "on-primary": "#ffffff",
+                    "on-background": "#1c1b1b",
+                    "background": "#fcf9f8",
+                    "primary-fixed-dim": "#cfbdff",
+                    "inverse-on-surface": "#f3f0ef",
+                    "surface-tint": "#6d23f9",
+                    "on-tertiary": "#ffffff",
+                    "error": "#ba1a1a",
+                    "inverse-primary": "#cfbdff",
+                    "on-secondary-container": "#fffbff",
+                    "secondary-fixed": "#ffd9de",
+                    "inverse-surface": "#313030",
+                    "tertiary-fixed": "#ffdbcf",
+                    "tertiary-container": "#963200",
+                    "on-surface": "#1c1b1b",
+                    "tertiary-fixed-dim": "#ffb59a",
+                    "surface": "#fcf9f8",
+                    "secondary-container": "#e2165f",
+                    "surface-container-low": "#f6f3f2",
+                    "error-container": "#ffdad6",
+                    "surface-container-high": "#ebe7e7",
+                    "secondary": "#b80049",
+                    "on-surface-variant": "#494456",
+                    "on-primary-fixed-variant": "#5300cd",
+                    "on-secondary-fixed-variant": "#900038",
+                    "on-secondary": "#ffffff",
+                    "outline-variant": "#cbc3d9",
+                    "on-primary-container": "#d0beff",
+                    "tertiary": "#6f2300",
+                    "secondary-fixed-dim": "#ffb2be",
+                    "on-secondary-fixed": "#400014",
+                    "primary-container": "#6200ee",
+                    "primary-fixed": "#e8ddff",
+                    "surface-dim": "#dcd9d9",
+                    "outline": "#7a7488",
+                    "on-tertiary-container": "#ffb79d",
+                    "on-error-container": "#93000a",
+                    "on-error": "#ffffff",
+                    "surface-container": "#f0edec",
+                    "on-primary-fixed": "#22005d",
+                    "surface-container-lowest": "#ffffff",
+                    "surface-bright": "#fcf9f8",
+                    "primary": "#4800b2",
+                    "surface-variant": "#e5e2e1"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "gutter": "16px",
+                    "card-gap": "20px",
+                    "container-padding": "24px",
+                    "base": "8px"
+            },
+            "fontFamily": {
+                    "body-lg": ["Inter"],
+                    "headline-lg-mobile": ["Inter"],
+                    "body-sm": ["Inter"],
+                    "display-currency": ["JetBrains Mono"],
+                    "headline-md": ["Inter"],
+                    "tabular-label": ["JetBrains Mono"],
+                    "headline-lg": ["Inter"]
+            },
+            "fontSize": {
+                    "body-lg": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                    "headline-lg-mobile": ["24px", {"lineHeight": "32px", "fontWeight": "700"}],
+                    "body-sm": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                    "display-currency": ["40px", {"lineHeight": "48px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                    "headline-md": ["20px", {"lineHeight": "28px", "fontWeight": "600"}],
+                    "tabular-label": ["12px", {"lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "500"}],
+                    "headline-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "700"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        .glass-card {
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+        }
+        .pulse-red {
+            animation: pulse-red 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+        }
+        @keyframes pulse-red {
+            0%, 100% { opacity: 1; }
+            50% { opacity: .5; }
+        }
+        ::-webkit-scrollbar { display: none; }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background text-on-background font-body-lg min-h-screen pb-24">
+<!-- TopAppBar -->
+<header class="bg-surface/80 backdrop-blur-md shadow-sm flex justify-between items-center w-full px-gutter h-16 sticky top-0 z-50">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-full overflow-hidden border-2 border-primary/20">
+<img alt="Admin User Profile" class="w-full h-full object-cover" data-alt="A professional headshot of a sleek, modern super-user administrator in a high-tech corporate setting. The lighting is soft and high-key, emphasizing a clean and trustworthy persona. The background is a soft-focus office interior with purple and white accents, maintaining a corporate yet advanced fintech aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDOcYI7hJVpCp7avt0gHyMuUqNBxUFrt4m1Zp7OdkZ4Dto87p3QNsBcilh8tfq25Jsz38gEFA6LaLs2UWpPqeEkb30YGeKFpJNBF9x6rRWdWDVCVj-Kcffe7noAJEfXv-WOv1cRqzRjNz2PkzfJ3Xlj_mWcm_u5Cz890R1UpCwkFeMsLkAEhMYPJEbAf0XstnJEq5Cr7F9Idhqd6IC8-elvLAaF-pEnrJyavCsb5KttWzOfQHIjYik1zVaWapCN7dwr3q3WEKZwp3I"/>
+</div>
+<span class="font-headline-md text-headline-md font-bold text-primary">PayHub Admin</span>
+</div>
+<button class="w-10 h-10 flex items-center justify-center rounded-full hover:bg-surface-container-high transition-colors active:scale-95 duration-200">
+<span class="material-symbols-outlined text-primary" data-icon="settings">settings</span>
+</button>
+</header>
+<main class="p-gutter max-w-lg mx-auto space-y-6">
+<!-- Live System Health -->
+<section>
+<div class="flex items-center justify-between mb-3 px-1">
+<h2 class="font-headline-md text-headline-md text-on-surface">System Health</h2>
+<span class="flex items-center gap-1 text-secondary font-bold text-body-sm">
+<span class="w-2 h-2 rounded-full bg-secondary pulse-red"></span>
+                    Live Metrics
+                </span>
+</div>
+<div class="grid grid-cols-2 gap-4">
+<!-- Uptime Card -->
+<div class="glass-card rounded-xl p-4 shadow-sm border-l-4 border-primary">
+<div class="flex items-center gap-2 mb-2">
+<span class="material-symbols-outlined text-primary text-[20px]" data-icon="timer">timer</span>
+<span class="font-tabular-label text-on-surface-variant uppercase tracking-wider">Uptime</span>
+</div>
+<div class="font-display-currency text-[24px] text-primary">99.98%</div>
+<div class="text-body-sm text-on-surface-variant mt-1">Last 30 Days</div>
+</div>
+<!-- Success Rate Card -->
+<div class="glass-card rounded-xl p-4 shadow-sm border-l-4 border-secondary">
+<div class="flex items-center gap-2 mb-2">
+<span class="material-symbols-outlined text-secondary text-[20px]" data-icon="check_circle">check_circle</span>
+<span class="font-tabular-label text-on-surface-variant uppercase tracking-wider">Success</span>
+</div>
+<div class="font-display-currency text-[24px] text-secondary">94.2%</div>
+<div class="text-body-sm text-on-surface-variant mt-1">Txn Success</div>
+</div>
+</div>
+<!-- Full width Active Gateways -->
+<div class="glass-card rounded-xl p-4 mt-4 shadow-sm flex items-center justify-between">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-lg bg-primary-fixed flex items-center justify-center">
+<span class="material-symbols-outlined text-primary" data-icon="router">router</span>
+</div>
+<div>
+<div class="font-headline-md text-on-surface">12 Active Gateways</div>
+<div class="text-body-sm text-on-surface-variant">Global routing active</div>
+</div>
+</div>
+<span class="material-symbols-outlined text-outline" data-icon="chevron_right">chevron_right</span>
+</div>
+</section>
+<!-- Quick Stats Bento -->
+<section class="grid grid-cols-12 gap-4">
+<div class="col-span-12 glass-card rounded-xl p-6 bg-gradient-to-br from-primary-container to-primary shadow-lg text-on-primary">
+<div class="text-body-sm font-medium opacity-80 mb-1">Total Transaction Volume (Today)</div>
+<div class="font-display-currency text-[32px] leading-none mb-4">₦14,290,000.00</div>
+<div class="flex justify-between items-end">
+<div class="flex gap-4">
+<div>
+<div class="text-[10px] uppercase opacity-60">Resellers</div>
+<div class="font-bold">1,402</div>
+</div>
+<div>
+<div class="text-[10px] uppercase opacity-60">Success Rate</div>
+<div class="font-bold">+4.2%</div>
+</div>
+</div>
+<div class="w-24 h-10 flex items-end gap-1">
+<div class="w-full bg-white/20 h-4 rounded-t-sm"></div>
+<div class="w-full bg-white/40 h-6 rounded-t-sm"></div>
+<div class="w-full bg-white/20 h-5 rounded-t-sm"></div>
+<div class="w-full bg-white/60 h-8 rounded-t-sm"></div>
+<div class="w-full bg-white/30 h-3 rounded-t-sm"></div>
+<div class="w-full bg-white/90 h-10 rounded-t-sm"></div>
+</div>
+</div>
+</div>
+</section>
+<!-- Field Actions Grid -->
+<section>
+<h2 class="font-headline-md text-headline-md text-on-surface mb-4 px-1">Field Actions</h2>
+<div class="grid grid-cols-4 gap-3">
+<button class="flex flex-col items-center gap-2 active:scale-90 transition-all duration-300">
+<div class="w-14 h-14 rounded-2xl bg-surface-container-high flex items-center justify-center text-primary shadow-sm">
+<span class="material-symbols-outlined" data-icon="account_balance_wallet">account_balance_wallet</span>
+</div>
+<span class="text-[11px] font-medium text-center leading-tight">Manual Credit</span>
+</button>
+<button class="flex flex-col items-center gap-2 active:scale-90 transition-all duration-300">
+<div class="w-14 h-14 rounded-2xl bg-surface-container-high flex items-center justify-center text-secondary shadow-sm">
+<span class="material-symbols-outlined" data-icon="verified_user">verified_user</span>
+</div>
+<span class="text-[11px] font-medium text-center leading-tight">KYC Review</span>
+</button>
+<button class="flex flex-col items-center gap-2 active:scale-90 transition-all duration-300">
+<div class="w-14 h-14 rounded-2xl bg-surface-container-high flex items-center justify-center text-on-tertiary-fixed-variant shadow-sm">
+<span class="material-symbols-outlined" data-icon="swap_calls">swap_calls</span>
+</div>
+<span class="text-[11px] font-medium text-center leading-tight">Gateway Switch</span>
+</button>
+<button class="flex flex-col items-center gap-2 active:scale-90 transition-all duration-300">
+<div class="w-14 h-14 rounded-2xl bg-surface-container-high flex items-center justify-center text-error shadow-sm">
+<span class="material-symbols-outlined" data-icon="restart_alt">restart_alt</span>
+</div>
+<span class="text-[11px] font-medium text-center leading-tight">Bot Reboot</span>
+</button>
+</div>
+</section>
+<!-- Critical Alerts Feed -->
+<section>
+<div class="flex items-center justify-between mb-3 px-1">
+<h2 class="font-headline-md text-headline-md text-on-surface">Critical Alerts</h2>
+<span class="text-error font-bold text-[12px] uppercase tracking-widest">3 Active</span>
+</div>
+<div class="space-y-3">
+<!-- Alert Item 1 -->
+<div class="glass-card rounded-xl p-4 border border-error/20 flex gap-4 items-start bg-error-container/10">
+<div class="w-10 h-10 rounded-full bg-error/10 flex items-center justify-center flex-shrink-0 text-error">
+<span class="material-symbols-outlined" data-icon="warning" style="font-variation-settings: 'FILL' 1;">warning</span>
+</div>
+<div class="flex-1">
+<div class="flex justify-between items-start">
+<span class="font-bold text-error text-body-sm">Airtel API Latency</span>
+<span class="text-[10px] text-outline">2m ago</span>
+</div>
+<p class="text-body-sm text-on-surface-variant leading-tight mt-1">Response time exceeds 10s. Routing temporarily shifted to Backup Gateway B.</p>
+</div>
+</div>
+<!-- Alert Item 2 -->
+<div class="glass-card rounded-xl p-4 border border-secondary/20 flex gap-4 items-start bg-secondary-fixed/5">
+<div class="w-10 h-10 rounded-full bg-secondary/10 flex items-center justify-center flex-shrink-0 text-secondary">
+<span class="material-symbols-outlined" data-icon="security" style="font-variation-settings: 'FILL' 1;">security</span>
+</div>
+<div class="flex-1">
+<div class="flex justify-between items-start">
+<span class="font-bold text-secondary text-body-sm">High Velocity Fraud</span>
+<span class="text-[10px] text-outline">15m ago</span>
+</div>
+<p class="text-body-sm text-on-surface-variant leading-tight mt-1">Cluster of suspicious MTN VTU attempts detected from IP 192.168.1.1. Locked.</p>
+</div>
+</div>
+<!-- Alert Item 3 -->
+<div class="glass-card rounded-xl p-4 border border-primary/20 flex gap-4 items-start">
+<div class="w-10 h-10 rounded-full bg-primary/10 flex items-center justify-center flex-shrink-0 text-primary">
+<span class="material-symbols-outlined" data-icon="notifications_active">notifications_active</span>
+</div>
+<div class="flex-1">
+<div class="flex justify-between items-start">
+<span class="font-bold text-primary text-body-sm">Low Wallet Balance</span>
+<span class="text-[10px] text-outline">1h ago</span>
+</div>
+<p class="text-body-sm text-on-surface-variant leading-tight mt-1">Main MTN Pool balance below ₦50,000 threshold. Manual top-up required.</p>
+</div>
+</div>
+</div>
+</section>
+</main>
+<!-- BottomNavBar -->
+<nav class="fixed bottom-0 left-0 w-full z-50 flex justify-around items-center px-4 py-2 pb-safe bg-surface/90 dark:bg-surface-container-lowest/90 backdrop-blur-xl border-t border-outline-variant/30 shadow-[0_-4px_12px_rgba(62,0,238,0.08)]">
+<!-- Health (Active) -->
+<a class="flex flex-col items-center justify-center text-secondary bg-secondary-fixed/20 rounded-full px-4 py-1 active:scale-90 transition-all duration-300" href="#">
+<span class="material-symbols-outlined" data-icon="monitoring" style="font-variation-settings: 'FILL' 1;">monitoring</span>
+<span class="font-body-sm text-body-sm">Health</span>
+</a>
+<!-- Users -->
+<a class="flex flex-col items-center justify-center text-on-surface-variant hover:bg-surface-container-low transition-all active:scale-90 duration-300 px-4 py-1" href="#">
+<span class="material-symbols-outlined" data-icon="manage_accounts">manage_accounts</span>
+<span class="font-body-sm text-body-sm">Users</span>
+</a>
+<!-- Logs -->
+<a class="flex flex-col items-center justify-center text-on-surface-variant hover:bg-surface-container-low transition-all active:scale-90 duration-300 px-4 py-1" href="#">
+<span class="material-symbols-outlined" data-icon="receipt_long">receipt_long</span>
+<span class="font-body-sm text-body-sm">Logs</span>
+</a>
+<!-- More -->
+<a class="flex flex-col items-center justify-center text-on-surface-variant hover:bg-surface-container-low transition-all active:scale-90 duration-300 px-4 py-1" href="#">
+<span class="material-symbols-outlined" data-icon="widgets">widgets</span>
+<span class="font-body-sm text-body-sm">More</span>
+</a>
+</nav>
+<!-- Interactive Layer: FAB (Only if needed, here we focus on Super-User Quick Actions) -->
+<script>
+        // Simple logic to simulate "real-time" updates
+        setInterval(() => {
+            const uptime = document.querySelector('[data-icon="timer"]').nextElementSibling.nextElementSibling;
+            if(uptime) {
+                // Subtle random flicker simulation
+            }
+        }, 3000);
+        
+        // Handle Active Nav State visually if clicked
+        const navLinks = document.querySelectorAll('nav a');
+        navLinks.forEach(link => {
+            link.addEventListener('click', (e) => {
+                navLinks.forEach(l => {
+                    l.classList.remove('text-secondary', 'bg-secondary-fixed/20', 'rounded-full');
+                    l.classList.add('text-on-surface-variant');
+                    const icon = l.querySelector('span');
+                    if(icon) icon.style.fontVariationSettings = "'FILL' 0";
+                });
+                link.classList.add('text-secondary', 'bg-secondary-fixed/20', 'rounded-full');
+                link.classList.remove('text-on-surface-variant');
+                const icon = link.querySelector('span');
+                if(icon) icon.style.fontVariationSettings = "'FILL' 1";
+            });
+        });
+    </script>
+</body></html>
